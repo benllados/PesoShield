@@ -1,14 +1,15 @@
 /**
- * The five destinations, defined once so the desktop bar and the mobile bottom
+ * The six destinations, defined once so the desktop bar and the mobile bottom
  * bar can never drift apart.
  *
- * Five is the whole map — there are no hidden sections and nothing lives behind
+ * Six is the whole map — there are no hidden sections and nothing lives behind
  * the avatar. Rate history sits inside Convertir, and the monthly summary sits
  * inside Mi mes, rather than becoming destinations of their own.
  */
 import type { ReactElement } from 'react'
 
 import {
+  BanknoteIcon,
   CalendarIcon,
   ExchangeIcon,
   HelpIcon,
@@ -27,6 +28,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: '/', label: 'Inicio', shortLabel: 'Inicio', icon: HomeIcon },
+  { href: '/cobrar', label: 'Cobrar', shortLabel: 'Cobrar', icon: BanknoteIcon },
   { href: '/mi-mes', label: 'Mi mes', shortLabel: 'Mi mes', icon: CalendarIcon },
   {
     href: '/movimientos',

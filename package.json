@@ -6,7 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test tests/*.test.ts",
+    "data:savings": "node scripts/build-savings-data.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.47",
