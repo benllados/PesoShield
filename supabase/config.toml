@@ -57,8 +57,9 @@ enabled = false
 project_id = "lzjdrkoskmehucgyupib"
 
 [remotes.production.auth]
-site_url = "https://pesoshield.vercel.app"
-additional_redirect_urls = ["https://pesoshield.vercel.app/**"]
+site_url = "https://alcanza.casa"
+# The old address stays open: budgets saved there without an account live in that address's browser storage.
+additional_redirect_urls = ["https://alcanza.casa/**", "https://pesoshield.vercel.app/**"]
 
 [remotes.production.auth.email.smtp]
 enabled = true
