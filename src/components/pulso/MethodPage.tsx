@@ -47,6 +47,10 @@ export function MethodPage() {
           'Puede equivocarse: confundir una fecha, perder un matiz o tomar un proyecto por una norma. Lo que marcamos como interpretación no está en la fuente. Antes de decidir algo, abrí el original.',
           'It can be wrong: mix up a date, miss a nuance or take a bill for a law. What we mark as interpretation isn’t in the source. Before deciding anything, open the original.',
         ),
+        t(
+          'Una norma figura como vigente solo si una fuente dice desde cuándo rige y esa fecha ya pasó. Si no la encontramos, figura como aprobada.',
+          'A rule shows as in force only if a source says when it starts and that date has passed. If we don’t find one, it shows as approved.',
+        ),
       ],
     },
     {

@@ -7,7 +7,10 @@ Resume here. Branch `feature/alcanza-pulso`, in the worktree `pesoshield-pulso` 
 - **One Exa call per question**: `POST /search` with `outputSchema`, `systemPrompt` and highlights. Standard is `type: "auto"` ($0.007), deep is `type: "deep"` ($0.012). `/answer` is $0.002 cheaper but has no per-claim citations.
 - **Links come only from `results` and `output.grounding`.** In the first live test the model misspelled a URL it wrote itself.
 - **Language is checked.** In the same test the standard search drifted into Portuguese for a Spanish question about Brazil.
-- Exa accepts at most 10 schema properties and 2 levels. Regulation uses exactly 10: items, date, status, institution, headline/summary/impact in es and en.
+- Exa accepts at most 10 schema properties and 2 levels. Regulation uses exactly 10: items, date, status, effective_date, headline/summary/impact in es and en.
+- **Code decides whether a rule is in force**, from the start date a source states (`regulationStatus`). No date means approved. The first live run called a rule in force two weeks early.
+- Nothing goes public before Exa agrees in writing: its terms restrict publishing results and benchmarks. Numbers and drafts stay in the git-ignored `docs/pulso/private/`.
+- The budget is counted per database, so local spending isn't seen by production.
 - Budget, quota, dedupe and cache checks happen in one locked database function (`pulso_begin`).
 - The server reaches Pulso's tables with `SUPABASE_SECRET_KEY`; browsers and people's sessions can't reach them at all.
 - Public pages read the database and fall back to `src/data/pulso/snapshot.json`, so they survive an outage.
@@ -40,3 +43,21 @@ listFeatured(): Promise<ResearchSummary[]>
 | `DELETE /api/pulso/research/[id]` | removes it from that person's history |
 | `POST /api/pulso/event` | `{ name, detail? }`, always 204 |
 | `GET /api/pulso/refresh` | scheduled update, needs `Authorization: Bearer $CRON_SECRET` |
+
+## Status, 16 December 2026
+Built, filled with live content and deployed as a private Vercel preview from the saved snapshot, with searching off there. Not pushed, merged or live.
+
+Passing: 176 unit tests, types, lint, production build, `check:pulso` 17 of 17, `check:accounts` 9 of 9.
+Not tested: the hosted database, the schedule on Vercel, a real "no credits" reply, Safari, Firefox, real phones, screen readers.
+
+## To go live (needs Ben's approval)
+1. Exa's written permission, and a new Exa key.
+2. Apply `supabase/migrations/20261216000000_pulso.sql` to the hosted project. It only adds Pulso's objects.
+3. In Vercel, Production only: `EXA_API_KEY`, `SUPABASE_SECRET_KEY`, `PULSO_HASH_SECRET`, `CRON_SECRET`, and `PULSO_MONTHLY_BUDGET_USD=8` for December.
+4. Merge into `main`, which deploys. Run the first update by hand with `GET /api/pulso/refresh`, then `?examples=1`.
+5. Choose a contact address for corrections and add it to the method page.
+
+To undo: `vercel rollback`. Setting `PULSO_MODE=off` in Vercel and redeploying stops all searching.
+
+## Local use
+`npm run dev -- --port 3030` is free: `.env.development.local` sets `PULSO_MODE=fixture`. Add `PULSO_MODE=live` in front to spend credits. `next start` ignores that file, so set the mode yourself.
