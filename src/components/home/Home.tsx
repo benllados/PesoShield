@@ -44,7 +44,7 @@ export function Home({
     <>
       {/* The footage fills only the first row, so the yellow panel never hides the street. */}
       <section className="page-banner relative isolate grid min-h-[44rem] grid-rows-[1fr_auto] text-white md:min-h-[100svh]">
-        <BackgroundVideo name="home" phone className="-z-20 row-start-1 row-end-2" />
+        <BackgroundVideo name="inicio" phone className="-z-20 row-start-1 row-end-2" />
         <div className="absolute inset-0 -z-10 row-start-1 row-end-2 bg-[linear-gradient(to_bottom,rgb(11_14_20/.6),rgb(11_14_20/.54)_35%,rgb(11_14_20/.68))]" />
         <div className="wrap flex flex-col justify-end gap-4 pb-28 pt-36 md:pb-24">
           <h1 className="display">

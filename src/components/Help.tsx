@@ -61,7 +61,7 @@ export function Help() {
         <p className="mt-2 text-base text-muted">
           {t('De', 'From')} <ExternalLink href="https://coverr.co/license">Coverr</ExternalLink> {t('y', 'and')}{' '}
           <ExternalLink href="https://pixabay.com/service/license-summary/">Pixabay</ExternalLink>
-          {t(' (ListosParaRodar, MonitorFantasma y Caravel-Productions).', ' (ListosParaRodar, MonitorFantasma and Caravel-Productions).')}{' '}
+          {t(' (ListosParaRodar, MonitorFantasma, Caravel-Productions, Aleksandr_F y matias_luge).', ' (ListosParaRodar, MonitorFantasma, Caravel-Productions, Aleksandr_F and matias_luge).')}{' '}
           {t('Recortados para cada página.', 'Cut for each page.')}
         </p>
       </section>
