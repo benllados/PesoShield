@@ -52,7 +52,7 @@ const RATE_SOURCE: Record<ProviderId, { label: string; url: string }> = {
 
 export function PayoutJourney({ rates }: { rates: RateReadings }) {
   const { t, f, lang } = useLocale()
-  usePageTitle('Cobrar del exterior', 'Get paid from abroad')
+  usePageTitle('Cobrar', 'Get paid')
   const [amount, setAmount] = useState(1500)
   const [method, setMethod] = useState<PaymentMethod>('ach')
   const [feeRate, setFeeRate] = useState<number>(PAYONEER_RECEIVE_RATE)

@@ -11,13 +11,13 @@ import { cn } from '@/components/ui'
  */
 export function BackgroundVideo({
   name,
-  tall = false,
+  phone = false,
   className,
 }: {
   /** File name in /public/media, without the extension: an .mp4 and its first frame as a .jpg. */
   name: string
-  /** Use the separate vertical cut on phones. */
-  tall?: boolean
+  /** Use the separate square cut on phones. */
+  phone?: boolean
   className?: string
 }) {
   const ref = useRef<HTMLVideoElement>(null)
@@ -47,7 +47,7 @@ export function BackgroundVideo({
   return (
     <div aria-hidden="true" className={cn('absolute inset-0 overflow-hidden bg-night', className)}>
       <picture>
-        {tall ? <source media="(max-width: 767px)" srcSet={`/media/${name}-tall.jpg`} /> : null}
+        {phone ? <source media="(max-width: 767px)" srcSet={`/media/${name}-phone.jpg`} /> : null}
         <img src={`/media/${name}.jpg`} alt="" className="absolute inset-0 size-full object-cover" />
       </picture>
       <video
@@ -59,7 +59,7 @@ export function BackgroundVideo({
         tabIndex={-1}
         className="absolute inset-0 size-full object-cover motion-reduce:hidden"
       >
-        {tall ? <source src={`/media/${name}-tall.mp4`} type="video/mp4" media="(max-width: 767px)" /> : null}
+        {phone ? <source src={`/media/${name}-phone.mp4`} type="video/mp4" media="(max-width: 767px)" /> : null}
         <source src={`/media/${name}.mp4`} type="video/mp4" />
       </video>
     </div>

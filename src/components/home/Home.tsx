@@ -11,7 +11,7 @@ import { getMonthTotals, getPlannedBudget } from '@/lib/budget'
 import type { RateReadings } from '@/lib/fetch-payout-rates'
 import type { RateDisplay } from '@/lib/fetch-rates'
 import { currentMonthKey } from '@/lib/format'
-import { useLocale } from '@/lib/locale'
+import { useLocale, usePageTitle } from '@/lib/locale'
 import { comparePayouts } from '@/lib/payout'
 import { PROVIDER_NAMES, RATE_NAMES, SAVINGS_NAMES, UNRANKED_REASONS, payoutAmount, toRouteRates } from '@/lib/names'
 import { compareSavings, type MonthPoint } from '@/lib/savings'
@@ -30,6 +30,7 @@ export function Home({
   dollarRates: RateDisplay[]
 }) {
   const { t, f, lang } = useLocale()
+  usePageTitle()
   const [amount, setAmount] = useState(1500)
   const comparison = useMemo(
     () => comparePayouts(amount, 'ach', toRouteRates(payoutRates)),
@@ -41,10 +42,11 @@ export function Home({
 
   return (
     <>
-      <section className="page-banner relative isolate flex min-h-[44rem] flex-col justify-end text-white md:min-h-[calc(100svh-5rem)]">
-        <BackgroundVideo name="hero" tall className="-z-20" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(11_14_20/.6),rgb(11_14_20/.54)_35%,rgb(11_14_20/.68))]" />
-        <div className="wrap flex flex-col gap-4 pb-8 pt-36">
+      {/* The footage fills only the first row, so the yellow panel never hides the street. */}
+      <section className="page-banner relative isolate grid min-h-[44rem] grid-rows-[1fr_auto] text-white md:min-h-[100svh]">
+        <BackgroundVideo name="home" phone className="-z-20 row-start-1 row-end-2" />
+        <div className="absolute inset-0 -z-10 row-start-1 row-end-2 bg-[linear-gradient(to_bottom,rgb(11_14_20/.6),rgb(11_14_20/.54)_35%,rgb(11_14_20/.68))]" />
+        <div className="wrap flex flex-col justify-end gap-4 pb-28 pt-36 md:pb-24">
           <h1 className="display">
             <span className="block">{t('Cuánto te llega.', 'What arrives.')}</span>
             <span className="block">{t('Cuánto te dura.', 'How long it lasts.')}</span>
@@ -58,7 +60,7 @@ export function Home({
           <p className="text-base">Buenos Aires</p>
         </div>
 
-        <div className="wrap relative z-10 -mb-20 max-md:px-0">
+        <div className="wrap relative z-10 max-md:px-0 md:-mt-16">
           <div className="grid gap-x-14 gap-y-6 bg-taxi px-[clamp(20px,4.5vw,64px)] py-6 text-ink md:grid-cols-[minmax(13rem,.8fr)_1.7fr_auto] md:items-end md:px-9 md:py-9">
             <div>
               <label htmlFor="cobro" className="mb-1 block text-base">
@@ -116,7 +118,7 @@ export function Home({
       </section>
 
       {YEAR ? (
-        <section className="wrap pb-[clamp(64px,9vw,128px)] pt-44">
+        <section className="wrap py-[clamp(64px,9vw,128px)]">
           <div className="grid gap-x-16 gap-y-10 md:grid-cols-[1fr_1.25fr]">
             <div>
               <h2 className="title">{t('Después viene la inflación.', 'Then comes inflation.')}</h2>

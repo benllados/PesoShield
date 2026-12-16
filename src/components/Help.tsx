@@ -59,8 +59,9 @@ export function Help() {
       <section id="videos" className="wrap scroll-mt-24 border-t border-line pb-24 pt-8">
         <h2 className="text-2xl leading-tight">{t('Videos de Buenos Aires', 'Videos of Buenos Aires')}</h2>
         <p className="mt-2 text-base text-muted">
-          {t('Publicados en 2020 en', 'Published in 2020 on')}{' '}
-          <ExternalLink href="https://coverr.co/license">Coverr</ExternalLink>.{' '}
+          {t('De', 'From')} <ExternalLink href="https://coverr.co/license">Coverr</ExternalLink> {t('y', 'and')}{' '}
+          <ExternalLink href="https://pixabay.com/service/license-summary/">Pixabay</ExternalLink>
+          {t(' (ListosParaRodar, MonitorFantasma y Caravel-Productions).', ' (ListosParaRodar, MonitorFantasma and Caravel-Productions).')}{' '}
           {t('Recortados para cada página.', 'Cut for each page.')}
         </p>
       </section>

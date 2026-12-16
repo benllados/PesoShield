@@ -109,10 +109,14 @@ export function useLocale(): LocaleValue {
   return value
 }
 
-/** Page metadata is written in Spanish; this keeps the browser tab in the chosen language. */
-export function usePageTitle(es: string, en: string) {
+/**
+ * Page metadata is written in Spanish; this keeps the browser tab in the chosen language.
+ * The home page passes no name, so its tab always reads "Alcanza".
+ */
+export function usePageTitle(es = '', en = '') {
   const { t } = useLocale()
-  const title = `${t(es, en)} | Alcanza`
+  const name = t(es, en)
+  const title = name ? `${name} | Alcanza` : 'Alcanza'
   useEffect(() => {
     const apply = () => {
       if (document.title !== title) document.title = title
