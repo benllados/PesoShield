@@ -4,77 +4,61 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-import { ShieldMark, UserIcon } from '@/components/icons'
-import { NAV_ITEMS, isActivePath } from '@/components/nav-items'
 import { cn } from '@/components/ui'
-import { createClient } from '@/lib/supabase'
+import { useAccount } from '@/lib/account'
+import { useLocale, type Lang } from '@/lib/locale'
 
-/**
- * The top bar.
- *
- * On desktop it carries the five destinations. On mobile the destinations move
- * to the bottom bar (see BottomNav) and this shrinks to the mark plus the
- * account control — navigation is never hidden behind the avatar.
- */
+const LINKS = [
+  { href: '/cobrar', es: 'Cobrar', en: 'Get paid' },
+  { href: '/mi-mes', es: 'Mi mes', en: 'My month' },
+  { href: '/patrimonio', es: 'Patrimonio', en: 'Property' },
+  { href: '/convertir', es: 'Convertir', en: 'Convert' },
+] as const
+
+/** Clear over the home photo, solid everywhere else and once the page scrolls. */
 export function Header() {
   const pathname = usePathname()
-  const [displayName, setDisplayName] = useState<string | null>(null)
+  const { lang, setLang, t } = useLocale()
+  const account = useAccount()
+  const [scrolled, setScrolled] = useState(false)
+  const overPhoto = pathname === '/' && !scrolled
 
   useEffect(() => {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-    if (!url || !url.startsWith('http')) return
-
-    const supabase = createClient()
-
-    async function loadUser() {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
-      setDisplayName(user ? (user.user_metadata?.display_name ?? 'Mi cuenta') : null)
-    }
-
-    loadUser()
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setDisplayName(
-        session?.user ? (session.user.user_metadata?.display_name ?? 'Mi cuenta') : null,
-      )
-    })
-
-    return () => subscription.unsubscribe()
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-surface">
-      <div className="mx-auto flex h-[4.5rem] max-w-[1160px] items-center gap-8 px-4 sm:px-6">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-2.5 text-violet"
-          aria-label="PesoShield, ir al inicio"
-        >
-          <ShieldMark size={28} />
-          <span className="text-[1.3125rem] font-bold text-ink">PesoShield</span>
+    <header
+      className={cn(
+        'site-header inset-x-0 top-0 z-40 text-white transition-colors duration-300 md:sticky',
+        pathname === '/' ? 'absolute md:-mb-18' : 'relative',
+        overPhoto ? 'bg-transparent' : 'bg-night',
+      )}
+    >
+      <div className="wrap flex flex-wrap items-center gap-x-4 py-3 md:gap-x-8 md:h-18 md:py-0">
+        <Link href="/" className="mr-auto py-2 text-[1.375rem] font-medium tracking-tight">
+          Alcanza
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex gap-1.5">
-            {NAV_ITEMS.map((item) => {
-              const active = isActivePath(pathname, item.href)
+        <nav
+          aria-label={t('Principal', 'Main')}
+          className="order-3 w-full text-base md:order-none md:w-auto"
+        >
+          <ul className="flex justify-between gap-x-1 whitespace-nowrap md:gap-x-7">
+            {LINKS.map((link) => {
+              const active = pathname.startsWith(link.href)
               return (
-                <li key={item.href}>
+                <li key={link.href}>
                   <Link
-                    href={item.href}
+                    href={link.href}
                     aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'block rounded-tile px-4 py-2.5 text-[1.0625rem] transition-colors duration-150',
-                      active
-                        ? 'bg-violet-soft font-bold text-violet-deep'
-                        : 'text-ink-strong hover:bg-surface-sunk',
-                    )}
+                    className="nav-link"
                   >
-                    {item.label}
+                    {t(link.es, link.en)}
+                    {active ? <span className="nav-mark" /> : null}
                   </Link>
                 </li>
               )
@@ -82,13 +66,36 @@ export function Header() {
           </ul>
         </nav>
 
-        <Link
-          href={displayName ? '/perfil' : '/login'}
-          className="ml-auto flex h-12 shrink-0 items-center gap-2 rounded-tile border border-rule px-3.5 text-base text-ink-strong transition-colors duration-150 hover:bg-surface-sunk"
-        >
-          <UserIcon size={20} />
-          <span className="max-w-[9rem] truncate">{displayName ?? 'Entrar'}</span>
-        </Link>
+        {account.status === 'loading' || account.available ? (
+          <Link
+            href="/cuenta"
+            aria-current={pathname === '/cuenta' ? 'page' : undefined}
+            className={cn(
+              'nav-link text-base',
+              // Holds its place, so the header doesn't jump once we know.
+              account.status === 'loading' && 'invisible',
+            )}
+          >
+            {account.user ? t('Mi cuenta', 'Account') : t('Entrar', 'Sign in')}
+            {pathname.startsWith('/cuenta') ? <span className="nav-mark" /> : null}
+          </Link>
+        ) : null}
+
+        <div role="group" aria-label={t('Idioma', 'Language')} className="flex text-base">
+          {(['es', 'en'] as Lang[]).map((code) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              aria-label={code === 'es' ? 'Español' : 'English'}
+              aria-pressed={lang === code}
+              onClick={() => setLang(code)}
+              className={cn('min-h-11 min-w-11', lang === code ? 'font-medium underline underline-offset-8' : 'text-white/75')}
+            >
+              {code.toUpperCase()}
+            </button>
+          ))}
+        </div>
       </div>
     </header>
   )

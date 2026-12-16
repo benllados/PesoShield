@@ -74,3 +74,9 @@ test('the Payoneer receiving fee can decide the result', () => {
   assert.equal(comparePayouts(1500, 'ach', live, 0.01).winner, 'arq')
   assert.equal(comparePayouts(1500, 'ach', live, 0).tooClose, true)
 })
+
+test('converting uses the buying price for dollars and the selling price for pesos', async () => {
+  const { convert } = await import('../src/lib/convert.ts')
+  assert.equal(convert(500, 'USD', { buy: 1600, sell: 1650 }), 800_000)
+  assert.equal(convert(825_000, 'ARS', { buy: 1600, sell: 1650 }), 500)
+})

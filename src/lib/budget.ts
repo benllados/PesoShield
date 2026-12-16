@@ -1,5 +1,6 @@
-import { getTransactions } from './transactions'
-import { BUDGET_CATEGORIES, type CategoryKey } from './types'
+import { accountRecords, replacePlan, type PlansByMonth } from './store.ts'
+import { getTransactions } from './transactions.ts'
+import { BUDGET_CATEGORIES, type CategoryKey } from './types.ts'
 
 /**
  * Budget storage.
@@ -64,6 +65,9 @@ function migrateLegacy(monthKey: string): PlannedByCategory | null {
 export function getPlannedBudget(monthKey: string): PlannedByCategory {
   if (typeof window === 'undefined') return emptyPlan()
 
+  const account = accountRecords()
+  if (account) return normalise(account.plans[monthKey])
+
   const all = readAll()
   if (all[monthKey]) return normalise(all[monthKey])
 
@@ -73,6 +77,7 @@ export function getPlannedBudget(monthKey: string): PlannedByCategory {
 
 export function savePlannedBudget(monthKey: string, plan: PlannedByCategory): void {
   if (typeof window === 'undefined') return
+  if (accountRecords()) return replacePlan(monthKey, plan)
   const all = readAll()
   all[monthKey] = plan
   localStorage.setItem(PLANNED_KEY, JSON.stringify(all))
@@ -82,16 +87,19 @@ export function savePlannedBudget(monthKey: string, plan: PlannedByCategory): vo
  * Every stored plan, keyed by month. Used by the data export, which has to
  * carry all of someone's history rather than whichever month is on screen.
  */
-export function getAllPlannedBudgets(): PlannedByMonth {
+export function getAllPlannedBudgets(): PlansByMonth {
+  return accountRecords()?.plans ?? readAll()
+}
+
+/** What is stored in this browser, whoever is signed in. */
+export function getBrowserPlans(thisMonth: string): PlansByMonth {
+  migrateLegacy(thisMonth)
   return readAll()
 }
 
-/** True once any category in any month has a number in it. */
-export function hasAnyPlan(): boolean {
-  const all = readAll()
-  return Object.values(all).some((plan) =>
-    Object.values(plan ?? {}).some((value) => value > 0),
-  )
+export function clearBrowserPlans(): void {
+  localStorage.removeItem(PLANNED_KEY)
+  localStorage.removeItem(LEGACY_PLANNED_KEY)
 }
 
 /* Derived from transactions ------------------------------------------------ */
@@ -148,7 +156,6 @@ export function categoryStatus(planned: number, spent: number): CategoryStatus {
 
 export interface BudgetLine {
   category: CategoryKey
-  label: string
   planned: number
   spent: number
   remaining: number
@@ -166,7 +173,6 @@ export function buildBudgetLines(
 
     return {
       category: category.key,
-      label: category.label,
       planned: plannedAmount,
       spent: spentAmount,
       remaining: plannedAmount - spentAmount,

@@ -1,3 +1,5 @@
+import savedMep from '@/data/mep-history.json'
+
 export interface DolarRate {
   moneda: string
   casa: string
@@ -30,6 +32,7 @@ export async function fetchAllRates(): Promise<RateDisplay[]> {
   try {
     const res = await fetch('https://dolarapi.com/v1/dolares', {
       next: { revalidate: 900 }, // 15 min ISR cache
+      signal: AbortSignal.timeout(10_000),
     })
 
     if (!res.ok) {
@@ -54,7 +57,9 @@ export async function fetchAllRates(): Promise<RateDisplay[]> {
 
 async function fetchBluelyticssFallback(): Promise<RateDisplay[]> {
   try {
-    const res = await fetch('https://api.bluelytics.com.ar/v2/latest')
+    const res = await fetch('https://api.bluelytics.com.ar/v2/latest', {
+      signal: AbortSignal.timeout(10_000),
+    })
     if (!res.ok) throw new Error(`Bluelytics responded with ${res.status}`)
 
     const data = await res.json()
@@ -86,87 +91,50 @@ async function fetchBluelyticssFallback(): Promise<RateDisplay[]> {
 
 // ---------- Historical rates ----------
 
+export type RateSeries = 'Oficial' | 'Blue' | 'MEP'
+
 export interface RateHistoryPoint {
   date: string
-  source: 'Oficial' | 'Blue'
-  buy: number
+  source: RateSeries
   sell: number
 }
 
-interface BluelyticsEvolution {
-  date: string
-  source: string
-  value_buy: number
-  value_sell: number
-}
+const HISTORY_DAYS = 370
 
-export async function fetchRateHistory(): Promise<RateHistoryPoint[]> {
+async function getJson<T>(url: string): Promise<T | null> {
   try {
-    const res = await fetch('https://api.bluelytics.com.ar/v2/evolution.json', {
-      next: { revalidate: 3600 }, // 1 hour cache
-    })
-
-    if (!res.ok) {
-      throw new Error(`Bluelytics evolution responded with ${res.status}`)
-    }
-
-    const data: BluelyticsEvolution[] = await res.json()
-
-    return data
-      .filter((d) => d.source === 'Oficial' || d.source === 'Blue')
-      .map((d) => ({
-        date: d.date,
-        source: d.source as 'Oficial' | 'Blue',
-        buy: d.value_buy,
-        sell: d.value_sell,
-      }))
+    // These files hold over a decade of data and exceed the fetch cache limit;
+    // the page itself is cached instead.
+    const res = await fetch(url, { signal: AbortSignal.timeout(10_000) })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return (await res.json()) as T
   } catch (error) {
-    console.error('Rate history fetch failed:', error)
-    return []
-  }
-}
-
-// ---------- CPI ----------
-
-export interface CPIData {
-  period: string
-  value: number
-  previousValue?: number
-  monthlyChange?: number
-}
-
-export async function fetchCPI(): Promise<CPIData | null> {
-  try {
-    // IPC Núcleo Nacional, Base dic 2016 - monthly index from INDEC
-    const res = await fetch(
-      'https://apis.datos.gob.ar/series/api/series/?ids=148.3_INUCLEONAL_DICI_M_19&last=2&format=json',
-      { next: { revalidate: 86400 } } // 24h cache
-    )
-
-    if (!res.ok) throw new Error(`datos.gob.ar responded with ${res.status}`)
-
-    const data = await res.json()
-    const rows = data.data
-
-    if (!rows || rows.length === 0) return null
-
-    const latest = rows[rows.length - 1]
-    const previous = rows.length > 1 ? rows[rows.length - 2] : null
-
-    const result: CPIData = {
-      period: latest[0],
-      value: latest[1],
-    }
-
-    if (previous) {
-      result.previousValue = previous[1]
-      result.monthlyChange =
-        Math.round(((latest[1] / previous[1] - 1) * 100) * 10) / 10
-    }
-
-    return result
-  } catch (error) {
-    console.error('CPI fetch failed:', error)
+    console.error(`History unavailable: ${url}`, error)
     return null
   }
+}
+
+/**
+ * About a year of daily selling prices, oldest first. MEP falls back to the
+ * saved copy because its source is often slow; a failed Bluelytics is left out.
+ */
+export async function fetchRateHistory(): Promise<RateHistoryPoint[]> {
+  const [evolution, mep] = await Promise.all([
+    getJson<{ date: string; source: string; value_sell: number }[]>(
+      'https://api.bluelytics.com.ar/v2/evolution.json',
+    ),
+    getJson<{ fecha: string; venta: number }[]>(
+      'https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa',
+    ),
+  ])
+  const from = new Date(Date.now() - HISTORY_DAYS * 86_400_000).toISOString().slice(0, 10)
+
+  return [
+    ...(evolution ?? [])
+      .filter((row) => row.source === 'Oficial' || row.source === 'Blue')
+      .map((row) => ({ date: row.date, source: row.source as RateSeries, sell: row.value_sell })),
+    ...(mep ?? savedMep).map((row) => ({ date: row.fecha, source: 'MEP' as const, sell: row.venta })),
+  ]
+    .filter((point) => point.date >= from && point.sell > 0)
+    .sort((x, y) => x.date.localeCompare(y.date))
 }

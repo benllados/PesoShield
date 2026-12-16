@@ -4,7 +4,7 @@ import { PayoutJourney } from '@/components/journey/PayoutJourney'
 import { fetchPayoutRates } from '@/lib/fetch-payout-rates'
 
 export const metadata: Metadata = {
-  title: 'De tu cobro a tus planes — PesoShield',
+  title: 'Cobrar del exterior',
   description:
     'Compará cuántos pesos recibís al cobrar del exterior, cuánto valor conservan y cuántos meses te cubren.',
 }

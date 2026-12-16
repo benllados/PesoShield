@@ -1,157 +1,244 @@
 @import "tailwindcss";
 
 /*
- * PesoShield design system.
+ * Alcanza visual system.
  *
- * Calm, trustworthy, highly legible — built for people over 60 managing their
- * own money daily. Three rules run through everything below:
- *   1. Body text never goes under 18px.
- *   2. Colour never carries meaning alone; it always joins an icon and a word.
- *   3. Violet is reserved for actions. The only exception is the shield mark.
+ * One typeface, one accent, almost no decoration. Headlines are large at
+ * regular weight; figures are medium weight; supporting text is grey. Yellow
+ * marks the answer, never a warning. Status is always a word as well as a
+ * colour.
  */
-
 @theme {
-  /* Surfaces --------------------------------------------------------------- */
-  --color-paper: #faf6ee; /* page base */
-  --color-surface: #ffffff; /* cards, bars */
-  --color-surface-sunk: #f4eee1; /* grouped surfaces inside a section */
-  --color-track: #ede7d8; /* progress bar troughs */
-  --color-disabled: #ede8dc; /* disabled control fill */
+  --font-sans: var(--font-host), system-ui, sans-serif;
 
-  /* Ink -------------------------------------------------------------------- */
-  --color-ink: #20293f; /* primary text */
-  --color-ink-strong: #454c5e; /* nav items, secondary headings */
-  --color-ink-muted: #5b6274; /* supporting copy */
-  --color-ink-subtle: #8b8e99; /* placeholders only */
+  --color-night: #0b0e14;
+  --color-ink: #11151c;
+  --color-muted: #555e67;
+  --color-line: #dcdfe3;
+  --color-field: #8b939c;
+  --color-mist: #f3f4f5;
+  --color-taxi: #ffc72c;
+  --color-red: #b3201a;
+  --color-green: #14694a;
 
-  /* Lines ------------------------------------------------------------------ */
-  --color-rule: #e6dfce; /* borders */
-  --color-rule-soft: #efe9db; /* dividers inside a surface */
-  --color-rule-field: #c9c2b2; /* input borders */
-
-  /* Brand / action --------------------------------------------------------- */
-  --color-violet: #5a4ba5;
-  --color-violet-deep: #483c8a; /* hover, and violet text on light */
-  --color-violet-soft: #efecf8; /* active nav, selection, chips */
-  --color-violet-line: #cdc5e8;
-
-  /* Positive --------------------------------------------------------------- */
-  --color-green: #17714f;
-  --color-green-deep: #0f5138;
-  --color-green-soft: #e4f2ea;
-  --color-green-line: #a9d4bd;
-
-  /* Warning ---------------------------------------------------------------- */
-  --color-amber: #8a5a00;
-  --color-amber-deep: #6b4600;
-  --color-amber-bar: #c98a0b;
-  --color-amber-soft: #fcf1da;
-  --color-amber-tint: #fffbf2; /* row background */
-  --color-amber-line: #e8c87f;
-
-  /* Danger ----------------------------------------------------------------- */
-  --color-red: #b3261e;
-  --color-red-deep: #8c1d16;
-  --color-red-soft: #fbe9e7;
-  --color-red-tint: #fff8f7; /* row background */
-  --color-red-line: #e3a69f;
-
-  /* Radii ------------------------------------------------------------------ */
-  --radius-card: 16px;
-  --radius-control: 12px;
-  --radius-tile: 10px;
-
-  /* The shadow is nearly nothing on purpose — borders and space carry the
-     hierarchy instead. */
-  --shadow-card: 0 1px 2px rgba(32, 41, 63, 0.06);
-  --shadow-raised: 0 2px 8px rgba(32, 41, 63, 0.08);
-  --shadow-modal: 0 16px 48px rgba(32, 41, 63, 0.3);
+  --radius-control: 4px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-paper);
+    background: #fff;
     color: var(--color-ink);
-    font-size: 18px;
-    line-height: 1.6;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Argentine number formatting relies on distinguishing 0/O and 1/l/I —
-     Atkinson Hyperlegible does that by design, and tabular figures keep
-     columns of pesos aligned. */
   :where(h1, h2, h3) {
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
-  /* One visible focus treatment everywhere, on any background. */
-  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    /* Two tones, so one of them always shows against the background. */
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  ::placeholder {
-    color: var(--color-ink-subtle);
+    box-shadow: 0 0 0 3px #fff;
   }
 }
 
-@layer utilities {
-  /* Money and dates line up in columns without jitter. */
-  .tabular {
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4.5vw, 64px);
+  }
+
+  .band {
+    padding-block: clamp(64px, 9vw, 128px);
+  }
+
+  .display {
+    font-size: clamp(2.75rem, 6.6vw, 6.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .title {
+    font-size: clamp(2.125rem, 4.2vw, 3.75rem);
+    letter-spacing: -0.03em;
+  }
+
+  .figure {
+    font-weight: 500;
+    letter-spacing: -0.025em;
     font-variant-numeric: tabular-nums;
   }
 
-  /* Visible only to screen readers — used for chart summaries and live regions. */
-  .sr-only {
+  .select {
+    appearance: none;
+    padding-right: 2.75rem;
+    background: #fff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2311151c' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 1rem center;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  /* Where you are. The yellow one slides from page to page. */
+  .nav-link::after,
+  .nav-mark {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+    inset: auto 0 0;
+    height: 2px;
+  }
+  .nav-link::after {
+    content: '';
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease-out;
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+  .nav-mark {
+    z-index: 1;
+    background: var(--color-taxi);
+    view-transition-name: nav-mark;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+  .page-banner {
+    view-transition-name: page-banner;
+  }
+
+  .arrive {
+    animation: arrive 320ms ease-out;
+  }
+  html:not([data-moved]) main > .arrive {
+    animation: none;
+  }
+  .rise {
+    animation: rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Rows split by a hairline. The one list style in the product. */
+  .rows > * {
+    border-top: 1px solid var(--color-line);
+  }
+  .rows > *:last-child {
+    border-bottom: 1px solid var(--color-line);
   }
 }
 
-/* Wide, high-contrast scrollbars — easier to grab, easier to see. */
-::-webkit-scrollbar {
-  width: 12px;
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
 }
-::-webkit-scrollbar-track {
-  background: var(--color-surface-sunk);
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
 }
-::-webkit-scrollbar-thumb {
-  background: var(--color-rule-field);
-  border-radius: 6px;
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-subtle);
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
 }
 
-/*
- * Reduced motion: the handoff allows opacity transitions up to 150ms and
- * nothing else. Transforms and animations are removed rather than shortened.
- */
+dialog[open] {
+  animation: sheet-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog[open]::backdrop {
+  animation: arrive 280ms ease-out;
+}
+/* What a closed dialog leaves behind while it fades. */
+.sheet-ghost {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  animation: sheet-out 180ms ease-in forwards;
+}
+
+/* Between pages: the header holds still, the photo reshapes, the rest blends. */
+::view-transition-group(*) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(page-banner),
+::view-transition-new(page-banner) {
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+::view-transition-group(page-banner) {
+  overflow: clip;
+}
+::view-transition-group(site-header) {
+  z-index: 2;
+}
+::view-transition-group(nav-mark) {
+  z-index: 3;
+}
+
+.drift {
+  animation: drift 28s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: scale(1.07);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 150ms !important;
-    transition-property: opacity, color, background-color, border-color !important;
-    transform: none !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

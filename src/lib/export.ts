@@ -1,24 +1,37 @@
-import { getTransactions } from './transactions'
-import { getAllPlannedBudgets } from './budget'
-import { getPreferences } from './preferences'
+import { getAllPlannedBudgets } from './budget.ts'
+import { getList, getState } from './store.ts'
+import { getTransactions } from './transactions.ts'
 
-export function exportUserData() {
+/** Settings saved by earlier versions. Nothing writes them now, but they are the user's data. */
+function savedPreferences(): unknown {
+  try {
+    return JSON.parse(localStorage.getItem('pesoshield-preferences') ?? 'null') ?? undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** Downloads every saved record, from the account or from this browser, as one JSON file. */
+export function exportUserData(): void {
+  const now = new Date().toISOString()
+  const user = getState().user
   const data = {
-    exportedAt: new Date().toISOString(),
-    app: 'PesoShield',
+    exportedAt: now,
+    app: 'Alcanza',
+    account: user ? { name: user.name, email: user.email } : undefined,
     transactions: getTransactions(),
-    // Every month's plan, not just the current one.
+    recurringCosts: getList('bills'),
+    properties: getList('properties'),
     budget: getAllPlannedBudgets(),
-    preferences: getPreferences(),
+    preferences: savedPreferences(),
   }
 
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `pesoshield-datos-${new Date().toISOString().slice(0, 10)}.json`
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+  )
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `alcanza-${now.slice(0, 10)}.json`
+  link.click()
   URL.revokeObjectURL(url)
 }
