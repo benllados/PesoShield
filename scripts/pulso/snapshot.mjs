@@ -9,7 +9,7 @@ import { writeFileSync } from 'node:fs'
 import { all, db } from './env.mjs'
 
 const [briefs, reports, research] = await Promise.all([
-  db.from('pulso_briefs').select('data, found_at').eq('mode', 'live').order('date', { ascending: false, nullsFirst: false }).order('id').limit(200),
+  db.from('pulso_briefs').select('data, found_at').eq('mode', 'live').eq('hidden', false).order('date', { ascending: false, nullsFirst: false }).order('id').limit(200),
   db.from('pulso_reports').select('data').eq('mode', 'live').order('slug', { ascending: false }).limit(12),
   db.from('pulso_research').select('*').eq('mode', 'live').eq('featured', true).eq('state', 'ready').order('created_at', { ascending: false }).limit(40),
 ])
@@ -22,7 +22,7 @@ const snapshot = {
   reports: reports.data.map((row) => row.data),
   research: research.data.map((row) => ({
     id: row.id, question: row.question, lang: row.lang, depth: row.depth, country: row.country, state: row.state,
-    mode: row.mode, createdAt: row.created_at, shared: row.shared, result: row.result,
+    mode: row.mode, createdAt: row.created_at, shared: false, result: row.result,
   })),
   updatedAt: updated,
 }

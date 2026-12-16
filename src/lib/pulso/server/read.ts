@@ -38,7 +38,7 @@ async function attempt<T>(where: string, read: () => Promise<T>): Promise<T | nu
 const loadBriefs = cached('briefs', async (mode) => {
   const db = pulsoDb()
   const [briefs, topics] = await Promise.all([
-    db.from('pulso_briefs').select('data').eq('mode', mode)
+    db.from('pulso_briefs').select('data').eq('mode', mode).eq('hidden', false)
       .order('date', { ascending: false, nullsFirst: false }).order('found_at', { ascending: false }).limit(500),
     db.from('pulso_topics').select('topic, refreshed_at').is('problem', null).order('refreshed_at', { ascending: false }).limit(500),
   ])
@@ -83,9 +83,23 @@ export async function listReports(): Promise<ReportSummary[]> {
 }
 
 const loadReport = cached('report', async (mode, slug: string) => {
-  const { data, error } = await pulsoDb().from('pulso_reports').select('data').eq('mode', mode).eq('slug', slug).maybeSingle()
-  if (error) throw error
-  return (data?.data as Report | undefined) ?? null
+  const db = pulsoDb()
+  const [found, hidden] = await Promise.all([
+    db.from('pulso_reports').select('data').eq('mode', mode).eq('slug', slug).maybeSingle(),
+    db.from('pulso_briefs').select('id').eq('hidden', true).limit(1000),
+  ])
+  if (found.error) throw found.error
+  if (hidden.error) throw hidden.error
+  const report = found.data?.data as Report | undefined
+  if (!report) return null
+  // A report is never rewritten, but a corrected item leaves it too.
+  const wrong = new Set(hidden.data.map(({ id }) => id))
+  const keep = (list: Brief[]) => list.filter(({ id }) => !wrong.has(id))
+  return {
+    ...report,
+    developments: keep(report.developments), funding: keep(report.funding),
+    companies: keep(report.companies), regulation: keep(report.regulation),
+  }
 })
 
 export async function getReport(slug: string): Promise<Report | null> {

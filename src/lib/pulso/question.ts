@@ -22,10 +22,15 @@ const OTHER_IDS = [
   /(?<!\d)\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)/,
   /(?<!\d)\d{1,2}\.\d{3}\.\d{3}-[\dk](?![\da-z])/i,
   /\b[a-z]{4}\d{6}[hm][a-z]{5}[a-z0-9]\d\b/i,
+  // RUT without dots, and a person's RFC (Mexico)
+  /(?<![\d.,/-])\d{7,8}-[\dk](?![\da-z-])/i,
+  /\b[a-zñ&]{4}\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?=[a-z\d]*[a-z])[a-z\d]{3}\b/i,
 ]
 /** Numbers that only mean a person once they are named. */
 const LABELLED = /\b(?:dni|documento|cuit|cuil|c[eé]dula|cpf|rut|curp|cbu|cvu)\b\D{0,12}\d[\d.\s-]{5,}\d/i
-const LABELLED_PHONE = /\b(?:tel[eé]fono|tel|cel|celular|m[oó]vil|whats?app|wsp|phone|mobile|call)\b\D{0,12}\d[\d\s()-]{5,}\d/i
+const LABELLED_PHONE = /\b(?:tel[eé]fono|tel|cel|celular|m[oó]vil|whats?app|wsp|phone|mobile|call)\b\D{0,12}\d[\d.\s()-]{5,}\d/i
+/** "2024-2025" next to a label is a period, not somebody's number. */
+const YEARS = /(?<![\d.,-])(?:19|20)\d{2}(?:\s?[-/]\s?(?:19|20)?\d{2})?(?![\d.,-])/g
 /** +54 9 11 5555-4444, (011) 4555-4444, 11 5555-4444, 2317 42-1234. */
 const PHONES = [
   /\+\d{1,3}[\s-]?\(?\d{1,4}\)?(?:[\s-]?\d{2,5}){2,4}(?!\d)/,
@@ -56,7 +61,9 @@ function hasLongNumber(text: string): boolean {
 }
 
 function looksPersonal(text: string): boolean {
-  if ([EMAIL, CUIT, LABELLED, LABELLED_PHONE, ...OTHER_IDS].some((pattern) => pattern.test(text))) return true
+  if ([EMAIL, CUIT, ...OTHER_IDS].some((pattern) => pattern.test(text))) return true
+  const undated = text.replace(YEARS, ' ')
+  if (LABELLED.test(undated) || LABELLED_PHONE.test(undated)) return true
   if (hasLongNumber(text)) return true
   return PHONES.some((pattern) => {
     const match = pattern.exec(text)

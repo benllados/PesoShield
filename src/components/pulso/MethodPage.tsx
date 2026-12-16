@@ -27,7 +27,7 @@ export function MethodPage() {
     {
       id: 'orden',
       title: t('Qué fuentes valen más', 'Which sources weigh more'),
-      body: [t('Cada fuente dice de qué tipo es. Cuando hay varias, preferimos las primeras de esta lista.', 'Every source says what kind it is. When there are several, we prefer the ones higher on this list.')],
+      body: [t('Cada fuente dice de qué tipo es. Le pedimos al buscador que prefiera las primeras de esta lista, pero no siempre las hay. Si la mayoría de las citas de una respuesta son del último tipo, te avisamos.', 'Every source says what kind it is. We ask the search engine to prefer the ones higher on this list, but they don’t always exist. If most of an answer’s citations are of the last kind, we say so.')],
       list: [
         [TIER_NAMES.official[lang], t('bancos centrales, reguladores, boletines oficiales y gobiernos.', 'central banks, regulators, official gazettes and governments.')],
         [TIER_NAMES.company[lang], t('lo que publica la propia empresa. Sirve para saber qué anunció, no para juzgarlo.', 'what the company itself publishes. Good for knowing what it announced, not for judging it.')],
@@ -58,8 +58,8 @@ export function MethodPage() {
           'Pulso is free. With an account you get up to 10 standard and 2 deep searches a month. They renew on the first day of each month.',
         ),
         t(
-          'Cada búsqueda gasta créditos y hay un tope mensual fijo. Si quedan pocos, el cupo se achica; si se terminan, las búsquedas paran hasta el mes siguiente. Leer lo publicado nunca gasta tu cupo.',
-          'Each search uses up credits, and there’s a fixed monthly cap. If credits run low, the allowance shrinks; if they run out, searches stop until the next month. Reading what’s published never uses your allowance.',
+          'Cada búsqueda gasta créditos y hay un tope fijo por día y por mes. Si quedan pocos, el cupo se achica; si se terminan, las búsquedas paran hasta el mes siguiente. Leer lo publicado nunca gasta tu cupo.',
+          'Each search uses up credits, and there’s a fixed cap per day and per month. If credits run low, the allowance shrinks; if they run out, searches stop until the next month. Reading what’s published never uses your allowance.',
         ),
       ],
     },
@@ -68,8 +68,8 @@ export function MethodPage() {
       title: t('Cada cuánto se actualiza', 'How often it’s updated'),
       body: [
         t(
-          'Las novedades, la regulación, el radar y el informe se actualizan una vez por semana. No es un servicio en tiempo real: puede faltar algo de los últimos días.',
-          'News, regulation, the radar and the report are updated once a week. This is not a real-time service: something from the last few days may be missing.',
+          'Las novedades, la regulación, el radar y el informe se actualizan una vez por semana, o cada dos si quedan pocos créditos. No es un servicio en tiempo real: puede faltar algo de los últimos días.',
+          'News, regulation, the radar and the report are updated once a week, or every two when credits run low. This is not a real-time service: something from the last few days may be missing.',
         ),
       ],
     },
@@ -96,8 +96,8 @@ export function MethodPage() {
       title: t('Si algo está mal', 'If something is wrong'),
       body: [
         t(
-          'Vale siempre lo que dice la fuente original. Cuando encontramos un error, lo corregimos o sacamos el texto en la siguiente actualización.',
-          'What the original source says always stands. When we find a mistake, we correct it or remove the text in the next update.',
+          'Vale siempre lo que dice la fuente original. Cuando encontramos un error, sacamos el texto.',
+          'What the original source says always stands. When we find a mistake, we remove the text.',
         ),
         t(
           'Alcanza no tiene relación con las empresas ni los organismos que aparecen acá. Nada de esto es asesoramiento financiero ni legal.',

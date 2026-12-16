@@ -15,8 +15,6 @@ create table public.pulso_research (
   state text not null default 'pending' check (state in ('pending', 'ready', 'failed')),
   mode text not null default 'live' check (mode in ('live', 'fixture')),
   result jsonb check (result is null or pg_column_size(result) < 100000),
-  -- Opened by anyone with the link. Off until someone who asked it shares it.
-  shared boolean not null default false,
   -- Example research shown to everyone. Set by the site only.
   featured boolean not null default false,
   created_at timestamptz not null default now(),
@@ -31,8 +29,12 @@ create table public.pulso_history (
   research_id uuid not null references public.pulso_research (id) on delete cascade,
   asked_at timestamptz not null default now(),
   cached boolean not null default false,
+  -- Opened by anyone with the link. Kept per person: several people can ask the
+  -- same question, and each opens and closes only their own sharing.
+  shared boolean not null default false,
   primary key (user_id, research_id)
 );
+create index pulso_history_by_research on public.pulso_history (research_id);
 create index pulso_history_by_date on public.pulso_history (user_id, asked_at desc);
 
 -- Every paid request. A row is written before the request is sent.
@@ -69,6 +71,8 @@ create table public.pulso_briefs (
   date date,
   mode text not null default 'live' check (mode in ('live', 'fixture')),
   data jsonb not null check (jsonb_typeof(data) = 'object' and pg_column_size(data) < 20000),
+  -- A correction: the row stays so the next update can't bring the mistake back.
+  hidden boolean not null default false,
   found_at timestamptz not null default now()
 );
 create index pulso_briefs_by_date on public.pulso_briefs (kind, date desc nulls last);
@@ -133,13 +137,16 @@ create function public.pulso_tier(p_month text, p_limits jsonb)
     limit 1
   $$;
 
--- How many searches of one kind this person has used. Failed ones are free.
+-- How many searches of one kind this person has used. The first three that were
+-- charged but failed are free; after that they count, or failing on purpose
+-- would be a way around the limit.
 create function public.pulso_used(p_user uuid, p_month text, p_kind text)
   returns integer language sql stable set search_path = ''
   as $$
-    select count(*)::integer from public.pulso_usage
-    where user_id = p_user and month = p_month and kind = p_kind
-      and state <> 'released' and ok is distinct from false
+    select (count(*) filter (where ok is distinct from false)
+      + greatest(0, count(*) filter (where ok = false) - 3))::integer
+    from public.pulso_usage
+    where user_id = p_user and month = p_month and kind = p_kind and state <> 'released'
   $$;
 
 /*
@@ -189,12 +196,14 @@ begin
   if public.pulso_used(p_user, p_month, p_depth) >= (tier ->> p_depth)::integer then
     return jsonb_build_object('state', 'refused', 'reason', 'quota');
   end if;
+  if (select count(*) from public.pulso_usage where user_id = p_user and at > now() - interval '1 minute')
+       >= (p_limits ->> 'perMinute')::integer then
+    return jsonb_build_object('state', 'refused', 'reason', 'rate');
+  end if;
   if public.pulso_spent(p_month, true, today) + p_estimate > (p_limits ->> 'daily')::numeric
-    or (select count(*) from public.pulso_usage where user_id = p_user and at > now() - interval '1 minute')
-       >= (p_limits ->> 'perMinute')::integer
     or (select count(*) from public.pulso_usage where network = p_network and at >= today)
        >= (p_limits ->> 'perNetworkDaily')::integer then
-    return jsonb_build_object('state', 'refused', 'reason', 'rate');
+    return jsonb_build_object('state', 'refused', 'reason', 'daily');
   end if;
 
   insert into public.pulso_research (cache_key, question, lang, depth, country, mode)
@@ -230,6 +239,21 @@ create function public.pulso_settle(
         ok = p_ok, problem = p_problem, latency_ms = p_latency
     where id = p_usage and state = 'reserved'
   $$;
+
+-- Deleting a question, or the account that asked it, also removes who asked what
+-- from the spending record, and the question itself once nobody else asked it.
+create function public.pulso_forget() returns trigger language plpgsql set search_path = ''
+as $$
+begin
+  update public.pulso_usage set research_id = null
+    where research_id = old.research_id and user_id = old.user_id;
+  delete from public.pulso_research r
+    where r.id = old.research_id and not r.featured
+      and not exists (select 1 from public.pulso_history h where h.research_id = r.id);
+  return null;
+end $$;
+create trigger pulso_history_forget after delete on public.pulso_history
+  for each row execute function public.pulso_forget();
 
 do $$
 declare f regprocedure;

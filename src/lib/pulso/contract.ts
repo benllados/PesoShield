@@ -58,6 +58,7 @@ export interface Research {
   state: ResearchState
   mode: Mode
   createdAt: string
+  /** For its asker: whether they shared it. For anyone else: true when that is why they can see it. */
   shared: boolean
   result: ResearchResult | null
 }
@@ -146,7 +147,8 @@ export type PulsoProblem =
   | 'signed-out'   // 401
   | 'not-found'    // 404
   | 'quota'        // 429 this person's monthly searches are used up
-  | 'rate'         // 429 too many in a short time
+  | 'rate'         // 429 too many in a minute
+  | 'daily'        // 429 today's limit for this network or for everyone; opens again at 00:00 UTC
   | 'paused'       // 503 monthly budget used up, or the provider has no credit left
   | 'off'          // 503 no key configured
   | 'unavailable'  // 503 anything else that failed; costs the person nothing

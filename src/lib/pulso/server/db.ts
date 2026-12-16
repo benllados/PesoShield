@@ -31,23 +31,23 @@ export async function call<T>(db: SupabaseClient, name: string, args: Record<str
   return data as T
 }
 
-export const RESEARCH_COLUMNS = 'id, question, lang, depth, country, state, mode, shared, created_at'
+export const RESEARCH_COLUMNS = 'id, question, lang, depth, country, state, mode, created_at'
 
 /** The database gives up on a silent run after three minutes; people waiting see the same. */
 const RUN_LIMIT_MS = 180_000
 
-export function toResearch(row: Record<string, unknown>): Research {
+export function toResearch(row: Record<string, unknown>, shared = false): Research {
   const lost = row.state === 'pending' && Date.now() - Date.parse(String(row.created_at)) > RUN_LIMIT_MS
   return {
     id: row.id, question: row.question, lang: row.lang, depth: row.depth, country: row.country, mode: row.mode,
     state: lost ? 'failed' : row.state,
     createdAt: row.created_at,
-    shared: row.shared,
+    shared,
     result: row.state === 'ready' ? row.result ?? null : null,
   } as Research
 }
 
-export function toSummary(row: Record<string, unknown>) {
-  const { id, question, lang, depth, country, state, createdAt, shared } = toResearch(row)
+export function toSummary(row: Record<string, unknown>, sharedByAsker = false) {
+  const { id, question, lang, depth, country, state, createdAt, shared } = toResearch(row, sharedByAsker)
   return { id, question, lang, depth, country, state, createdAt, shared }
 }

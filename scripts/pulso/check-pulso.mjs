@@ -173,7 +173,21 @@ try {
   await a('PATCH', path, { shared: true })
   assert.equal((await a('DELETE', path)).status, 200)
   assert.deepEqual([(await a('GET', path)).status, (await visitor('GET', path)).status], [404, 404])
-  ok('a shared link opens signed out, and closes when unshared or deleted')
+  assert.deepEqual(await rows(db.from('pulso_research').select('id').eq('id', research.id)), [])
+  assert.deepEqual(await rows(db.from('pulso_usage').select('id').eq('research_id', research.id)), [])
+  ok('a shared link opens signed out, and closes when unshared or deleted; the question goes with it')
+
+  // The same question, asked by two people: each one's sharing is their own.
+  const both = `/api/pulso/research/${id}`
+  assert.equal((await a('PATCH', both, { shared: true })).status, 200)
+  assert.equal((await b('GET', both)).data.research.shared, false)
+  assert.equal((await b('PATCH', both, { shared: false })).status, 200)
+  assert.equal((await visitor('GET', both)).status, 200)
+  assert.equal((await a('DELETE', both)).status, 200)
+  assert.equal((await visitor('GET', both)).status, 404)
+  assert.equal((await b('GET', both)).data.mine, true)
+  assert.deepEqual(await rows(db.from('pulso_usage').select('id').eq('user_id', anaId).eq('research_id', id)), [])
+  ok('B can’t close A’s link, and A deleting it closes it even though B asked the same')
 
   const { limit, used } = (await me(a)).allowance.standard
   const month = new Date().toISOString().slice(0, 7)
@@ -194,6 +208,15 @@ try {
     p_user, p_network: 'check', p_key: randomUUID().replaceAll('-', '').repeat(2), p_question: `Presupuesto de prueba ${run} ${at}`, p_lang: 'es', p_depth: 'standard',
     p_country: null, p_mode: 'fixture', p_estimate: 0.007, p_month: FAKE_MONTH, p_limits: limits,
   }))
+  const failed = (count) => rows(db.from('pulso_usage').insert(Array.from({ length: count }, () => (
+    { month: FAKE_MONTH, kind: 'deep', user_id: anaId, estimated: 0, actual: 0, state: 'settled', ok: false }))).select('id'))
+  const deepUsed = () => rows(db.rpc('pulso_used', { p_user: anaId, p_month: FAKE_MONTH, p_kind: 'deep' }))
+  await failed(3)
+  assert.equal(await deepUsed(), 0)
+  await failed(2)
+  assert.equal(await deepUsed(), 2)
+  ok('three charged failures a month are free, and the rest count')
+
   const begun = await Promise.all(Array.from({ length: 20 }, (_, at) => begin(at % 2 ? anaId : betoId, at)))
   for (const one of begun) if (one.id) researchIds.add(one.id)
   assert.deepEqual([begun.filter((one) => one.state === 'started').length, begun.filter((one) => one.reason === 'paused').length], [5, 15])

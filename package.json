@@ -18,7 +18,8 @@
     "data:ipc": "node scripts/build-ipc.mjs",
     "pulso:metrics": "node scripts/pulso/metrics.mjs",
     "pulso:snapshot": "node scripts/pulso/snapshot.mjs",
-    "pulso:feature": "node scripts/pulso/feature.mjs"
+    "pulso:feature": "node scripts/pulso/feature.mjs",
+    "pulso:hide": "node scripts/pulso/hide.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

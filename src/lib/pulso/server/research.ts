@@ -6,18 +6,18 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { logFailure } from '@/lib/server/account'
 
-import { COUNTRIES, type Depth, type PulsoProblem, type Research, type ResearchReply, type ResearchRequest } from '../contract.ts'
+import { COUNTRIES, type Depth, type PulsoProblem, type Research, type ResearchReply, type ResearchRequest, type ResearchSummary } from '../contract.ts'
 import { budgetMonth, readLimits } from '../limits.ts'
 import { normalizeResearch, withLanguageNote } from '../normalize.ts'
 import { buildResearchRequest, PROMPT_VERSION } from '../prompts.ts'
 import { cacheKeyParts, cleanQuestion, questionProblem } from '../question.ts'
-import { call, pulsoAvailable, pulsoDb, RESEARCH_COLUMNS, toResearch, visibleMode } from './db.ts'
+import { call, pulsoAvailable, pulsoDb, RESEARCH_COLUMNS, toResearch, toSummary, visibleMode } from './db.ts'
 import { askExa } from './exa.ts'
 import { serviceMode, type ExaAnswer } from './exa-client.ts'
 import { creditsOut, priceOf, settle } from './spend.ts'
 
 const STATUS: Record<PulsoProblem, number> = {
-  invalid: 400, personal: 400, 'signed-out': 401, 'not-found': 404, quota: 429, rate: 429, paused: 503, off: 503, unavailable: 503,
+  invalid: 400, personal: 400, 'signed-out': 401, 'not-found': 404, quota: 429, rate: 429, daily: 429, paused: 503, off: 503, unavailable: 503,
 }
 
 export interface Outcome { status: number; body: ResearchReply }
@@ -72,7 +72,7 @@ async function readResearch(db: SupabaseClient, id: string): Promise<Research | 
 type Begun =
   | { state: 'cached' | 'pending'; id: string }
   | { state: 'started'; id: string; usage: string }
-  | { state: 'refused'; reason: 'paused' | 'quota' | 'rate' }
+  | { state: 'refused'; reason: 'paused' | 'quota' | 'rate' | 'daily' }
 
 /** Answers from the cache, joins an identical search already running, or pays for a new one. */
 export async function startResearch(userId: string, network: string, request: ResearchRequest): Promise<Outcome> {
@@ -121,55 +121,38 @@ export async function startResearch(userId: string, network: string, request: Re
 
 /** Research this person may open: what they asked, or what was shared or featured. */
 export async function openResearch(id: string, userId: string | null): Promise<{ research: Research; mine: boolean } | null> {
-  const db = pulsoDb()
-  const { data, error } = await db.from('pulso_research')
-    .select(`${RESEARCH_COLUMNS}, featured, result, pulso_history(user_id)`)
+  const { data, error } = await pulsoDb().from('pulso_research')
+    .select(`${RESEARCH_COLUMNS}, featured, result, pulso_history(user_id, shared)`)
     .eq('id', id).eq('mode', visibleMode()).maybeSingle()
   if (error) throw error
   if (!data) return null
-  const askers = data.pulso_history.map((entry) => entry.user_id)
-  const mine = userId !== null && askers.includes(userId)
-  // A link stops working once nobody who asked is left to close it.
-  const open = data.featured || (data.shared && askers.length > 0)
-  return mine || open ? { research: toResearch(data), mine } : null
-}
-
-const asked = async (db: SupabaseClient, id: string, userId: string) => {
-  const { data, error } = await db.from('pulso_history').select('research_id, pulso_research!inner(mode, state)')
-    .eq('research_id', id).eq('user_id', userId).eq('pulso_research.mode', visibleMode()).maybeSingle()
-  if (error) throw error
-  return data !== null
+  const own = userId === null ? undefined : data.pulso_history.find((entry) => entry.user_id === userId)
+  const shared = data.pulso_history.some((entry) => entry.shared)
+  if (own) return { research: toResearch(data, own.shared), mine: true }
+  return data.featured || shared ? { research: toResearch(data, shared), mine: false } : null
 }
 
 /** False when this person never asked it, which looks the same as not existing. */
 export async function shareResearch(id: string, userId: string, shared: boolean): Promise<boolean> {
-  const db = pulsoDb()
-  if (!(await asked(db, id, userId))) return false
-  const { data, error } = await db.from('pulso_research').update({ shared }).eq('id', id).eq('state', 'ready').select('id')
+  const { data, error } = await pulsoDb().from('pulso_history').update({ shared })
+    .eq('research_id', id).eq('user_id', userId).select('research_id')
   if (error) throw error
   return data.length === 1
 }
 
+/** The database also drops the question itself once nobody else asked it (pulso_forget). */
 export async function forgetResearch(id: string, userId: string): Promise<boolean> {
-  const db = pulsoDb()
-  if (!(await asked(db, id, userId))) return false
-  const removed = await db.from('pulso_history').delete().eq('research_id', id).eq('user_id', userId)
-  if (removed.error) throw removed.error
-  // The answer stays for others who ask the same, but a link nobody can close is closed.
-  const { count, error } = await db.from('pulso_history').select('user_id', { count: 'exact', head: true }).eq('research_id', id)
+  const { data, error } = await pulsoDb().from('pulso_history').delete()
+    .eq('research_id', id).eq('user_id', userId).select('research_id')
   if (error) throw error
-  if (count === 0) {
-    const closed = await db.from('pulso_research').update({ shared: false }).eq('id', id)
-    if (closed.error) throw closed.error
-  }
-  return true
+  return data.length === 1
 }
 
-export async function history(userId: string): Promise<Record<string, unknown>[]> {
+export async function history(userId: string): Promise<ResearchSummary[]> {
   const { data, error } = await pulsoDb().from('pulso_history')
-    .select(`asked_at, pulso_research!inner(${RESEARCH_COLUMNS})`)
+    .select(`asked_at, shared, pulso_research!inner(${RESEARCH_COLUMNS})`)
     .eq('user_id', userId).eq('pulso_research.mode', visibleMode()).neq('pulso_research.state', 'failed')
     .order('asked_at', { ascending: false }).limit(50)
   if (error) throw error
-  return data.map((entry) => entry.pulso_research as unknown as Record<string, unknown>)
+  return data.map((entry) => toSummary(entry.pulso_research as unknown as Record<string, unknown>, entry.shared))
 }

@@ -80,3 +80,14 @@ test('the same question in other words of punctuation shares a cache key, and no
   ]
   assert.equal(new Set([key(ask()), ...others]).size, 7)
 })
+
+test('a period next to a label is not a number, and more countries’ ids are caught', () => {
+  for (const text of [
+    'How did mobile payments 2024-2025 grow in Brazil?', '¿Cómo creció la telefonía móvil 2023-2025 en Chile?',
+    '¿Qué cambió entre CBU y CVU en 2024-2025?', 'Documento del BCRA 2024-2026 sobre billeteras', 'Argentina call money rate 2024-2025 trend',
+    '¿Qué dice la Resolución 4308/2024 sobre PSAV?', 'Pix moved R$ 26.455.000.000 in 2024', '¿Qué establece la NCG 514-2024 de la CMF?',
+  ]) assert.equal(questionProblem(text), null, text)
+  for (const text of [
+    '¿Qué deudas tiene el RUT 12345678-5 en Chile?', '¿Está registrado GODE561231GR8 en la CNBV?', 'Llamame al tel 4555.4444 por la cuenta',
+  ]) assert.equal(questionProblem(text), 'personal', text)
+})

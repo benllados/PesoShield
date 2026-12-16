@@ -10,11 +10,15 @@
  * the local database's budget, and answers already saved are never bought twice.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net'
 
 import { domainOf, tierOf } from '../src/data/pulso/sources.ts'
 import { budgetMonth, PRICE, readLimits } from '../src/lib/pulso/limits.ts'
 import { looksLike, normalizeResearch } from '../src/lib/pulso/normalize.ts'
 import { buildResearchRequest } from '../src/lib/pulso/prompts.ts'
+
+// As in src/instrumentation.ts: Node gives up on a connection after 250 ms otherwise.
+setDefaultAutoSelectFamilyAttemptTimeout(3000)
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]))
 const config = args.config ?? args.score

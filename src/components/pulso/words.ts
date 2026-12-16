@@ -82,6 +82,14 @@ export function problemWords(problem: AskProblem, t: Translate, depth?: Depth): 
         title: t('Esperá un momento', 'Wait a moment'),
         text: t('Hiciste varias búsquedas seguidas. Probá de nuevo en un minuto.', 'You’ve searched several times in a row. Try again in a minute.'),
       }
+    case 'daily':
+      return {
+        title: t('Por hoy no hay más búsquedas', 'No more searches today'),
+        text: t(
+          'Hay un tope diario para que el presupuesto alcance para todos, y hoy se llenó. Probá mañana. Todo lo publicado sigue disponible.',
+          'There’s a daily cap so the budget lasts for everyone, and today’s is full. Try tomorrow. Everything published is still available.',
+        ),
+      }
     case 'paused':
       return {
         title: t('No hay más búsquedas por este mes', 'No more searches this month'),

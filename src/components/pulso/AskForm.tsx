@@ -20,7 +20,7 @@ export interface Preset {
   country?: Country | null
 }
 
-/** Once the budget or the key is gone, asking again changes nothing. */
+/** Explained before anyone asks. The form stays open when paused: an answer already saved still opens. */
 const CLOSED: AskProblem[] = ['paused', 'off']
 /** Fixed by editing the question, so they are explained right under it. */
 const IN_TEXT: AskProblem[] = ['invalid', 'personal']
@@ -69,7 +69,7 @@ export function AskForm({ preset }: { preset: Preset | null }) {
 
   async function submit(event?: React.FormEvent) {
     event?.preventDefault()
-    if (working || closed) return
+    if (working || closed === 'off') return
     const text = question.replace(/\s+/g, ' ').trim()
     setRestored(false)
     if (text.length < QUESTION_MIN) return setProblem('invalid')
@@ -177,7 +177,7 @@ export function AskForm({ preset }: { preset: Preset | null }) {
             ))}
           </select>
         </div>
-        <Button type="submit" tone="yellow" disabled={Boolean(closed)} className="grow sm:grow-0 sm:px-10">
+        <Button type="submit" tone="yellow" disabled={closed === 'off'} className="grow sm:grow-0 sm:px-10">
           {t('Buscar', 'Search')}
         </Button>
       </div>

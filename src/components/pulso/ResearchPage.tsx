@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { Button, ButtonLink } from '@/components/ui'
@@ -9,7 +10,7 @@ import { useLocale } from '@/lib/locale'
 import type { Research, ResearchResult } from '@/lib/pulso/contract'
 
 import { openResearch, setShared } from './api'
-import { comeBackTo, forgetAsked, wasAsked } from './draft'
+import { comeBackTo, forgetAsked, saveDraft, wasAsked, type Draft } from './draft'
 import { Cites, SourceList, type Numbered } from './References'
 import { CopyLink, ExampleTag, PrintButton, PulsoPage, SectionHead } from './parts'
 import { track } from './track'
@@ -101,7 +102,7 @@ export function ResearchPage({ id, initial }: { id: string; initial: Research | 
     const words = problemWords('unavailable', t)
     return (
       <Notice title={words.title} text={words.text}>
-        <ButtonLink href={`/pulso?q=${encodeURIComponent(research.question)}`}>{t('Volver a preguntar', 'Ask again')}</ButtonLink>
+        <AskAgain draft={research}>{t('Volver a preguntar', 'Ask again')}</AskAgain>
       </Notice>
     )
   }
@@ -125,6 +126,21 @@ export function ResearchPage({ id, initial }: { id: string; initial: Research | 
       result={research.result}
       tools={mine ? <Sharing research={research} onChange={(shared) => setState({ mine, research: { ...research, shared } })} /> : <CopyLink path={`/pulso/consulta/${encodeURIComponent(id)}`} detail="research" />}
     />
+  )
+}
+
+/** Carries the question in this tab, not in the address: addresses end up in server logs. */
+function AskAgain({ draft, children }: { draft: Draft; children: ReactNode }) {
+  const router = useRouter()
+  return (
+    <Button
+      onClick={() => {
+        saveDraft({ question: draft.question, depth: draft.depth, country: draft.country })
+        router.push('/pulso')
+      }}
+    >
+      {children}
+    </Button>
   )
 }
 
@@ -168,6 +184,8 @@ function Answer({ research, result, tools }: { research: Research; result: Resea
   const all: Numbered[] = result.sources.map((source, index) => ({ number: index + 1, source }))
   const used = all.filter(({ number }) => cited.has(number - 1))
   const others = all.filter(({ number }) => !cited.has(number - 1))
+  // "Other" covers blogs, vendors and social posts. When most of an answer rests on them, say so first.
+  const thin = used.filter(({ source }) => source.tier === 'other').length * 2 > used.length
   const country = countryName(research.country, lang)
   const short = question.length > 70 ? `${question.slice(0, 67)}…` : question
 
@@ -200,6 +218,19 @@ function Answer({ research, result, tools }: { research: Research; result: Resea
                 {result.summary}
                 <Cites numbers={numbers(result.summaryCitations)} />
               </p>
+              {result.summaryCitations.length ? null : (
+                <p lang={lang} className="mt-3 text-[0.9375rem] text-muted">
+                  {t('Este resumen no trae citas propias. Las fuentes están en cada hallazgo.', 'This summary has no citations of its own. The sources are with each finding.')}
+                </p>
+              )}
+              {thin ? (
+                <p lang={lang} className="mt-4 max-w-[46rem] border-l-4 border-taxi pl-3 text-[0.9375rem]">
+                  {t(
+                    'La mayoría de las fuentes citadas no son oficiales, de la empresa ni de medios conocidos. Leé esta respuesta con más cuidado.',
+                    'Most of the sources cited aren’t official, from the company or from known news outlets. Read this answer with more care.',
+                  )}
+                </p>
+              ) : null}
             </section>
 
             {result.findings.length ? (
@@ -251,7 +282,7 @@ function Answer({ research, result, tools }: { research: Research; result: Resea
                 <ul>
                   {result.related.map((related) => (
                     <li key={related} className="border-b border-line">
-                      <Link href={`/pulso?q=${encodeURIComponent(related)}`} className="flex min-h-12 items-center py-3 leading-snug underline-offset-4 hover:underline">
+                      <Link href="/pulso" onClick={() => saveDraft({ question: related, depth: 'standard', country: research.country })} className="flex min-h-12 items-center py-3 leading-snug underline-offset-4 hover:underline">
                         {related}
                       </Link>
                     </li>

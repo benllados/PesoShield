@@ -16,7 +16,7 @@ import { TIMEOUT_MS, type ExaAnswer } from './exa-client.ts'
 import type { Ask } from './examples.ts'
 import { cacheKey, expiry, runResearch } from './research.ts'
 import { creditsOut, priceOf, settle, standing } from './spend.ts'
-import { briefsOfWeek, composeReport, finishedWeek, isDue, type Attempt } from './week.ts'
+import { briefsOfWeek, composeReport, finishedWeek, isDue, type Attempt, type Week } from './week.ts'
 
 /** Vercel stops the function at 300 s, so no search starts unless its full timeout still fits. */
 const STOP_MS = 285_000
@@ -102,7 +102,7 @@ class Run {
 async function storedBriefs(run: Run): Promise<Brief[]> {
   const since = new Date(Date.now() - 60 * 86_400_000).toISOString()
   const { data, error } = await run.db.from('pulso_briefs').select('data')
-    .eq('mode', run.mode).gte('found_at', since).order('found_at', { ascending: false }).limit(1000)
+    .eq('mode', run.mode).eq('hidden', false).gte('found_at', since).order('found_at', { ascending: false }).limit(1000)
   if (error) throw error
   return data.map((row) => row.data as Brief)
 }
@@ -175,19 +175,24 @@ async function refreshTopics(run: Run, topics: Topic[]): Promise<Step[]> {
 }
 
 /**
- * The week's report, made once and then left alone. Its sections are briefs
- * already stored, so it costs one deep search, for the overview.
+ * Reports for the last two finished weeks, each made once and then left alone.
+ * Looking two weeks back makes up for a run that was missed or ran out of time.
  */
-async function buildReport(run: Run): Promise<Step> {
-  // The week before last is only made up for if its own attempt failed.
-  const weeks = [finishedWeek(run.today, 2), finishedWeek(run.today)].filter((week, at) => at === 1 || run.last(`report:${week.slug}`)?.problem)
+async function buildReports(run: Run): Promise<Step[]> {
+  const weeks = [finishedWeek(run.today), finishedWeek(run.today, 2)]
   const { data, error } = await run.db.from('pulso_reports').select('slug, mode').in('slug', weeks.map((week) => week.slug))
   if (error) throw error
   // An example never replaces a real report; a real one does replace an example.
   const made = new Set(data.filter((row) => row.mode === run.mode || row.mode === 'live').map((row) => row.slug))
-  const week = weeks.find((one) => !made.has(one.slug) && isDue(run.last(`report:${one.slug}`), 0.9, new Date(), false))
-  if (!week) return { name: 'report', state: 'skipped', problem: 'not due' }
+  const missing = weeks.filter((week) => !made.has(week.slug) && isDue(run.last(`report:${week.slug}`), 0.9, new Date(), false))
+  if (missing.length === 0) return [{ name: 'report', state: 'skipped', problem: 'not due' }]
+  const steps: Step[] = []
+  for (const week of missing) steps.push(await buildReport(run, week))
+  return steps
+}
 
+/** Its sections are briefs already stored, so a report costs one deep search, for the overview. */
+async function buildReport(run: Run, week: Week): Promise<Step> {
   const briefs = briefsOfWeek(await storedBriefs(run), week)
   const name = `report:${week.slug}`
   if (briefs.length === 0) return { name, state: 'skipped', problem: 'no briefs' }
@@ -271,11 +276,11 @@ export async function refresh(options: RefreshOptions): Promise<{ service: strin
 
   if (options.examples) return { service: state, steps: await buildExamples(run) }
   if (one) return { service: state, steps: await refreshTopics(run, [one]) }
-  if (options.report) return { service: state, steps: [await buildReport(run)] }
+  if (options.report) return { service: state, steps: await buildReports(run) }
 
   // When personal searches ran out, the part of the budget kept for shared
   // updates still pays for these, half as often.
   const due = TOPICS.filter((topic) => isDue(run.last(topic.id), topic.everyDays, new Date(), state !== 'ok'))
   const steps = await refreshTopics(run, due)
-  return { service: state, steps: [...steps, await buildReport(run)] }
+  return { service: state, steps: [...steps, ...(await buildReports(run))] }
 }

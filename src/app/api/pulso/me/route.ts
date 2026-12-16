@@ -1,5 +1,5 @@
 import type { Me } from '@/lib/pulso/contract'
-import { pulsoAvailable, pulsoDb, toSummary, visibleMode } from '@/lib/pulso/server/db'
+import { pulsoAvailable, pulsoDb, visibleMode } from '@/lib/pulso/server/db'
 import { history } from '@/lib/pulso/server/research'
 import { signedInId } from '@/lib/pulso/server/session'
 import { allowance, standing } from '@/lib/pulso/server/spend'
@@ -16,7 +16,7 @@ export async function GET() {
     const db = pulsoDb()
     const { state, tier } = await standing(db)
     const [left, asked] = userId ? await Promise.all([allowance(db, userId, tier), history(userId)]) : [null, []]
-    return reply({ service: state, mode, signedIn: userId !== null, allowance: left, history: asked.map(toSummary) } satisfies Me)
+    return reply({ service: state, mode, signedIn: userId !== null, allowance: left, history: asked } satisfies Me)
   } catch (error) {
     logFailure('pulso-me', error)
     return reply({ error: 'unavailable' }, 503)
