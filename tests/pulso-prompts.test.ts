@@ -92,7 +92,7 @@ test('a chosen country is added to the question once', () => {
 test('regulation asks once for official pages and names the months, as it can’t filter by date', () => {
   const official = 'Prefer a specific primary or official answer page. '
   for (const query of ['Normas del BCRA', `${official}Normas del BCRA`]) {
-    assert.equal(buildTopicRequest(topic('regulation', { query }), '2027-01-10').query, `${official}Normas del BCRA, January 2027, December 2026`)
+    assert.equal(buildTopicRequest(topic('regulation', { query }), '2027-01-10').query, `${official}Normas del BCRA, January 2027, December 2026, date of entry into force`)
   }
   assert.equal(requests.news.query, 'fintech news')
 })

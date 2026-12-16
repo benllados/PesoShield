@@ -3,11 +3,11 @@ import 'server-only'
 import { unstable_cache } from 'next/cache'
 import { connection } from 'next/server'
 
-import saved from '@/data/pulso/snapshot.json'
+import snapshotFile from '@/data/pulso/snapshot.json'
 import { logFailure } from '@/lib/server/account'
 
 import type { Brief, Category, Country, Mode, Report, ReportSummary, Research, ResearchSummary } from '../contract.ts'
-import { dedupeBriefs } from '../normalize.ts'
+import { dedupeBriefs, withCurrentStatus } from '../normalize.ts'
 import { pulsoAvailable, pulsoDb, RESEARCH_COLUMNS, toSummary, visibleMode } from './db.ts'
 import { openResearch } from './research.ts'
 
@@ -16,13 +16,15 @@ import { openResearch } from './research.ts'
  * behind it (npm run pulso:snapshot), so the pages keep working without a
  * database, and none of these functions throw for a database problem.
  */
-const snapshot = saved as unknown as { briefs: Brief[]; reports: Report[]; research: Research[]; updatedAt: string | null }
+const snapshot = snapshotFile as unknown as { briefs: Brief[]; reports: Report[]; research: Research[]; updatedAt: string | null }
 
 /** Cleared with this tag after every refresh. */
 export const CACHE_TAG = 'pulso'
 const cached = <A extends unknown[], T>(name: string, load: (mode: Mode, ...rest: A) => Promise<T>) =>
   // The mode is part of the key: examples and real rows never share an entry.
   unstable_cache(load, ['pulso', name], { tags: [CACHE_TAG], revalidate: 900 })
+
+const today = () => new Date().toISOString().slice(0, 10)
 
 /** Null when the database is missing or fails. Errors are not cached, so the next visit tries again. */
 async function attempt<T>(where: string, read: () => Promise<T>): Promise<T | null> {
@@ -60,12 +62,13 @@ export interface BriefFilter {
 /** Newest first, undated last. */
 export async function listBriefs(filter: BriefFilter = {}): Promise<{ briefs: Brief[]; updatedAt: string | null }> {
   const stored = await attempt('pulso-briefs', () => loadBriefs(visibleMode()))
-  const { briefs, updatedAt } = stored && stored.briefs.length > 0 ? stored : snapshot
+  const { briefs: saved, updatedAt } = stored && stored.briefs.length > 0 ? stored : snapshot
+  const briefs = saved.map((brief) => withCurrentStatus(brief, today()))
   const { kind, country, category, company, limit } = filter
   const found = briefs.filter((brief) => (!kind || brief.kind === kind) && (!country || brief.country === country)
     && (!category || brief.category === category) && (!company || brief.company === company))
-  // The same story can be both general news and a company's, so a mixed list shows it once.
-  return { briefs: (kind ? found : dedupeBriefs(found)).slice(0, limit), updatedAt }
+  // Several topics can bring the same story, so a list shows it once.
+  return { briefs: dedupeBriefs(found).slice(0, limit), updatedAt }
 }
 
 const loadReports = cached('reports', async (mode) => {
@@ -105,7 +108,9 @@ const loadReport = cached('report', async (mode, slug: string) => {
 export async function getReport(slug: string): Promise<Report | null> {
   if (!/^\d{4}-w\d{2}$/.test(slug)) return null
   const stored = await attempt('pulso-report', () => loadReport(visibleMode(), slug))
-  return stored ?? snapshot.reports.find((report) => report.slug === slug) ?? null
+  const report = stored ?? snapshot.reports.find((one) => one.slug === slug) ?? null
+  const current = (list: Brief[]) => list.map((brief) => withCurrentStatus(brief, today()))
+  return report && { ...report, developments: current(report.developments), regulation: current(report.regulation) }
 }
 
 const UUID = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i

@@ -11,7 +11,7 @@ import { domainOf, tierOf } from '../../data/pulso/sources.ts'
 import type { Topic } from '../../data/pulso/types.ts'
 import {
   CATEGORIES, COMPANY_EVENTS, COUNTRIES, REGULATION_STATUS,
-  type Bilingual, type Brief, type Category, type CompanyEvent, type Finding, type Mode, type PulsoLang, type Report,
+  type RegulationStatus, type Bilingual, type Brief, type Category, type CompanyEvent, type Finding, type Mode, type PulsoLang, type Report,
   type ResearchResult, type Source,
 } from './contract.ts'
 import { WINDOW_DAYS } from './prompts.ts'
@@ -272,22 +272,42 @@ function similarity(a: string, b: string): number {
   return shared / (left.size + right.size - shared)
 }
 
-/**
- * Keeps the first telling of each story, and none already in `known`. Two are
- * the same when they share their main page and nearly the same headline.
- */
-export function dedupeBriefs(briefs: Brief[], known: Brief[] = []): Brief[] {
-  const told = new Map<string | null, string[]>()
-  const isNew = (brief: Brief) => {
-    const page = pageKey(brief.sources[0]?.url)
-    const headlines = told.get(page) ?? []
-    if (headlines.some((headline) => similarity(headline, brief.headline.en) >= 0.6)) return false
-    told.set(page, [...headlines, brief.headline.en])
-    return true
-  }
-  known.forEach(isNew)
-  return briefs.filter(isNew)
+/** Two tellings of one story: the same main page and headline, or the same company's news on the same days. */
+function sameStory(a: Brief, b: Brief): boolean {
+  const alike = similarity(a.headline.en, b.headline.en)
+  const page = (brief: Brief) => pageKey(brief.sources[0]?.url)
+  if (page(a) === page(b) && alike >= 0.6) return true
+  if (!a.company || a.company !== b.company || !a.date || !b.date || Math.abs(daysApart(a.date, b.date)) > 2) return false
+  const pages = new Set(a.sources.map((source) => pageKey(source.url)))
+  return alike >= 0.4 || (a.category === b.category && b.sources.some((source) => pages.has(pageKey(source.url))))
 }
+
+/** Keeps the first telling of each story, and none already in `known`. */
+export function dedupeBriefs(briefs: Brief[], known: Brief[] = []): Brief[] {
+  const kept: Brief[] = []
+  for (const brief of briefs) if (![...known, ...kept].some((told) => sameStory(told, brief))) kept.push(brief)
+  return kept
+}
+
+/** Government portals that several bodies share: an address there doesn't say which one spoke. */
+const SHARED_PORTALS = ['gob.mx', 'gov.br', 'argentina.gob.ar']
+
+/** The regulator whose own site is the main source. Exa allows ten fields, and this one can be read off the address. */
+const issuer = ([main]: Source[]) => REGULATORS.find(({ domains }) => domains.some((domain) =>
+  !SHARED_PORTALS.includes(domain) && (main.domain === domain || main.domain.endsWith(`.${domain}`))))?.name ?? null
+
+/**
+ * A rule counts as in force only from a start date that a source states. In the
+ * first live run the model called a rule in force that started two weeks later.
+ */
+export function regulationStatus(claimed: RegulationStatus, effective: string | null | undefined, today: string): RegulationStatus {
+  if (claimed !== 'in_force' && claimed !== 'approved') return claimed
+  return effective && effective <= today ? 'in_force' : 'approved'
+}
+
+/** A rule approved last month may apply today, so stored items are read again against the calendar. */
+export const withCurrentStatus = (brief: Brief, today: string): Brief =>
+  (brief.status ? { ...brief, status: regulationStatus(brief.status, brief.effective, today) } : brief)
 
 export type BriefsOutcome =
   | { ok: true; briefs: Brief[]; dropped: number }
@@ -316,6 +336,7 @@ export function normalizeBriefs(value: unknown, topic: Topic, today: string, mod
     const date = (stated && stated <= today ? stated : null) ?? pages.find((page) => page.published)?.published ?? null
     if (!regulation && (!date || daysApart(date, today) > WINDOW_DAYS)) return []
 
+    const effective = regulation ? validDay(item.effective_date) : null
     const event = topic.kind === 'company' ? oneOf(item.event, COMPANY_EVENTS) ?? 'other' : null
     const country = item.country === 'regional' ? null : oneOf(item.country, COUNTRIES) ?? topic.country
     const company = topic.company ?? (topic.kind === 'news' ? companySlug(item.company) : null)
@@ -333,8 +354,9 @@ export function normalizeBriefs(value: unknown, topic: Topic, today: string, mod
       date,
       headline,
       summary,
-      status: regulation ? oneOf(item.status, REGULATION_STATUS) ?? 'unclear' : null,
-      institution: regulation ? plain(item.institution, 120) || null : null,
+      status: regulation ? regulationStatus(oneOf(item.status, REGULATION_STATUS) ?? 'unclear', effective, today) : null,
+      effective,
+      institution: regulation ? issuer(pages) : null,
       impact: regulation ? pair(item, 'impact', 400) : null,
       sources: pages,
       mode,

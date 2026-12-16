@@ -104,7 +104,7 @@ function NewsItem({ brief }: { brief: Brief }) {
         </div>
         <div className="flex flex-col gap-1 text-sm lg:pt-1.5">
           <Facts brief={brief} date={false} />
-          {brief.kind === 'regulation' ? <Status status={brief.status} /> : null}
+          {brief.kind === 'regulation' ? <Status brief={brief} /> : null}
           {company ? (
             <p>
               <Link href={`/pulso/radar/${company.slug}`} className="link inline-block py-1 max-lg:py-3">

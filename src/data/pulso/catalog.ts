@@ -235,6 +235,7 @@ export const TOPICS: Topic[] = [
   { id: 'payments', kind: 'news', country: null, category: 'payments', company: null, everyDays: WEEKLY, query: 'Cross-border payments and remittances in Latin America: new services, corridors and partnerships' },
   { id: 'digital-assets', kind: 'news', country: null, category: 'digital-assets', company: null, everyDays: WEEKLY, query: 'Stablecoins and digital assets in Latin America: adoption, products and companies' },
   { id: 'expansion', kind: 'news', country: null, category: 'expansion', company: null, everyDays: WEEKLY, query: 'Fintech or digital bank expands to a new Latin American country, launch or banking licence' },
+  { id: 'macro', kind: 'news', country: null, category: 'macro', company: null, everyDays: WEEKLY, query: 'Central bank interest rate decisions, inflation and exchange rates in Argentina, Brazil, Mexico, Colombia and Chile' },
 
   { id: 'company-arq', kind: 'company', country: null, category: 'payments', company: 'arq', everyDays: WEEKLY, query: 'Noticias de ARQ, la app financiera antes llamada DolarApp: productos, inversión y expansión' },
   { id: 'company-nubank', kind: 'company', country: null, category: 'banking', company: 'nubank', everyDays: WEEKLY, query: 'Nubank (Nu Holdings) news in Brazil, Mexico and Colombia: products, results and licences' },

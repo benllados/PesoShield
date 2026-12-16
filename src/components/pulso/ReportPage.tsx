@@ -142,7 +142,7 @@ function Item({ brief, numbers }: { brief: Brief; numbers: number[] }) {
         </span>
         {brief.kind === 'regulation' ? (
           <span className="text-ink">
-            <Status status={brief.status} />
+            <Status brief={brief} />
           </span>
         ) : null}
       </p>

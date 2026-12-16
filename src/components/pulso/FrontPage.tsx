@@ -177,7 +177,7 @@ export function FrontPage({
                     <p className="text-sm text-muted">
                       <ExampleTag mode={brief.mode} />
                       <span className="mr-3 text-ink">
-                        <Status status={brief.status} />
+                        <Status brief={brief} />
                       </span>
                       {countryName(brief.country, lang) ? `${countryName(brief.country, lang)}, ` : ''}
                       <Day value={brief.date} />

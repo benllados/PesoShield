@@ -113,7 +113,7 @@ function RegulationTable({ briefs }: { briefs: Brief[] }) {
               <Day value={brief.date} />
             </td>
             <td role="cell" className="text-[0.9375rem] max-lg:inline-block">
-              <Status status={brief.status} />
+              <Status brief={brief} />
             </td>
             <td role="cell">
               <h2 className="text-xl leading-snug tracking-[-0.01em]">{brief.headline[lang]}</h2>

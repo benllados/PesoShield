@@ -5,7 +5,8 @@ import { test } from 'node:test'
 import type { Topic } from '../src/data/pulso/types.ts'
 import type { Brief, ResearchResult, Source } from '../src/lib/pulso/contract.ts'
 import {
-  dedupeBriefs, looksLike, normalizeBriefs, normalizeReport, normalizeResearch, plain, validDay, withLanguageNote,
+  dedupeBriefs, looksLike, normalizeBriefs, normalizeReport, normalizeResearch, plain,
+  regulationStatus, validDay, withCurrentStatus, withLanguageNote,
 } from '../src/lib/pulso/normalize.ts'
 import { fillExample } from '../src/lib/pulso/server/examples.ts'
 
@@ -119,11 +120,26 @@ test('recorded regulation answers become briefs', () => {
   assert.equal(list.length, 2)
   for (const brief of list) checkSources(brief.sources, argentina)
   const [first, second] = list
-  assert.deepEqual([first.kind, first.country, first.category, first.status, first.date], ['regulation', 'ar', 'regulation', 'in_force', '2026-12-04'])
+  assert.deepEqual([first.kind, first.country, first.category, first.status, first.date], ['regulation', 'ar', 'regulation', 'approved', '2026-12-04'])
+  assert.equal(argentina.output.content.items[0].status, 'in_force', 'the answer claims more than its date supports')
   assert.equal(second.status, 'consultation')
   assert.ok(first.impact?.es && first.impact.en && first.institution)
   assert.equal(first.sources[0].tier, 'official')
   assert.match(first.id, /^[\da-f]{20}$/)
+})
+
+test('a rule is in force only from a start date that a source states', () => {
+  const day = '2026-12-16'
+  assert.equal(regulationStatus('in_force', '2027-01-01', day), 'approved')
+  assert.equal(regulationStatus('in_force', null, day), 'approved')
+  assert.equal(regulationStatus('approved', '2026-12-16', day), 'in_force')
+  assert.equal(regulationStatus('proposal', '2026-01-01', day), 'proposal')
+  assert.equal(regulationStatus('consultation', null, day), 'consultation')
+  const answer = read('regulation-ar')
+  answer.output.content.items[0].effective_date = '2027-01-01'
+  const [brief] = briefs(answer, topic('regulation', { country: 'ar', category: 'regulation' }))
+  assert.deepEqual([brief.status, brief.effective], ['approved', '2027-01-01'])
+  assert.equal(withCurrentStatus(brief, '2027-01-01').status, 'in_force')
 })
 
 test('a link the model wrote wrongly is never used', () => {
@@ -249,9 +265,21 @@ test('a measure that applies later is dated by its page, never after today', () 
   assert.equal(briefs(news({ date: '2027-03-01' }, { publishedDate: null }), about)[0].date, null)
 })
 
+test('the institution comes from the regulator’s own address, not from a shared portal', () => {
+  const at = (url: string) => {
+    const answer = news({})
+    const was = (answer.results[0] as { url: string }).url
+    return briefs(JSON.parse(JSON.stringify(answer).replaceAll(was, url)), topic('regulation'))[0].institution
+  }
+  assert.match(at('https://www.bcra.gob.ar/a.pdf')!, /Central/)
+  assert.match(at('https://www.bcb.gov.br/a')!, /Banco Central do Brasil/)
+  assert.equal(at('https://dof.gob.mx/nota.php'), null)
+  assert.equal(at('https://www.argentina.gob.ar/normativa/1'), null)
+})
+
 test('unknown values fall back instead of being stored', () => {
-  const [regulation] = briefs(news({ status: 'law', institution: '<i>CNBV</i>', impact_es: 'Podría subir costos.' }), topic('regulation', { country: 'mx' }))
-  assert.deepEqual([regulation.status, regulation.institution, regulation.impact], ['unclear', 'CNBV', null])
+  const [regulation] = briefs(news({ status: 'law', impact_es: 'Podría subir costos.' }), topic('regulation', { country: 'mx' }))
+  assert.deepEqual([regulation.status, regulation.institution, regulation.impact], ['unclear', null, null])
   const [one] = briefs(news({ category: 'sports', country: 'us', company: 'Ualá (Argentina)' }), topic('news', { country: 'co', category: 'payments' }))
   assert.deepEqual([one.category, one.country, one.company, one.event, one.status], ['payments', 'co', 'uala', null, null])
   assert.equal(briefs(news({ country: 'regional' }), topic('news', { country: 'co' }))[0].country, null)
@@ -288,4 +316,16 @@ test('a report needs sources for its overview and for each opportunity', () => {
   assert.ok(withOverview.ok)
   assert.deepEqual(withOverview.text.opportunities, [])
   assert.deepEqual(normalizeReport(answer(content, results, []), TODAY), { ok: false, problem: 'ungrounded' })
+})
+
+test('one company’s story told by two outlets appears once', () => {
+  const [base] = briefs(news({}), topic('news'))
+  const told = (change: Partial<Brief>, url: string): Brief => ({ ...base, company: 'mercado-pago', date: '2026-12-01', ...change, sources: [{ ...base.sources[0], url }] })
+  const first = told({ headline: { es: '', en: 'Mercado Pago obtains banking license from BCRA to launch Mercado Banco' } }, 'https://a.com/1')
+  const second = told({ headline: { es: '', en: 'Mercado Pago obtains banking license from the Central Bank of Argentina' } }, 'https://b.com/2')
+  const later = told({ date: '2026-12-11', headline: { es: '', en: 'Mercado Pago obtains banking license in Chile' } }, 'https://c.com/3')
+  const other = told({ headline: { es: '', en: 'Mercado Pago launches a credit card in Mexico' } }, 'https://d.com/4')
+  assert.deepEqual(dedupeBriefs([first, second, later, other]), [first, later, other])
+  assert.deepEqual(dedupeBriefs([second], [first]), [])
+  assert.equal(dedupeBriefs([{ ...first, company: null }, { ...second, company: null }]).length, 2, 'without a company it can’t be sure')
 })

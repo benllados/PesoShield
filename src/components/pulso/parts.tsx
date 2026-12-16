@@ -7,7 +7,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Button, cn } from '@/components/ui'
 import { CATEGORY_NAMES } from '@/data/pulso/catalog'
 import { useLocale, usePageTitle } from '@/lib/locale'
-import type { Brief, Mode, RegulationStatus, Source } from '@/lib/pulso/contract'
+import type { Brief, Mode, Source } from '@/lib/pulso/contract'
 
 import { track } from './track'
 import { STATUS_NAMES, TIER_NAMES, countryName, realDay } from './words'
@@ -155,13 +155,21 @@ export function Facts({ brief, date = true, domain = false }: { brief: Brief; da
 }
 
 /** Always a word. The mark only makes rules already in force quicker to spot. */
-export function Status({ status }: { status: RegulationStatus | null }) {
-  const { lang } = useLocale()
+export function Status({ brief: { status, effective } }: { brief: Pick<Brief, 'status' | 'effective'> }) {
+  const { t, lang } = useLocale()
   const settled = status === 'in_force' || status === 'approved'
   return (
-    <span className="inline-flex items-baseline gap-2 whitespace-nowrap font-medium">
-      <span aria-hidden="true" className={cn('size-2 border border-ink', status === 'in_force' ? 'bg-ink' : settled ? 'bg-field' : 'bg-white')} />
-      {STATUS_NAMES[status ?? 'unclear'][lang]}
+    <span>
+      <span className="inline-flex items-baseline gap-2 whitespace-nowrap font-medium">
+        <span aria-hidden="true" className={cn('size-2 border border-ink', status === 'in_force' ? 'bg-ink' : settled ? 'bg-field' : 'bg-white')} />
+        {STATUS_NAMES[status ?? 'unclear'][lang]}
+      </span>
+      {status === 'approved' && effective ? (
+        <span className="text-muted">
+          {t(', desde el ', ', from ')}
+          <Day value={effective} />
+        </span>
+      ) : null}
     </span>
   )
 }

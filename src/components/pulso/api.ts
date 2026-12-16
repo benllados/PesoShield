@@ -5,7 +5,7 @@ import type { Me, PulsoProblem, Research, ResearchReply, ResearchRequest } from 
 import type { AskProblem } from './words'
 
 /** Longer than the slowest deep search, so the server normally answers first. */
-const GIVE_UP_MS = 100_000
+const GIVE_UP_MS = 125_000
 
 export async function ask(request: ResearchRequest): Promise<{ research: Research } | { problem: AskProblem }> {
   try {

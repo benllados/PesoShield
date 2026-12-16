@@ -86,6 +86,8 @@ export interface Brief {
   summary: Bilingual
   /** Regulation only. */
   status: RegulationStatus | null
+  /** Regulation only: the day it starts to apply, when a source states one. Decides between approved and in force. */
+  effective?: string | null
   institution: string | null
   /** Regulation only. Conditional wording, shown as interpretation and not as fact. */
   impact: Bilingual | null

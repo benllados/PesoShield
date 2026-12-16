@@ -62,7 +62,7 @@ test('every country has regulators, a news topic and a regulation topic', () => 
 })
 
 test('topics point to real companies, and every company has one', () => {
-  assert.equal(TOPICS.length, 24)
+  assert.equal(TOPICS.length, 25)
   const slugs = COMPANIES.map(c => c.slug)
   for (const t of TOPICS) {
     assert.equal(t.kind === 'company', t.company !== null, t.id)
