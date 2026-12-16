@@ -2,7 +2,6 @@
 
 import { PageHead } from '@/components/PageHead'
 import { ExternalLink } from '@/components/ui'
-import { PHOTOS } from '@/data/photos'
 import { useLocale, usePageTitle } from '@/lib/locale'
 
 export function Help() {
@@ -48,7 +47,7 @@ export function Help() {
 
   return (
     <>
-      <PageHead photo="ayuda" title={t('Ayuda', 'Help')} />
+      <PageHead footage="ayuda" title={t('Ayuda', 'Help')} />
       <dl className="wrap pb-10 pt-10 [&>div:first-child]:border-t-0 md:pt-14">
         {questions.map(([question, answer]) => (
           <div key={question} className="grid gap-x-16 gap-y-3 border-t border-line py-8 md:grid-cols-[1fr_1.4fr]">
@@ -57,21 +56,13 @@ export function Help() {
           </div>
         ))}
       </dl>
-      <section id="fotos" className="wrap scroll-mt-24 border-t border-line pb-24 pt-8">
-        <h2 className="text-2xl leading-tight">{t('Fotos de Buenos Aires', 'Photos of Buenos Aires')}</h2>
-        <p className="mt-2 text-base text-muted">{t('Recortadas para cada página.', 'Cropped for each page.')}</p>
-        <ul className="mt-5 grid gap-x-16 text-base md:grid-cols-2">
-          {PHOTOS.map((photo) => (
-            <li key={photo.url} className="py-2">
-              <ExternalLink href={photo.url}>{photo.title}</ExternalLink>, {photo.author},{' '}
-              {photo.licenceUrl ? (
-                <ExternalLink href={photo.licenceUrl}>{photo.licence}</ExternalLink>
-              ) : (
-                t('dominio público', 'public domain')
-              )}
-            </li>
-          ))}
-        </ul>
+      <section id="videos" className="wrap scroll-mt-24 border-t border-line pb-24 pt-8">
+        <h2 className="text-2xl leading-tight">{t('Videos de Buenos Aires', 'Videos of Buenos Aires')}</h2>
+        <p className="mt-2 text-base text-muted">
+          {t('Publicados en 2020 en', 'Published in 2020 on')}{' '}
+          <ExternalLink href="https://coverr.co/license">Coverr</ExternalLink>.{' '}
+          {t('Recortados para cada página.', 'Cut for each page.')}
+        </p>
       </section>
     </>
   )

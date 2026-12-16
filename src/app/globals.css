@@ -219,19 +219,7 @@ dialog[open]::backdrop {
   z-index: 3;
 }
 
-.drift {
-  animation: drift 28s ease-in-out infinite alternate;
-}
-@keyframes drift {
-  to {
-    transform: scale(1.07);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .drift {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }

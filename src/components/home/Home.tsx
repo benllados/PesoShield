@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 
-import { BackgroundPhoto } from '@/components/BackgroundPhoto'
+import { BackgroundVideo } from '@/components/BackgroundVideo'
 import { AmountInput, Bar, ButtonLink, ExternalLink, cn } from '@/components/ui'
 import { RESEARCH } from '@/data/research'
 import history from '@/data/savings-history.json'
@@ -42,7 +42,7 @@ export function Home({
   return (
     <>
       <section className="page-banner relative isolate flex min-h-[44rem] flex-col justify-end text-white md:min-h-[calc(100svh-5rem)]">
-        <BackgroundPhoto name="hero" tall className="-z-20" />
+        <BackgroundVideo name="hero" tall className="-z-20" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(11_14_20/.6),rgb(11_14_20/.54)_35%,rgb(11_14_20/.68))]" />
         <div className="wrap flex flex-col gap-4 pb-8 pt-36">
           <h1 className="display">
@@ -148,7 +148,7 @@ export function Home({
 
       <section className="grid bg-night text-white md:grid-cols-2">
         <div className="relative min-h-80 md:min-h-[38rem]">
-          <BackgroundPhoto name="life" />
+          <BackgroundVideo name="life" />
         </div>
         <MonthPreview />
       </section>

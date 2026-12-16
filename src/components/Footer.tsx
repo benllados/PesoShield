@@ -20,8 +20,8 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/ayuda#fotos" className="link">
-                {t('Fotos', 'Photo credits')}
+              <Link href="/ayuda#videos" className="link">
+                {t('Videos', 'Video credits')}
               </Link>
             </li>
             <li>

@@ -74,7 +74,7 @@ export function Converter({
 
   return (
     <>
-      <PageHead photo="convertir" title={t('Convertir', 'Convert')} />
+      <PageHead footage="convertir" title={t('Convertir', 'Convert')} />
 
       <section className="bg-taxi">
         <div className="wrap grid gap-x-16 gap-y-7 py-9 md:grid-cols-2 md:items-end md:py-12">

@@ -25,7 +25,7 @@ export function PropertyPage() {
   if (status === 'loading') {
     return (
       <>
-        <PageHead photo="patrimonio" title={t('Patrimonio', 'Property')} />
+        <PageHead footage="patrimonio" title={t('Patrimonio', 'Property')} />
         <div className="min-h-[50vh]" aria-busy="true" />
       </>
     )
@@ -34,7 +34,7 @@ export function PropertyPage() {
   if (status === 'error') {
     return (
       <>
-        <PageHead photo="patrimonio" title={t('Patrimonio', 'Property')}>
+        <PageHead footage="patrimonio" title={t('Patrimonio', 'Property')}>
           {t(
             'No pudimos abrir tu cuenta. Tus datos siguen guardados: revisá la conexión y probá de nuevo.',
             'We couldn’t open your account. Your data is still saved: check your connection and try again.',
@@ -49,7 +49,7 @@ export function PropertyPage() {
 
   return (
     <>
-      <PageHead photo="patrimonio" title={t('Patrimonio', 'Property')}>
+      <PageHead footage="patrimonio" title={t('Patrimonio', 'Property')}>
         {/* With nothing saved yet, the explanation below does this job. */}
         {properties.length > 0
           ? t('Cuánto vale lo que tenés y cómo cambia con el tiempo.', 'What your property is worth and how that changes over time.')

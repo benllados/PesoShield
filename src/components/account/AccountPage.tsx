@@ -23,7 +23,7 @@ export function AccountPage() {
   if (status === 'error') {
     return (
       <>
-        <PageHead photo="cuenta" title={t('Tu cuenta', 'Your account')}>
+        <PageHead footage="cuenta" title={t('Tu cuenta', 'Your account')}>
           {t('No pudimos abrir tu cuenta. Tus datos siguen guardados.', 'We couldn’t open your account. Your data is still saved.')}
         </PageHead>
         <div className="wrap pb-24 pt-10">
@@ -41,7 +41,7 @@ export function AccountPage() {
       <SignForm expired={expired} />
     ) : (
       <>
-        <PageHead photo="cuenta" title={t('Tu cuenta', 'Your account')}>
+        <PageHead footage="cuenta" title={t('Tu cuenta', 'Your account')}>
           {t(
             'Las cuentas no están disponibles por ahora. Podés usar Mi mes igual: queda guardado en este navegador.',
             'Accounts aren’t available right now. You can still use My month: it stays saved in this browser.',
@@ -71,7 +71,7 @@ function Details({ name, email }: { name: string; email: string }) {
 
   return (
     <>
-      <PageHead photo="cuenta" title={t(`Hola, ${name || email}`, `Hello, ${name || email}`)}>
+      <PageHead footage="cuenta" title={t(`Hola, ${name || email}`, `Hello, ${name || email}`)}>
         {t(`Entraste con ${email}.`, `Signed in as ${email}.`)}
       </PageHead>
 

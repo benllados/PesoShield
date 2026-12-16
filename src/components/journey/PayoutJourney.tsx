@@ -137,7 +137,7 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
 
   return (
     <>
-      <PageHead photo="cobrar" title={t('Cobrar del exterior', 'Get paid from abroad')}>
+      <PageHead footage="cobrar" title={t('Cobrar del exterior', 'Get paid from abroad')}>
         {t(
           'Cuántos pesos te llegan, cuánto valor conservan y cuántos meses te cubren.',
           'How many pesos arrive, how well they hold their value, and how many months they cover.',

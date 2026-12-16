@@ -82,7 +82,7 @@ export function MonthPage() {
   if (!month || account.status === 'loading') {
     return (
       <>
-        <PageHead photo="mes" title={t('Mi mes', 'My month')} />
+        <PageHead footage="mes" title={t('Mi mes', 'My month')} />
         <div className="min-h-[60vh]" aria-busy="true" />
       </>
     )
@@ -91,7 +91,7 @@ export function MonthPage() {
   if (account.status === 'error') {
     return (
       <>
-        <PageHead photo="mes" title={t('Mi mes', 'My month')} />
+        <PageHead footage="mes" title={t('Mi mes', 'My month')} />
         <div className="wrap min-h-[50vh] pb-24 pt-10">
           <p role="alert" className="mb-8 max-w-[34rem] text-xl">
             {t(
@@ -210,7 +210,7 @@ export function MonthPage() {
 
   return (
     <>
-      <PageHead photo="mes" title={t('Mi mes', 'My month')}>
+      <PageHead footage="mes" title={t('Mi mes', 'My month')}>
         <div className="flex flex-wrap items-center gap-x-6">
           <p aria-live="polite" className="w-full text-3xl font-medium first-letter:uppercase sm:w-auto">
             {f.month(month)}

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from 'react'
 
-import { BackgroundPhoto } from '@/components/BackgroundPhoto'
+import { BackgroundVideo } from '@/components/BackgroundVideo'
 import { Field, inputStyle } from '@/components/ui'
 import { useLocale } from '@/lib/locale'
 import type { AccountProblem } from '@/lib/account'
@@ -56,7 +56,7 @@ export function AccountForm({
   return (
     <div className="grid md:min-h-[calc(100svh-4.5rem)] md:grid-cols-2">
       <header className="page-banner relative isolate flex min-h-64 flex-col justify-end text-white">
-        <BackgroundPhoto name="cuenta" className="-z-20" />
+        <BackgroundVideo name="cuenta" className="-z-20" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(11_14_20/.35),rgb(11_14_20/.35)_35%,rgb(11_14_20/.8))]" />
         <div className="px-[clamp(20px,4.5vw,64px)] pb-8 pt-12 md:pb-16">
           <h1 key={title} className="display arrive">
