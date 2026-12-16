@@ -191,7 +191,7 @@ export function PensionDialog({
           >
             <div className="h-full bg-ink transition-[width] duration-300" style={{ width: `${Math.max(4, step.progress * 100)}%` }} />
           </div>
-          <p className="text-muted">{t('Puede tardar unos segundos.', 'This can take a few seconds.')}</p>
+          <p className="text-muted">{t('La primera vez puede tardar un minuto o más, según tu conexión.', 'The first time can take a minute or more, depending on your connection.')}</p>
           <Button
             tone="outline"
             onClick={() => {

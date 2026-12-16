@@ -31,7 +31,6 @@ function person() {
       method,
       headers: {
         'content-type': 'application/json',
-        ...(process.env.BYPASS && { 'x-vercel-protection-bypass': process.env.BYPASS }),
         cookie: [...cookies].map(([k, v]) => `${k}=${v}`).join('; '),
         ...headers,
       },
