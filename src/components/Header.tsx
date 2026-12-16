@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
+import { PulsoHeader } from '@/components/pulso/PulsoHeader'
+import { ReturnToPulso } from '@/components/pulso/ReturnToPulso'
 import { cn } from '@/components/ui'
 import { useAccount } from '@/lib/account'
 import { useLocale, type Lang } from '@/lib/locale'
@@ -15,8 +17,19 @@ const LINKS = [
   { href: '/convertir', es: 'Convertir', en: 'Convert' },
 ] as const
 
-/** Clear over the home photo, solid everywhere else and once the page scrolls. */
+/** Pulso has its own sections, so it brings its own header. */
 export function Header() {
+  const inPulso = /^\/pulso(\/|$)/.test(usePathname())
+  return (
+    <>
+      <ReturnToPulso />
+      {inPulso ? <PulsoHeader /> : <SiteHeader />}
+    </>
+  )
+}
+
+/** Clear over the home photo, solid everywhere else and once the page scrolls. */
+function SiteHeader() {
   const pathname = usePathname()
   const { lang, setLang, t } = useLocale()
   const account = useAccount()

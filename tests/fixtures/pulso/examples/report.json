@@ -1,0 +1,96 @@
+{
+  "note": "Written by hand for fixture mode. Not recorded and not real news.",
+  "response": {
+    "results": [
+      {
+        "id": "https://example.com/informe/pagos",
+        "url": "https://example.com/informe/pagos",
+        "title": "Página de ejemplo: pagos",
+        "publishedDate": "{{day-3}}T00:00:00.000Z"
+      },
+      {
+        "id": "https://example.com/informe/consulta",
+        "url": "https://example.com/informe/consulta",
+        "title": "Página de ejemplo: consulta",
+        "publishedDate": "{{day-5}}T00:00:00.000Z"
+      }
+    ],
+    "output": {
+      "content": {
+        "overview_es": "Ejemplo: en la semana hubo novedades en pagos, crédito y regulación. Las páginas de ejemplo describen una función nueva de cobros y una consulta pública sobre activos virtuales.",
+        "overview_en": "Example: the week brought developments in payments, lending and regulation. The example pages describe a new payments feature and a public consultation on virtual assets.",
+        "opportunities": [
+          {
+            "title_es": "Ejemplo: herramientas de cumplimiento",
+            "title_en": "Example: compliance tools",
+            "detail_es": "Si la consulta avanza, podría crecer la demanda de controles listos para usar en empresas chicas.",
+            "detail_en": "If the consultation moves forward, demand for ready-made controls could grow among small firms."
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "overview_es",
+          "citations": [
+            {
+              "url": "https://example.com/informe/pagos",
+              "title": ""
+            },
+            {
+              "url": "https://example.com/informe/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "overview_en",
+          "citations": [
+            {
+              "url": "https://example.com/informe/pagos",
+              "title": ""
+            },
+            {
+              "url": "https://example.com/informe/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "opportunities[0].title_es",
+          "citations": [
+            {
+              "url": "https://example.com/informe/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "opportunities[0].detail_es",
+          "citations": [
+            {
+              "url": "https://example.com/informe/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "opportunities[0].detail_en",
+          "citations": [
+            {
+              "url": "https://example.com/informe/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "costDollars": {
+      "total": 0
+    }
+  }
+}

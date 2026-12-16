@@ -1,0 +1,188 @@
+{
+  "note": "Written by hand for fixture mode. Not recorded and not real news.",
+  "response": {
+    "results": [
+      {
+        "id": "https://example.com/{{topic}}/producto",
+        "url": "https://example.com/{{topic}}/producto",
+        "title": "Página de ejemplo: función nueva",
+        "publishedDate": "{{day-3}}T00:00:00.000Z"
+      },
+      {
+        "id": "https://example.com/{{topic}}/expansion",
+        "url": "https://example.com/{{topic}}/expansion",
+        "title": "Página de ejemplo: expansión",
+        "publishedDate": "{{day-8}}T00:00:00.000Z"
+      }
+    ],
+    "output": {
+      "content": {
+        "items": [
+          {
+            "date": "{{day-3}}",
+            "event": "product",
+            "country": "regional",
+            "headline_es": "Ejemplo: la empresa agrega una función a su cuenta",
+            "headline_en": "Example: the company adds a feature to its account",
+            "summary_es": "La empresa de ejemplo presentó una función nueva para mover dinero entre monedas desde la misma cuenta.",
+            "summary_en": "The example company presented a new feature to move money between currencies from the same account."
+          },
+          {
+            "date": "{{day-8}}",
+            "event": "expansion",
+            "country": "regional",
+            "headline_es": "Ejemplo: la empresa anuncia su llegada a otro país",
+            "headline_en": "Example: the company announces its arrival in another country",
+            "summary_es": "Según la página de ejemplo, la empresa va a empezar a operar en otro país de la región el año próximo.",
+            "summary_en": "According to the example page, the company will start operating in another country in the region next year."
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "items[0].date",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/producto",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].event",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/producto",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].country",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/producto",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].headline_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/producto",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].headline_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/producto",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].summary_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/producto",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].summary_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/producto",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].date",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/expansion",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].event",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/expansion",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].country",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/expansion",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].headline_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/expansion",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].headline_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/expansion",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].summary_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/expansion",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].summary_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/expansion",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "costDollars": {
+      "total": 0
+    }
+  }
+}

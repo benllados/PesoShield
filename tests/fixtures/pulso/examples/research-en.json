@@ -1,0 +1,205 @@
+{
+  "note": "Written by hand for fixture mode. Not recorded and not real news.",
+  "response": {
+    "results": [
+      {
+        "id": "https://portaldobitcoin.uol.com.br/banco-central-publica-novas-regras-para-monitorar-reservas-e-investidores-de-criptomoedas/",
+        "title": "Banco Central publica novas regras para monitorar reservas e investidores de criptomoedas",
+        "url": "https://portaldobitcoin.uol.com.br/banco-central-publica-novas-regras-para-monitorar-reservas-e-investidores-de-criptomoedas/",
+        "publishedDate": "2026-12-16T13:04:00.000Z",
+        "author": "Rodrigo Tolotti"
+      },
+      {
+        "id": "https://financialnews.com.br/post?name=minuta-de-substitutivo-do-pl-das-stablecoins-preve",
+        "title": "Minuta de substitutivo do PL das stablecoins prevê supervisão do Banco Central e reserva integral segregada - Financial News",
+        "url": "https://financialnews.com.br/post?name=minuta-de-substitutivo-do-pl-das-stablecoins-preve",
+        "publishedDate": "2026-12-13T06:41:00.000Z",
+        "author": "Redação Financial News"
+      },
+      {
+        "id": "https://www.bcb.gov.br/detalhenoticia/21218/nota",
+        "title": "BC adota novas medidas de prevenção de fraudes em serviços de ativos virtuais",
+        "url": "https://www.bcb.gov.br/detalhenoticia/21218/nota"
+      },
+      {
+        "id": "https://martorelli.com.br/dialogoslegais/stablecoins-ficam-fora-do-efx-e-mudam-o-cenario-cambial-para-exportadoras/",
+        "title": "Stablecoins ficam fora do eFX e mudam o cenário cambial para exportadoras - Blog Diálogos Legais",
+        "url": "https://martorelli.com.br/dialogoslegais/stablecoins-ficam-fora-do-efx-e-mudam-o-cenario-cambial-para-exportadoras/",
+        "publishedDate": "2026-09-17T18:01:53.000Z",
+        "author": "Martorelli Advogados, Nathália Grizzi"
+      }
+    ],
+    "output": {
+      "content": {
+        "summary": "Brazil's central bank has taken stablecoins out of eFX settlement and added a 24-hour hold on large transfers and regular proof of reserves from January 2027. In Congress, a draft bill would give stablecoins their own legal category, with a vote expected in 2027.",
+        "findings": [
+          {
+            "title": "Daily proof of reserves and limits on what backs a stablecoin",
+            "detail": "BCB Resolution 629, published on 15 December 2026, applies from 1 January 2027 with a schedule that runs until August 2027. Providers must prove their reserves and report individual positions of clients with US$ 10 thousand or more."
+          },
+          {
+            "title": "24-hour hold on transfers above US$ 10 thousand",
+            "detail": "From 1 January 2027, providers must hold for 24 hours transfers above US$ 10 thousand that go to foreign providers or self-custody wallets, so the risk can be reviewed."
+          },
+          {
+            "title": "Stablecoins are out of eFX settlement",
+            "detail": "Since 1 October 2026, BCB Resolution 561 bars virtual assets from the settlement between an eFX provider and its foreign counterpart. Buying, selling and holding them is still allowed."
+          },
+          {
+            "title": "A bill would give stablecoins their own legal category",
+            "detail": "A draft of the substitute text for PL 4.308/2024, dated 10 December 2026, would require full, segregated reserves and ban algorithmic stablecoins. It is not law, and a vote is expected in 2027."
+          }
+        ],
+        "companies": [
+          "Circle",
+          "Nubank"
+        ],
+        "countries": [
+          "Brazil"
+        ],
+        "related_questions": [
+          "Which providers had asked Brazil's central bank for a licence by the end of 2026?",
+          "How would the draft bill treat foreign stablecoin issuers?"
+        ],
+        "uncertainty": "The bill is a draft and its text can change. The central bank still has to publish the detailed reporting formats for Resolution 629."
+      },
+      "grounding": [
+        {
+          "field": "summary",
+          "citations": [
+            {
+              "url": "https://portaldobitcoin.uol.com.br/banco-central-publica-novas-regras-para-monitorar-reservas-e-investidores-de-criptomoedas/",
+              "title": ""
+            },
+            {
+              "url": "https://financialnews.com.br/post?name=minuta-de-substitutivo-do-pl-das-stablecoins-preve",
+              "title": ""
+            },
+            {
+              "url": "https://www.bcb.gov.br/detalhenoticia/21218/nota",
+              "title": ""
+            },
+            {
+              "url": "https://martorelli.com.br/dialogoslegais/stablecoins-ficam-fora-do-efx-e-mudam-o-cenario-cambial-para-exportadoras/",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "findings[0].title",
+          "citations": [
+            {
+              "url": "https://portaldobitcoin.uol.com.br/banco-central-publica-novas-regras-para-monitorar-reservas-e-investidores-de-criptomoedas/",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "findings[0].detail",
+          "citations": [
+            {
+              "url": "https://portaldobitcoin.uol.com.br/banco-central-publica-novas-regras-para-monitorar-reservas-e-investidores-de-criptomoedas/",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "findings[1].title",
+          "citations": [
+            {
+              "url": "https://www.bcb.gov.br/detalhenoticia/21218/nota",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "findings[1].detail",
+          "citations": [
+            {
+              "url": "https://www.bcb.gov.br/detalhenoticia/21218/nota",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "findings[2].title",
+          "citations": [
+            {
+              "url": "https://martorelli.com.br/dialogoslegais/stablecoins-ficam-fora-do-efx-e-mudam-o-cenario-cambial-para-exportadoras/",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "findings[2].detail",
+          "citations": [
+            {
+              "url": "https://martorelli.com.br/dialogoslegais/stablecoins-ficam-fora-do-efx-e-mudam-o-cenario-cambial-para-exportadoras/",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "findings[3].title",
+          "citations": [
+            {
+              "url": "https://financialnews.com.br/post?name=minuta-de-substitutivo-do-pl-das-stablecoins-preve",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "findings[3].detail",
+          "citations": [
+            {
+              "url": "https://financialnews.com.br/post?name=minuta-de-substitutivo-do-pl-das-stablecoins-preve",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "companies",
+          "citations": [
+            {
+              "url": "https://portaldobitcoin.uol.com.br/banco-central-publica-novas-regras-para-monitorar-reservas-e-investidores-de-criptomoedas/",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "countries",
+          "citations": [
+            {
+              "url": "https://portaldobitcoin.uol.com.br/banco-central-publica-novas-regras-para-monitorar-reservas-e-investidores-de-criptomoedas/",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "uncertainty",
+          "citations": [
+            {
+              "url": "https://portaldobitcoin.uol.com.br/banco-central-publica-novas-regras-para-monitorar-reservas-e-investidores-de-criptomoedas/",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "costDollars": {
+      "total": 0
+    }
+  }
+}

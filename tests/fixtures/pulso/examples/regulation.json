@@ -1,0 +1,124 @@
+{
+  "note": "Written by hand for fixture mode. Not recorded and not real news.",
+  "response": {
+    "results": [
+      {
+        "id": "https://example.com/{{topic}}/consulta",
+        "url": "https://example.com/{{topic}}/consulta",
+        "title": "Página de ejemplo: consulta pública"
+      }
+    ],
+    "output": {
+      "content": {
+        "items": [
+          {
+            "date": "{{day-6}}",
+            "status": "consultation",
+            "institution": "Regulador de ejemplo",
+            "headline_es": "Ejemplo: el regulador abre una consulta sobre activos virtuales",
+            "headline_en": "Example: the regulator opens a consultation on virtual assets",
+            "summary_es": "El regulador de ejemplo abrió una consulta pública sobre el registro de proveedores de activos virtuales.",
+            "summary_en": "The example regulator opened a public consultation on the registration of virtual asset providers.",
+            "impact_es": "Las empresas del sector podrían tener que sumar controles si la propuesta se aprueba.",
+            "impact_en": "Firms in the sector could have to add controls if the proposal is adopted."
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "items[0].date",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].status",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].institution",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].headline_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].headline_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].summary_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].summary_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].impact_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].impact_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/consulta",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "costDollars": {
+      "total": 0
+    }
+  }
+}

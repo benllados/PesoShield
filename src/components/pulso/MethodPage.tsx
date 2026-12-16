@@ -1,0 +1,145 @@
+'use client'
+
+import Link from 'next/link'
+
+import { useLocale } from '@/lib/locale'
+
+import { PageTop, PulsoPage } from './parts'
+import { TIER_NAMES } from './words'
+
+export function MethodPage() {
+  const { t, lang } = useLocale()
+  const sections = [
+    {
+      id: 'fuentes',
+      title: t('De dónde sale cada texto', 'Where each text comes from'),
+      body: [
+        t(
+          'Buscamos páginas públicas con Exa, un buscador. Con lo que dicen esas páginas, un modelo de lenguaje escribe el resumen. Los enlaces salen siempre del buscador, nunca del modelo.',
+          'We look for public pages with Exa, a search engine. A language model writes the summary from what those pages say. Links always come from the search engine, never from the model.',
+        ),
+        t(
+          'Si un hallazgo no tiene una fuente que lo respalde, no lo mostramos. Cada número entre corchetes lleva a la página de donde salió el dato.',
+          'If a finding has no source behind it, we don’t show it. Each number in brackets leads to the page the fact came from.',
+        ),
+      ],
+    },
+    {
+      id: 'orden',
+      title: t('Qué fuentes valen más', 'Which sources weigh more'),
+      body: [t('Cada fuente dice de qué tipo es. Cuando hay varias, preferimos las primeras de esta lista.', 'Every source says what kind it is. When there are several, we prefer the ones higher on this list.')],
+      list: [
+        [TIER_NAMES.official[lang], t('bancos centrales, reguladores, boletines oficiales y gobiernos.', 'central banks, regulators, official gazettes and governments.')],
+        [TIER_NAMES.company[lang], t('lo que publica la propia empresa. Sirve para saber qué anunció, no para juzgarlo.', 'what the company itself publishes. Good for knowing what it announced, not for judging it.')],
+        [TIER_NAMES.press[lang], t('medios que conocemos.', 'news outlets we know.')],
+        [TIER_NAMES.other[lang], t('blogs, estudios y páginas que no clasificamos. Leelas con más cuidado.', 'blogs, law firms and pages we haven’t classified. Read them with more care.')],
+      ],
+    },
+    {
+      id: 'generado',
+      title: t('Qué escribe una máquina', 'What a machine writes'),
+      body: [
+        t(
+          'Los titulares, los resúmenes, las traducciones, las respuestas y el “posible impacto” los escribe un modelo. Nadie los revisa uno por uno antes de publicarlos.',
+          'Headlines, summaries, translations, answers and the “possible impact” are written by a model. Nobody checks them one by one before they’re published.',
+        ),
+        t(
+          'Puede equivocarse: confundir una fecha, perder un matiz o tomar un proyecto por una norma. Lo que marcamos como interpretación no está en la fuente. Antes de decidir algo, abrí el original.',
+          'It can be wrong: mix up a date, miss a nuance or take a bill for a law. What we mark as interpretation isn’t in the source. Before deciding anything, open the original.',
+        ),
+      ],
+    },
+    {
+      id: 'limites',
+      title: t('Cuánto podés buscar', 'How much you can search'),
+      body: [
+        t(
+          'Pulso es gratis. Con una cuenta tenés hasta 10 búsquedas estándar y 2 profundas por mes. Se renuevan el primer día de cada mes.',
+          'Pulso is free. With an account you get up to 10 standard and 2 deep searches a month. They renew on the first day of each month.',
+        ),
+        t(
+          'Cada búsqueda gasta créditos y hay un tope mensual fijo. Si quedan pocos, el cupo se achica; si se terminan, las búsquedas paran hasta el mes siguiente. Leer lo publicado nunca gasta tu cupo.',
+          'Each search uses up credits, and there’s a fixed monthly cap. If credits run low, the allowance shrinks; if they run out, searches stop until the next month. Reading what’s published never uses your allowance.',
+        ),
+      ],
+    },
+    {
+      id: 'frecuencia',
+      title: t('Cada cuánto se actualiza', 'How often it’s updated'),
+      body: [
+        t(
+          'Las novedades, la regulación, el radar y el informe se actualizan una vez por semana. No es un servicio en tiempo real: puede faltar algo de los últimos días.',
+          'News, regulation, the radar and the report are updated once a week. This is not a real-time service: something from the last few days may be missing.',
+        ),
+      ],
+    },
+    {
+      id: 'privacidad',
+      title: t('Qué pasa con tu pregunta', 'What happens to your question'),
+      body: [
+        t(
+          'Al buscador le mandamos solo tu pregunta, el país y el idioma que elegiste. Nunca tu nombre, tu email ni nada de lo que cargás en Alcanza.',
+          'We send the search engine only your question and the country and language you chose. Never your name, your email or anything you keep in Alcanza.',
+        ),
+        t(
+          'No escribas datos personales en la pregunta. Tu historial es privado y podés borrarlo. Si compartís una consulta, la lee cualquiera que tenga el enlace, hasta que dejes de compartirla.',
+          'Don’t put personal data in a question. Your history is private and you can delete it. If you share a question, anyone with the link can read it until you stop sharing.',
+        ),
+        t(
+          'Para saber qué sirve, contamos visitas, búsquedas y clics en las fuentes, sin guardar qué preguntó nadie en esa cuenta.',
+          'To learn what’s useful, we count visits, searches and clicks on sources, without keeping what anyone asked in that count.',
+        ),
+      ],
+    },
+    {
+      id: 'correcciones',
+      title: t('Si algo está mal', 'If something is wrong'),
+      body: [
+        t(
+          'Vale siempre lo que dice la fuente original. Cuando encontramos un error, lo corregimos o sacamos el texto en la siguiente actualización.',
+          'What the original source says always stands. When we find a mistake, we correct it or remove the text in the next update.',
+        ),
+        t(
+          'Alcanza no tiene relación con las empresas ni los organismos que aparecen acá. Nada de esto es asesoramiento financiero ni legal.',
+          'Alcanza is not affiliated with the companies or institutions that appear here. None of this is financial or legal advice.',
+        ),
+      ],
+    },
+  ]
+
+  return (
+    <PulsoPage title={['Cómo funciona', 'How it works']}>
+      <PageTop title={t('Cómo funciona Pulso', 'How Pulso works')}>
+        {t('De dónde sale la información, qué escribe una máquina y cuáles son los límites.', 'Where the information comes from, what a machine writes and what the limits are.')}
+      </PageTop>
+      <div className="wrap pb-20">
+        {sections.map((section) => (
+          <section key={section.id} aria-labelledby={section.id} className="grid gap-x-12 gap-y-3 border-t border-line py-7 first:border-t-2 first:border-ink lg:grid-cols-[4fr_8fr]">
+            <h2 id={section.id} className="scroll-mt-20 text-2xl leading-tight">
+              {section.title}
+            </h2>
+            <div className="flex max-w-[42rem] flex-col gap-3 leading-relaxed">
+              {section.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              {section.list ? (
+                <ol className="border-t border-line">
+                  {section.list.map(([name, text]) => (
+                    <li key={name} className="border-b border-line py-2.5">
+                      <span className="font-medium">{name}:</span> {text}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </div>
+          </section>
+        ))}
+        <p className="border-t border-line pt-5">
+          <Link href="/pulso" className="link inline-flex min-h-11 items-center">
+            {t('Ir a la portada', 'Go to the front page')}
+          </Link>
+        </p>
+      </div>
+    </PulsoPage>
+  )
+}

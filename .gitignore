@@ -41,3 +41,7 @@ next-env.d.ts
 
 # city footage without publication rights: never publish
 /.footage/
+
+# Pulso: measurements stay on this computer until Exa agrees to their publication
+/bench/runs/
+/docs/pulso/private/

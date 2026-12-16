@@ -1,0 +1,344 @@
+{
+  "note": "Written by hand for fixture mode. Not recorded and not real news.",
+  "response": {
+    "results": [
+      {
+        "id": "https://example.com/{{topic}}/qr",
+        "url": "https://example.com/{{topic}}/qr",
+        "title": "Página de ejemplo: cobros con QR",
+        "publishedDate": "{{day-2}}T00:00:00.000Z"
+      },
+      {
+        "id": "https://example.com/{{topic}}/ronda",
+        "url": "https://example.com/{{topic}}/ronda",
+        "title": "Página de ejemplo: ronda de inversión",
+        "publishedDate": "{{day-5}}T00:00:00.000Z"
+      },
+      {
+        "id": "https://example.org/{{topic}}/ronda",
+        "url": "https://example.org/{{topic}}/ronda",
+        "title": "Otra página de ejemplo: ronda de inversión",
+        "publishedDate": "{{day-4}}T00:00:00.000Z"
+      },
+      {
+        "id": "https://example.com/{{topic}}/pymes",
+        "url": "https://example.com/{{topic}}/pymes",
+        "title": "Página de ejemplo: cuentas para pymes",
+        "publishedDate": "{{day-9}}T00:00:00.000Z"
+      }
+    ],
+    "output": {
+      "content": {
+        "items": [
+          {
+            "date": "{{day-2}}",
+            "category": "payments",
+            "country": "regional",
+            "company": "",
+            "headline_es": "Ejemplo: una billetera suma cobros con QR en dos países",
+            "headline_en": "Example: a wallet adds QR payments in two countries",
+            "summary_es": "La empresa de ejemplo anunció que sus usuarios van a poder pagar con QR en dos países de la región.",
+            "summary_en": "The example company announced that its users will be able to pay by QR code in two countries in the region."
+          },
+          {
+            "date": "{{day-5}}",
+            "category": "funding",
+            "country": "mx",
+            "company": "",
+            "headline_es": "Ejemplo: una fintech de crédito cierra una ronda de US$ 20 millones",
+            "headline_en": "Example: a lending fintech closes a US$ 20 million round",
+            "summary_es": "La ronda de ejemplo fue de US$ 20 millones y la empresa dijo que la va a usar para crecer en México.",
+            "summary_en": "The example round was US$ 20 million, and the company said it will use it to grow in Mexico."
+          },
+          {
+            "date": "{{day-9}}",
+            "category": "banking",
+            "country": "co",
+            "company": "",
+            "headline_es": "Ejemplo: un banco digital abre cuentas para pymes",
+            "headline_en": "Example: a digital bank opens accounts for small businesses",
+            "summary_es": "El banco de ejemplo lanzó una cuenta para pymes con transferencias sin costo durante los primeros meses.",
+            "summary_en": "The example bank launched an account for small businesses with free transfers for the first few months."
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "items[0].date",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/qr",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].category",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/qr",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].country",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/qr",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].company",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/qr",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].headline_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/qr",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].headline_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/qr",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].summary_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/qr",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[0].summary_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/qr",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].date",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/ronda",
+              "title": ""
+            },
+            {
+              "url": "https://example.org/{{topic}}/ronda",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].category",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/ronda",
+              "title": ""
+            },
+            {
+              "url": "https://example.org/{{topic}}/ronda",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].country",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/ronda",
+              "title": ""
+            },
+            {
+              "url": "https://example.org/{{topic}}/ronda",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].company",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/ronda",
+              "title": ""
+            },
+            {
+              "url": "https://example.org/{{topic}}/ronda",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].headline_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/ronda",
+              "title": ""
+            },
+            {
+              "url": "https://example.org/{{topic}}/ronda",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].headline_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/ronda",
+              "title": ""
+            },
+            {
+              "url": "https://example.org/{{topic}}/ronda",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].summary_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/ronda",
+              "title": ""
+            },
+            {
+              "url": "https://example.org/{{topic}}/ronda",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[1].summary_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/ronda",
+              "title": ""
+            },
+            {
+              "url": "https://example.org/{{topic}}/ronda",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[2].date",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/pymes",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[2].category",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/pymes",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[2].country",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/pymes",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[2].company",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/pymes",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[2].headline_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/pymes",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[2].headline_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/pymes",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[2].summary_es",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/pymes",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "items[2].summary_en",
+          "citations": [
+            {
+              "url": "https://example.com/{{topic}}/pymes",
+              "title": ""
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "costDollars": {
+      "total": 0
+    }
+  }
+}

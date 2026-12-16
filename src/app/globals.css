@@ -230,3 +230,92 @@ dialog[open]::backdrop {
     transition: none !important;
   }
 }
+
+/* Pulso: the news pages. Denser than the rest of the site, with the same rules and colours. */
+@layer components {
+  .pulso {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  /* Balanced lines waste a narrow column; only large headlines ask for them. */
+  .pulso :is(h3, h4) {
+    text-wrap: pretty;
+  }
+
+  /* A real table on wide screens. Each row stacks on narrow ones; roles in the markup keep its meaning. */
+  .pulso-table {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  .pulso-table thead {
+    display: none;
+  }
+  .pulso-table tbody,
+  .pulso-table tr,
+  .pulso-table th,
+  .pulso-table td {
+    display: block;
+    font-weight: 400;
+  }
+  .pulso-table tr {
+    border-bottom: 1px solid var(--color-line);
+    padding-block: 0.875rem;
+  }
+  .pulso-table td + td {
+    margin-top: 0.375rem;
+  }
+
+  @media (width >= 64rem) {
+    .pulso-table {
+      display: table;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
+    .pulso-table thead {
+      display: table-header-group;
+      font-size: 0.875rem;
+      color: var(--color-muted);
+    }
+    .pulso-table tbody {
+      display: table-row-group;
+    }
+    .pulso-table tr {
+      display: table-row;
+    }
+    .pulso-table th,
+    .pulso-table td {
+      display: table-cell;
+      padding: 0.75rem 1.5rem 0.75rem 0;
+      vertical-align: top;
+    }
+    .pulso-table :is(th, td):last-child {
+      padding-right: 0;
+    }
+    .pulso-table td + td {
+      margin-top: 0;
+    }
+  }
+}
+
+/* Reports and answers are meant to be printed or saved as PDF. */
+@media print {
+  .pulso {
+    font-size: 10.5pt;
+  }
+  .pulso .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+  .pulso a {
+    text-decoration: none;
+  }
+  .pulso h2,
+  .pulso h3 {
+    break-after: avoid;
+  }
+  .pulso li,
+  .pulso tr {
+    break-inside: avoid;
+  }
+}

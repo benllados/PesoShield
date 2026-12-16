@@ -1,4 +1,7 @@
 {
   "regions": ["gru1"],
-  "crons": [{ "path": "/api/health", "schedule": "0 9 * * *" }]
+  "crons": [
+    { "path": "/api/health", "schedule": "0 9 * * *" },
+    { "path": "/api/pulso/refresh", "schedule": "0 10 * * 1" }
+  ]
 }

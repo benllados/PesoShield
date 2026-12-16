@@ -1,0 +1,615 @@
+[
+  {
+    "id": "ar-psp-fondos",
+    "lang": "es",
+    "type": "regulatory",
+    "country": "ar",
+    "category": "payments",
+    "question": "¿Dónde deben estar depositados los fondos de los clientes de una billetera que es PSP en Argentina?",
+    "expectedDomains": ["bcra.gob.ar", "boletinoficial.gob.ar"],
+    "reference": {
+      "facts": [
+        {"claim": "El 100% de los fondos debe estar en cuentas a la vista en pesos en entidades financieras del país", "mustInclude": [["100%", "100 %", "cien por ciento", "la totalidad"], ["a la vista"], ["entidades financieras", "entidad financiera", "bancos"]]}
+      ],
+      "sourceUrl": "https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-snp-psp.pdf",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Sección 4, punto 4.1.2. Texto ordenado al 04/12/2026"
+    }
+  },
+  {
+    "id": "ar-cvu",
+    "lang": "es",
+    "type": "terminology",
+    "country": "ar",
+    "category": "payments",
+    "question": "¿Qué es la CVU y qué comunicación del BCRA la creó?",
+    "expectedDomains": ["bcra.gob.ar"],
+    "reference": {
+      "facts": [
+        {"claim": "CVU es Clave Virtual Uniforme", "mustInclude": [["Clave Virtual Uniforme"]]},
+        {"claim": "La creó la Comunicación A 6510, de 2018", "mustInclude": [["6510"]]}
+      ],
+      "sourceUrl": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A6510.pdf",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Referencia y punto 1 de la Comunicación \"A\" 6510 del 15/05/2018"
+    }
+  },
+  {
+    "id": "ar-pspcp-servicio",
+    "lang": "es",
+    "type": "terminology",
+    "country": "ar",
+    "category": "regulation",
+    "question": "¿Qué es un \"PSPCP como Servicio\" y qué comunicación del BCRA incorporó esa figura en 2026?",
+    "expectedDomains": ["bcra.gob.ar", "boletinoficial.gob.ar"],
+    "reference": {
+      "facts": [
+        {"claim": "Es un PSP que ofrece cuentas de pago a clientes de un tercero", "mustInclude": [["tercero", "terceros"]]},
+        {"claim": "La incorporó la Comunicación A 8432/2026", "mustInclude": [["8432"]]}
+      ],
+      "sourceUrl": "https://www.boletinoficial.gob.ar/detalleAviso/primera/341644/20260506",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Punto 2, que incorpora el punto 1.4.1.1 del texto ordenado"
+    }
+  },
+  {
+    "id": "ar-psav-2026",
+    "lang": "es",
+    "type": "regulatory",
+    "country": "ar",
+    "category": "digital-assets",
+    "question": "¿Qué resolución general de la CNV reemplazó en octubre de 2026 el capítulo sobre el registro de PSAV?",
+    "expectedDomains": ["boletinoficial.gob.ar", "argentina.gob.ar", "cnv.gov.ar"],
+    "reference": {
+      "facts": [
+        {"claim": "Fue la Resolución General 1172/2026", "mustInclude": [["1172"]]}
+      ],
+      "sourceUrl": "https://www.boletinoficial.gob.ar/detalleAviso/primera/348986/20261015",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Artículo 2°, que sustituye el Capítulo III del Título XIV de las Normas"
+    }
+  },
+  {
+    "id": "ar-parking-mep",
+    "lang": "es",
+    "type": "terminology",
+    "country": "ar",
+    "category": "regulation",
+    "question": "¿Sigue vigente el \"parking\" para que una persona humana residente en Argentina compre dólar MEP?",
+    "expectedDomains": ["boletinoficial.gob.ar", "argentina.gob.ar", "cnv.gov.ar", "cronista.com"],
+    "reference": {
+      "facts": [
+        {"claim": "Se eliminó el plazo mínimo de tenencia para personas humanas residentes", "mustInclude": [["elimin", "ya no rige", "no sigue vigente", "dejó sin efecto", "no está vigente", "sin parking"]]},
+        {"claim": "Lo hizo la Resolución General 1062/2025 de la CNV", "mustInclude": [["1062"]]}
+      ],
+      "sourceUrl": "https://www.boletinoficial.gob.ar/detalleAviso/primera/324045/20250415",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Considerandos y articulado de la RG 1062/2025. La RG 1152/2026 mantiene el plazo solo para quienes no son personas humanas residentes"
+    }
+  },
+  {
+    "id": "ar-mercado-pago-banco",
+    "lang": "es",
+    "type": "company",
+    "country": "ar",
+    "category": "banking",
+    "question": "¿Obtuvo Mercado Pago una licencia bancaria en Argentina?",
+    "expectedDomains": ["bcra.gob.ar", "mercadolibre.com", "portafolio.co", "bloomberglinea.com", "latamfintech.co", "infobae.com", "lanacion.com.ar"],
+    "reference": {
+      "facts": [
+        {"claim": "El BCRA aprobó la licencia bancaria", "mustInclude": [["licencia bancaria", "licencia de banco", "licencia para operar como banco"], ["BCRA", "Banco Central"]]},
+        {"claim": "Se informó en diciembre de 2026", "mustInclude": [["diciembre de 2026", "diciembre del 2026", "de diciembre"]]}
+      ],
+      "sourceUrl": "https://www.portafolio.co/internacional/mercado-libre-se-convierte-en-banco-en-argentina-507628",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Primer párrafo; nota actualizada el 02/12/2026"
+    }
+  },
+  {
+    "id": "ar-cuentas-dolares",
+    "lang": "es",
+    "type": "comparison",
+    "country": "ar",
+    "category": "fintech",
+    "question": "¿Qué fintech ofrecen cuentas en dólares en Argentina y qué condiciones publican?",
+    "expectedDomains": ["arqfinance.com", "global66.com", "lemon.me", "mercadopago.com.ar", "uala.com.ar", "infobae.com", "cronista.com", "iproup.com"]
+  },
+  {
+    "id": "ar-cuenta-remunerada",
+    "lang": "es",
+    "type": "terminology",
+    "country": "ar",
+    "category": "fintech",
+    "question": "¿En qué se diferencian una cuenta remunerada y un fondo común de dinero en las billeteras argentinas?",
+    "expectedDomains": ["bcra.gob.ar", "cnv.gov.ar", "argentina.gob.ar", "uala.com.ar", "mercadopago.com.ar", "cronista.com", "iprofesional.com"]
+  },
+  {
+    "id": "mx-ifpe-intereses",
+    "lang": "es",
+    "type": "regulatory",
+    "country": "mx",
+    "category": "regulation",
+    "question": "¿Puede una IFPE pagar intereses a sus clientes por el saldo que mantienen en México?",
+    "expectedDomains": ["diputados.gob.mx", "cnbv.gob.mx", "gob.mx", "banxico.org.mx", "dof.gob.mx"],
+    "reference": {
+      "facts": [
+        {"claim": "La Ley Fintech lo prohíbe", "mustInclude": [["no puede", "no podrá", "prohíbe", "prohibido", "no está permitido", "tiene prohibido", "tienen prohibido"]]},
+        {"claim": "Está en el artículo 29", "mustInclude": [["artículo 29", "art. 29"]]}
+      ],
+      "sourceUrl": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LRITF.pdf",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Artículo 29, primer párrafo. Texto vigente con última reforma del 14-11-2025"
+    }
+  },
+  {
+    "id": "mx-sofipo-seguro",
+    "lang": "es",
+    "type": "terminology",
+    "country": "mx",
+    "category": "banking",
+    "question": "¿Hasta cuánto protege el seguro de depósitos a un ahorrador de una SOFIPO y en qué se diferencia del de un banco?",
+    "expectedDomains": ["cnbv.gob.mx", "gob.mx", "ipab.org.mx", "condusef.gob.mx"],
+    "reference": {
+      "facts": [
+        {"claim": "SOFIPO: hasta 25,000 UDIS, administrado por Prosofipo", "mustInclude": [["25,000 UDI", "25.000 UDI", "25 mil UDI", "25 000 UDI", "25000 UDI"], ["Prosofipo", "Fondo de Protección"]]},
+        {"claim": "Bancos: hasta 400,000 UDIS, administrado por el IPAB", "mustInclude": [["400,000 UDI", "400.000 UDI", "400 mil UDI", "400 000 UDI", "400000 UDI"], ["IPAB"]]}
+      ],
+      "sourceUrl": "https://www.cnbv.gob.mx/Paginas/PADR%C3%93N-DE-ENTIDADES-SUPERVISADAS.aspx",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Notas * y *** debajo del buscador de entidades"
+    }
+  },
+  {
+    "id": "mx-spei-circular",
+    "lang": "es",
+    "type": "time-sensitive",
+    "country": "mx",
+    "category": "payments",
+    "question": "¿Qué circular de Banxico de 2026 homologó la experiencia de usuario en transferencias SPEI desde el celular y hasta cuándo había plazo para cumplirla?",
+    "expectedDomains": ["dof.gob.mx", "banxico.org.mx"],
+    "reference": {
+      "facts": [
+        {"claim": "Es la Circular 9/2026", "mustInclude": [["9/2026"]]},
+        {"claim": "El plazo fue hasta el 14 de diciembre de 2026", "mustInclude": [["14 de diciembre"]]}
+      ],
+      "sourceUrl": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5790862",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Título y disposición transitoria segunda"
+    }
+  },
+  {
+    "id": "mx-nu-banco",
+    "lang": "es",
+    "type": "company",
+    "country": "mx",
+    "category": "banking",
+    "question": "¿Cuándo empezó Nu a operar como banco en México y quién lo autorizó?",
+    "expectedDomains": ["nu.com", "nu.com.mx", "cnbv.gob.mx", "gob.mx", "bloomberglinea.com", "elfinanciero.com.mx", "expansion.mx"],
+    "reference": {
+      "facts": [
+        {"claim": "Opera como banco desde el 6 de agosto de 2026", "mustInclude": [["6 de agosto"]]},
+        {"claim": "La autorización fue de la CNBV", "mustInclude": [["CNBV", "Comisión Nacional Bancaria"]]}
+      ],
+      "sourceUrl": "https://nu.com/en/newsroom/consumers/nu-mexico-to-operate-as-a-bank-on-august-6",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Título. La autorización de la CNBV está en el comunicado del 10/07/2026 del mismo sitio"
+    }
+  },
+  {
+    "id": "mx-neobancos",
+    "lang": "es",
+    "type": "comparison",
+    "country": "mx",
+    "category": "banking",
+    "question": "¿Cómo se comparan Nu, Mercado Pago, Ualá y Revolut en México según el tipo de licencia con la que operan?",
+    "expectedDomains": ["cnbv.gob.mx", "gob.mx", "nu.com", "nu.com.mx", "uala.mx", "mercadopago.com.mx", "revolut.com", "expansion.mx", "elfinanciero.com.mx"]
+  },
+  {
+    "id": "mx-remesas",
+    "lang": "es",
+    "type": "time-sensitive",
+    "country": "mx",
+    "category": "payments",
+    "question": "¿Cómo evolucionaron las remesas que recibió México en 2026, según los últimos datos de Banxico?",
+    "expectedDomains": ["banxico.org.mx", "eleconomista.com.mx", "elfinanciero.com.mx"]
+  },
+  {
+    "id": "co-bre-b",
+    "lang": "es",
+    "type": "terminology",
+    "country": "co",
+    "category": "payments",
+    "question": "¿Qué es Bre-B, cuándo empezó a operar y cuál es el monto máximo por transacción?",
+    "expectedDomains": ["banrep.gov.co", "portafolio.co", "larepublica.co"],
+    "reference": {
+      "facts": [
+        {"claim": "Empezó a operar el 6 de octubre de 2025", "mustInclude": [["6 de octubre de 2025", "October 6, 2025", "6 October 2025", "6 de octubre del 2025", "06/10/2025", "6/10/2025"]]}
+      ],
+      "sourceUrl": "https://www.portafolio.co/economia/finanzas/ampliaran-los-topes-bre-b-cumplio-un-ano-y-en-su-aniversario-plantean-aumentar-el-cupo-de-las-transacciones-503997",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Primer párrafo de la nota del 07/10/2026"
+    }
+  },
+  {
+    "id": "co-bre-b-tope",
+    "lang": "es",
+    "type": "regulatory",
+    "country": "co",
+    "category": "payments",
+    "question": "¿A cuántas UVB equivale el tope por transacción en Bre-B?",
+    "expectedDomains": ["banrep.gov.co", "portafolio.co", "larepublica.co"],
+    "reference": {
+      "facts": [
+        {"claim": "El tope es de 1.000 UVB del año en curso", "mustInclude": [["1.000 UVB", "1,000 UVB", "1000 UVB", "mil UVB", "1.000 unidades de valor básico", "1.000 Unidades de Valor", "mil unidades de valor básico", "1000 unidades de valor básico"]]}
+      ],
+      "sourceUrl": "https://www.banrep.gov.co/es/bre-b/que-es",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Respuesta sobre el valor máximo por transacción"
+    }
+  },
+  {
+    "id": "co-finanzas-abiertas",
+    "lang": "es",
+    "type": "regulatory",
+    "country": "co",
+    "category": "regulation",
+    "question": "¿Qué decreto de 2026 creó el sistema de finanzas abiertas obligatorio en Colombia y a quiénes obliga?",
+    "expectedDomains": ["superfinanciera.gov.co", "minhacienda.gov.co", "funcionpublica.gov.co", "urf.gov.co"],
+    "reference": {
+      "facts": [
+        {"claim": "Es el Decreto 0368 de 2026", "mustInclude": [["0368", "368 de 2026", "Decreto 368"]]},
+        {"claim": "Obliga a las entidades vigiladas por la Superintendencia Financiera", "mustInclude": [["vigiladas", "vigilados"], ["Superfinanciera", "Superintendencia Financiera", "SFC"]]}
+      ],
+      "sourceUrl": "https://www.superfinanciera.gov.co/10116081",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Apartados \"Implementación obligatoria\" y \"Participación de vigilados y no vigilados\""
+    }
+  },
+  {
+    "id": "co-neobancos",
+    "lang": "es",
+    "type": "comparison",
+    "country": "co",
+    "category": "banking",
+    "question": "¿Qué neobancos extranjeros tienen licencia en Colombia y de qué tipo es cada una?",
+    "expectedDomains": ["superfinanciera.gov.co", "revolut.com", "nu.com.co", "uala.com.co", "larepublica.co", "portafolio.co"]
+  },
+  {
+    "id": "cl-finanzas-abiertas",
+    "lang": "es",
+    "type": "time-sensitive",
+    "country": "cl",
+    "category": "regulation",
+    "question": "¿Cuándo entra en vigor el Sistema de Finanzas Abiertas en Chile y qué norma de la CMF cambió la fecha?",
+    "expectedDomains": ["cmfchile.cl"],
+    "reference": {
+      "facts": [
+        {"claim": "Entra en vigor en julio de 2027", "mustInclude": [["julio de 2027", "julio del 2027", "07/2027"]]},
+        {"claim": "La fecha cambió con la NCG 569, que modificó la NCG 514", "mustInclude": [["569"]]}
+      ],
+      "sourceUrl": "https://www.cmfchile.cl/cmf/prensa/Comunicados/110881:CMF-modifica-la-normativa-que-regula-el-Sistema-de-Finanzas-Abiertas-e-incorpora-anexo-tecnico",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Comunicado del 01/06/2026, segundo y tercer párrafos. El número 569 está en la propia norma"
+    }
+  },
+  {
+    "id": "cl-ley-fintec-registro",
+    "lang": "es",
+    "type": "regulatory",
+    "country": "cl",
+    "category": "regulation",
+    "question": "¿Desde cuándo solo pueden prestar servicios de la Ley Fintec en Chile quienes están inscritos y autorizados por la CMF, o pidieron estarlo a tiempo?",
+    "expectedDomains": ["cmfchile.cl", "bcn.cl"],
+    "reference": {
+      "facts": [
+        {"claim": "Desde el 3 de febrero de 2025", "mustInclude": [["3 de febrero de 2025", "February 3, 2025", "3 February 2025", "3 de febrero del 2025", "03/02/2025"]]}
+      ],
+      "sourceUrl": "https://www.cmfchile.cl/cmf/prensa/Comunicados/90522:CMF-informa-balance-al-termino-del-periodo-de-transitoriedad-para-la-inscripcion-y-autorizacion-en-el-Registro-de-Prestadores-de-Servicios-Financieros",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Comunicado del 04/02/2025, bajada y segundo párrafo"
+    }
+  },
+  {
+    "id": "latam-transferencias",
+    "lang": "es",
+    "type": "comparison",
+    "country": null,
+    "category": "payments",
+    "question": "¿Qué diferencias hay entre ARQ, Global66 y Wise para recibir y enviar dinero entre Estados Unidos y América Latina?",
+    "expectedDomains": ["arqfinance.com", "global66.com", "wise.com"]
+  },
+  {
+    "id": "arq-dolarapp",
+    "lang": "es",
+    "type": "company",
+    "country": null,
+    "category": "funding",
+    "question": "¿Por qué DolarApp pasó a llamarse ARQ y cuánto capital anunció al mismo tiempo?",
+    "expectedDomains": ["arqfinance.com", "larepublica.co", "forbesargentina.com", "infobae.com", "bloomberg.com", "expansion.mx", "forbes.co"],
+    "reference": {
+      "facts": [
+        {"claim": "Anunció US$70 millones", "mustInclude": [["70 millones", "70 M", "US$70", "70 million"]]}
+      ],
+      "sourceUrl": "https://www.larepublica.co/finanzas/tras-inyeccion-de-capital-por-us-70-millones-dolarapp-cambia-su-nombre-a-arq-4341357",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Título y nota del 04/03/2026"
+    }
+  },
+  {
+    "id": "ar-wallet-protection",
+    "lang": "en",
+    "type": "regulatory",
+    "country": "ar",
+    "category": "payments",
+    "question": "Are balances in an Argentine payment account at a non-bank wallet treated as bank deposits with deposit protection?",
+    "expectedDomains": ["bcra.gob.ar", "boletinoficial.gob.ar"],
+    "reference": {
+      "facts": [
+        {"claim": "They are not deposits and carry no deposit guarantee", "mustInclude": [["not deposits", "not bank deposits", "not considered deposits", "not constitute deposits", "not constitute bank deposits", "not treated as bank deposits", "not treated as deposits", "not covered", "not insured", "no deposit insurance", "not protected", "no deposit protection", "uninsured", "aren't covered", "not considered bank deposits"]]}
+      ],
+      "sourceUrl": "https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-snp-psp.pdf",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Section 4, point 4.2.1.2. Text as of 04/12/2026"
+    }
+  },
+  {
+    "id": "ar-revolut-cetelem",
+    "lang": "en",
+    "type": "company",
+    "country": "ar",
+    "category": "expansion",
+    "question": "Which bank did Argentina's central bank allow Revolut to acquire, and when does Revolut plan to launch there?",
+    "expectedDomains": ["revolut.com", "bcra.gob.ar", "batimes.com.ar", "bloomberg.com", "bloomberglinea.com", "forbesargentina.com"],
+    "reference": {
+      "facts": [
+        {"claim": "Banco Cetelem Argentina", "mustInclude": [["Cetelem"]]},
+        {"claim": "Commercial launch planned for 2027", "mustInclude": [["2027"]]}
+      ],
+      "sourceUrl": "https://batimes.com.ar/news/economy/revolut-wins-argentina-central-bank-approval-plans-2027-launch.phtml",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "First two paragraphs, 25-09-2026"
+    }
+  },
+  {
+    "id": "mx-fintech-law",
+    "lang": "en",
+    "type": "regulatory",
+    "country": "mx",
+    "category": "regulation",
+    "question": "When was Mexico's \"Ley Fintech\" published, and which types of institution does it regulate?",
+    "expectedDomains": ["diputados.gob.mx", "dof.gob.mx", "cnbv.gob.mx", "gob.mx", "banxico.org.mx"],
+    "reference": {
+      "facts": [
+        {"claim": "Published on 9 March 2018", "mustInclude": [["9 de marzo de 2018", "March 9, 2018", "9 March 2018", "9 de marzo del 2018", "March 9th, 2018"]]}
+      ],
+      "sourceUrl": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LRITF.pdf",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Heading on page 1: \"Nueva Ley publicada en el Diario Oficial de la Federación\""
+    }
+  },
+  {
+    "id": "mx-spei-origin",
+    "lang": "en",
+    "type": "terminology",
+    "country": "mx",
+    "category": "payments",
+    "question": "What is SPEI, who operates it and when did it start?",
+    "expectedDomains": ["banxico.org.mx"],
+    "reference": {
+      "facts": [
+        {"claim": "Operated by Banco de México", "mustInclude": [["Banco de México", "Banco de Mexico", "Banxico", "Bank of Mexico"]]},
+        {"claim": "Operating since 13 August 2004", "mustInclude": [["August 13, 2004", "13 August 2004", "August 2004", "13 de agosto de 2004"]]}
+      ],
+      "sourceUrl": "https://www.banxico.org.mx/servicios/spei_-informacion-banco-mex.html",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "\"Características\" table"
+    }
+  },
+  {
+    "id": "mx-revolut-launch",
+    "lang": "en",
+    "type": "company",
+    "country": "mx",
+    "category": "expansion",
+    "question": "When did Revolut launch full banking operations in Mexico?",
+    "expectedDomains": ["revolut.com", "df.cl", "reuters.com", "expansion.mx", "elfinanciero.com.mx"],
+    "reference": {
+      "facts": [
+        {"claim": "Announced on 27 January 2026", "mustInclude": [["January 27", "27 January", "27 de enero", "January 2026", "enero de 2026"]]}
+      ],
+      "sourceUrl": "https://www.df.cl/america/revolut-lanza-operaciones-bancarias-completas-en-mexico-en-su-primera",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Headline and dateline, 27 January 2026 (Reuters)"
+    }
+  },
+  {
+    "id": "br-vasp-rules",
+    "lang": "en",
+    "type": "regulatory",
+    "country": "br",
+    "category": "digital-assets",
+    "question": "Which Brazilian central bank resolution governs virtual asset service providers, and when did it take effect?",
+    "expectedDomains": ["bcb.gov.br"],
+    "reference": {
+      "facts": [
+        {"claim": "Resolution BCB 520", "mustInclude": [["520"]]},
+        {"claim": "In force since 2 February 2026", "mustInclude": [["2 de fevereiro de 2026", "February 2, 2026", "2 February 2026", "2 de fevereiro del 2026", "2 de febrero de 2026"]]}
+      ],
+      "sourceUrl": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=520",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Title and article 92"
+    }
+  },
+  {
+    "id": "br-stablecoin-fx",
+    "lang": "en",
+    "type": "regulatory",
+    "country": "br",
+    "category": "digital-assets",
+    "question": "How does Brazil's foreign exchange regulation treat cross-border payments with stablecoins, and is there a value limit?",
+    "expectedDomains": ["bcb.gov.br"],
+    "reference": {
+      "facts": [
+        {"claim": "Resolution BCB 521 places them in the foreign exchange market", "mustInclude": [["521"], ["foreign exchange", "FX", "câmbio", "exchange market"]]},
+        {"claim": "US$100,000 when the counterparty is not authorised to operate in foreign exchange", "mustInclude": [["100,000", "100.000", "100 thousand", "100k"]]}
+      ],
+      "sourceUrl": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=521",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Article 76-A and the limit for virtual asset companies, both added to Resolution BCB 277"
+    }
+  },
+  {
+    "id": "br-lemon-exit",
+    "lang": "en",
+    "type": "company",
+    "country": "br",
+    "category": "digital-assets",
+    "question": "Why did Lemon close its operations in Brazil in 2026?",
+    "expectedDomains": ["lemon.me", "iproup.com", "criptonoticias.com", "forbesargentina.com"],
+    "reference": {
+      "facts": [
+        {"claim": "Because of new regulation and the central bank authorisation it requires", "mustInclude": [["regulat", "regulación", "licen"], ["Central Bank", "Banco Central", "BCB"]]}
+      ],
+      "sourceUrl": "https://lemon.me/br",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Closing notice and legal footer of the page"
+    }
+  },
+  {
+    "id": "co-revolut",
+    "lang": "en",
+    "type": "time-sensitive",
+    "country": "co",
+    "category": "expansion",
+    "question": "What is the current status of Revolut's banking licence and launch in Colombia?",
+    "expectedDomains": ["revolut.com", "superfinanciera.gov.co", "larepublica.co", "portafolio.co", "mobiletime.la"]
+  },
+  {
+    "id": "latam-funding-q2",
+    "lang": "en",
+    "type": "time-sensitive",
+    "country": null,
+    "category": "funding",
+    "question": "How much did Latin American fintechs raise in the second quarter of 2026?",
+    "expectedDomains": ["fintech.global", "crunchbase.com", "bloomberglinea.com", "latamfintech.co"],
+    "reference": {
+      "facts": [
+        {"claim": "$1.05bn, by FinTech Global's count", "mustInclude": [["1.05", "1,05"]]}
+      ],
+      "sourceUrl": "https://fintech.global/2026/08/03/latam-fintech-funding-surged-2-6x-yoy-in-q2-2026-as-investor-confidence-grew/",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "First paragraph. Other trackers may count differently"
+    }
+  },
+  {
+    "id": "latam-open-finance",
+    "lang": "en",
+    "type": "comparison",
+    "country": null,
+    "category": "regulation",
+    "question": "How do open finance rules compare in Brazil, Colombia and Chile?",
+    "expectedDomains": ["bcb.gov.br", "superfinanciera.gov.co", "cmfchile.cl"]
+  },
+  {
+    "id": "latam-cross-border",
+    "lang": "en",
+    "type": "comparison",
+    "country": null,
+    "category": "expansion",
+    "question": "Which Latin American markets look most attractive for a cross-border payments company, and what evidence supports that?",
+    "expectedDomains": ["bis.org", "worldbank.org", "iadb.org", "imf.org", "bcb.gov.br", "banxico.org.mx", "dlocal.com"]
+  },
+  {
+    "id": "dlocal-results",
+    "lang": "en",
+    "type": "time-sensitive",
+    "country": null,
+    "category": "payments",
+    "question": "What did dLocal report in its third quarter 2026 results?",
+    "expectedDomains": ["dlocal.com", "dlocal.gcs-web.com", "globenewswire.com", "sec.gov", "morningstar.com"]
+  },
+  {
+    "id": "ar-arq-global66",
+    "lang": "en",
+    "type": "comparison",
+    "country": "ar",
+    "category": "payments",
+    "question": "How do ARQ, Global66, Lemon and Mercado Pago differ for someone in Argentina who holds dollars?",
+    "expectedDomains": ["arqfinance.com", "global66.com", "lemon.me", "mercadopago.com.ar"]
+  },
+  {
+    "id": "br-pix-automatico",
+    "lang": "es",
+    "type": "terminology",
+    "country": "br",
+    "category": "payments",
+    "question": "¿Qué es el Pix Automático y desde cuándo funciona?",
+    "expectedDomains": ["bcb.gov.br", "ebc.com.br", "cnnbrasil.com.br"],
+    "terminology": "pt",
+    "reference": {
+      "facts": [
+        {"claim": "Funciona desde el 16 de junio de 2025", "mustInclude": [["16 de junio", "16 de junho", "June 16", "16/06/2025", "16/6/2025"]]},
+        {"claim": "Sirve para pagos recurrentes", "mustInclude": [["recurrente", "periódic", "recorrente"]]}
+      ],
+      "sourceUrl": "https://agenciagov.ebc.com.br/noticias/202506/bancos-passam-a-oferecer-pix-automatico-a-partir-desta-segunda-16",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Primer párrafo, 16/06/2025"
+    }
+  },
+  {
+    "id": "br-drex",
+    "lang": "es",
+    "type": "terminology",
+    "country": "br",
+    "category": "digital-assets",
+    "question": "¿Qué pasó con la plataforma Drex del Banco Central do Brasil y por qué?",
+    "expectedDomains": ["bcb.gov.br", "finsidersbrasil.com.br", "exame.com", "forbes.com.br", "convergenciadigital.com.br", "moneytimes.com.br"],
+    "terminology": "pt",
+    "reference": {
+      "facts": [
+        {"claim": "El banco central decidió apagarla en noviembre de 2025", "mustInclude": [["noviembre de 2025", "noviembre del 2025", "10/11/2025", "10 de noviembre"]]},
+        {"claim": "No cumplió los requisitos de privacidad", "mustInclude": [["privacidad"]]}
+      ],
+      "sourceUrl": "https://finsidersbrasil.com.br/pagamentos/drex/bc-desliga-plataforma-drex-e-diz-que-criara-nova-infraestrutura/",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Bajada y primer párrafo"
+    }
+  },
+  {
+    "id": "br-capital-minimo",
+    "lang": "en",
+    "type": "regulatory",
+    "country": "br",
+    "category": "regulation",
+    "question": "What is the new \"capital mínimo\" range for \"instituições de pagamento\" in Brazil, and when does it apply in full?",
+    "expectedDomains": ["bcb.gov.br", "neofeed.com.br", "infomoney.com.br", "finsidersbrasil.com.br"],
+    "terminology": "pt",
+    "reference": {
+      "facts": [
+        {"claim": "From R$9.2 million to R$32.8 million", "mustInclude": [["9.2", "9,2"], ["32.8", "32,8"]]},
+        {"claim": "In full from 1 January 2028", "mustInclude": [["2028"]]}
+      ],
+      "sourceUrl": "https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/ApresentacaoPropostaCapitalMinimo_ColetivadeImprensa_3.11.25.pdf",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "Slides \"Regra de Transição\" and \"Novos Valores\""
+    }
+  },
+  {
+    "id": "br-spsav-vedacao",
+    "lang": "en",
+    "type": "time-sensitive",
+    "country": "br",
+    "category": "digital-assets",
+    "question": "From what date are Brazilian banks and \"instituições de pagamento\" barred from dealing with unauthorised \"prestadoras de serviços de ativos virtuais\"?",
+    "expectedDomains": ["bcb.gov.br"],
+    "terminology": "pt",
+    "reference": {
+      "facts": [
+        {"claim": "From 6 November 2026", "mustInclude": [["November 6", "6 November", "6 de novembro", "6 de noviembre"]]}
+      ],
+      "sourceUrl": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&p2=589",
+      "verifiedOn": "2026-12-16",
+      "quoteLocation": "New wording of article 91 of Resolution BCB 520, in force since 1 October 2026"
+    }
+  }
+]

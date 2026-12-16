@@ -1,13 +1,16 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
+import { PulsoFooter } from '@/components/pulso/PulsoFooter'
 import { ExternalLink } from '@/components/ui'
 import { RESEARCH } from '@/data/research'
 import { useLocale } from '@/lib/locale'
 
 export function Footer() {
   const { t } = useLocale()
+  if (/^\/pulso(\/|$)/.test(usePathname())) return <PulsoFooter />
   return (
     <footer className="bg-night text-white">
       <div className="wrap grid gap-10 py-14 md:grid-cols-2 md:py-20">
@@ -26,6 +29,11 @@ export function Footer() {
             </li>
             <li>
               <ExternalLink href={RESEARCH.pageUrl}>{t('La investigación', 'The research')}</ExternalLink>
+            </li>
+            <li>
+              <Link href="/pulso" className="link">
+                {t('Pulso: noticias fintech', 'Pulso: fintech news')}
+              </Link>
             </li>
           </ul>
         </div>

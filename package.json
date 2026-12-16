@@ -12,9 +12,13 @@
     "db:stop": "supabase stop",
     "db:config": "bash scripts/push-db-config.sh",
     "check:accounts": "node scripts/check-accounts.mjs",
+    "check:pulso": "node scripts/pulso/check-pulso.mjs",
     "data:savings": "node scripts/build-savings-data.mjs",
     "data:rates": "node scripts/build-rate-history.mjs",
-    "data:ipc": "node scripts/build-ipc.mjs"
+    "data:ipc": "node scripts/build-ipc.mjs",
+    "pulso:metrics": "node scripts/pulso/metrics.mjs",
+    "pulso:snapshot": "node scripts/pulso/snapshot.mjs",
+    "pulso:feature": "node scripts/pulso/feature.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
