@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
 
+import { BackgroundVideo } from '@/components/BackgroundVideo'
+import type { Footage } from '@/components/PageHead'
 import { Button, cn } from '@/components/ui'
 import { CATEGORY_NAMES } from '@/data/pulso/catalog'
 import { useLocale, usePageTitle } from '@/lib/locale'
@@ -47,12 +49,21 @@ export function ExampleTag({ mode }: { mode: Mode }) {
   ) : null
 }
 
-export function PageTop({ title, children }: { title: ReactNode; children?: ReactNode }) {
+/** Title block of a section page, over footage like the rest of Alcanza. Shorter, so the content starts on the first screen. */
+export function PageTop({ title, footage, children }: { title: ReactNode; footage?: Footage; children?: ReactNode }) {
+  const words = (
+    <>
+      <h1 className="text-[clamp(2.25rem,5vw,4.5rem)] leading-none tracking-[-0.035em]">{title}</h1>
+      {children ? <div className={cn('mt-3 max-w-[38rem] md:text-lg', footage ? 'text-white/90' : 'text-muted')}>{children}</div> : null}
+    </>
+  )
+  if (!footage) return <div className="wrap pb-8 pt-8 md:pb-10 md:pt-14">{words}</div>
   return (
-    <div className="wrap pb-8 pt-8 md:pb-10 md:pt-14">
-      <h1 className="text-[clamp(2.125rem,4.6vw,4rem)] leading-none tracking-[-0.03em]">{title}</h1>
-      {children ? <div className="mt-4 max-w-[42rem] text-muted md:text-lg">{children}</div> : null}
-    </div>
+    <header className="page-banner relative isolate flex min-h-48 flex-col justify-end text-white md:min-h-72 print:min-h-0 print:text-ink">
+      <BackgroundVideo name={footage} className="-z-20 print:hidden" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(11_14_20/.5),rgb(11_14_20/.5)_30%,rgb(11_14_20/.82))] print:hidden" />
+      <div className="wrap pb-6 pt-10 md:pb-9">{words}</div>
+    </header>
   )
 }
 

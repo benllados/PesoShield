@@ -33,12 +33,23 @@ export interface Finding {
   detail: string
   /** Positions in `sources`. Never empty: findings without a source are dropped. */
   citations: number[]
+  /** Who the text credits without being among `sources`, so the page can say so. */
+  unlisted?: string[]
+}
+
+/** Side by side, when the question compares things. Each row has one cell per column. */
+export interface Comparison {
+  /** What is being compared, two to five names. */
+  columns: string[]
+  rows: { label: string; cells: string[]; citations: number[] }[]
 }
 
 export interface ResearchResult {
   summary: string
   summaryCitations: number[]
   findings: Finding[]
+  /** Missing in older answers and in those that compare nothing. */
+  comparison?: Comparison | null
   companies: string[]
   countries: string[]
   related: string[]
@@ -170,3 +181,13 @@ export const QUESTION_MAX = 300
 /** Everything the site records about use. No question text, no names, no addresses. */
 export const EVENTS = ['view', 'search', 'result', 'source', 'share', 'report'] as const
 export type PulsoEvent = (typeof EVENTS)[number]
+
+/** GET /api/pulso/library: what is already published, to look through for free while someone types. */
+export interface LibraryItem {
+  kind: 'answer' | 'news' | 'regulation' | 'company'
+  title: Bilingual
+  /** Where it opens, always inside /pulso. */
+  href: string
+  date: string | null
+  country: Country | null
+}
