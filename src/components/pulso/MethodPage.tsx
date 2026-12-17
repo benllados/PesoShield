@@ -1,5 +1,6 @@
 'use client'
 
+import { CONTACT } from '@/data/pulso/contact'
 import { useLocale } from '@/lib/locale'
 
 import { PageTop, PulsoPage } from './parts'
@@ -137,6 +138,14 @@ export function MethodPage() {
                 {title}
               </h2>
               <p className="mt-3 text-lg leading-relaxed">{lead}</p>
+              {id === 'correcciones' ? (
+                <p className="mt-3 leading-relaxed">
+                  {t('Mandanos el enlace y qué está mal a ', 'Send us the link and what’s wrong at ')}
+                  <a href={`mailto:${CONTACT}?subject=Pulso`} className="link inline-block py-1">
+                    {CONTACT}
+                  </a>
+                </p>
+              ) : null}
               {list ? (
                 <dl className="mt-4 border-t border-line">
                   {list.map(([name, text]) => (
