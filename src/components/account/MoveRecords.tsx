@@ -117,7 +117,7 @@ export function MoveRecords({ always = false }: { always?: boolean }) {
   const { movements, months, bills, properties } = found!
   const parts = [
     movements.length > 0 &&
-      (movements.length === 1 ? t('1 movimiento', '1 movement') : t(`${movements.length} movimientos`, `${movements.length} movements`)),
+      (movements.length === 1 ? t('1 movimiento', '1 transaction') : t(`${movements.length} movimientos`, `${movements.length} transactions`)),
     months > 0 && (months === 1 ? t('1 presupuesto', '1 budget') : t(`${months} presupuestos`, `${months} budgets`)),
     bills.length > 0 &&
       (bills.length === 1 ? t('1 gasto fijo', '1 regular cost') : t(`${bills.length} gastos fijos`, `${bills.length} regular costs`)),

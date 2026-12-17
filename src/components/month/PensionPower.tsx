@@ -69,7 +69,7 @@ export function PensionPower({
     <section className="bg-mist" aria-busy={ipc === undefined}>
       <div className="wrap grid gap-x-16 gap-y-8 py-14 md:grid-cols-[1fr_1.3fr] md:py-20">
         <div className="flex flex-col gap-6">
-          <h2 className="title">{t('Qué compra tu jubilación', 'What your pension buys')}</h2>
+          <h2 className="title">{t('Poder adquisitivo de tu jubilación', 'Purchasing power of your pension')}</h2>
           {base ? (
             <Field id="comparar" label={t('Comparar con', 'Compare with')}>
               <select id="comparar" value={base} onChange={(event) => choose(event.target.value)} className={cn(inputStyle, 'select max-w-[22rem]')}>
@@ -106,14 +106,14 @@ export function PensionPower({
                     : `${f.percent(Math.abs(power.kept - 1), Math.abs(power.kept - 1) < 0.1 ? 1 : 0)} ${power.kept < 1 ? t('menos', 'less') : t('más', 'more')}`}
                 </span>
                 <span className="mt-3 block text-xl">
-                  {t(`Es lo que compra tu jubilación, comparada con la de ${f.month(base)}.`, `That is what your pension buys, compared with ${f.month(base)}.`)}
+                  {t(`que en ${f.month(base)}`, `compared with ${f.month(base)}`)}
                 </span>
               </p>
               <dl className="rows mt-8">
                 <Line label={t(`Cobraste en ${f.month(base)}`, `Received in ${f.month(base)}`)} value={f.ars(then.regular)} />
                 <Line label={t(`Para comprar lo mismo, harían falta`, `To buy the same, you would need`)} value={f.ars(power.needed)} />
                 <Line label={t(`Cobraste en ${f.month(month)}`, `Received in ${f.month(month)}`)} value={f.ars(today.regular)} />
-                <Line label={t('Cuánto subieron los precios', 'How much prices rose')} value={f.percent(prices.factor - 1, 1)} />
+                <Line label={t('Suba de precios', 'Price increase')} value={f.percent(prices.factor - 1, 1)} />
               </dl>
             </>
           ) : (
@@ -122,15 +122,15 @@ export function PensionPower({
                 <span className="figure block text-[clamp(2.5rem,6vw,4.5rem)] leading-none">{f.ars(today.regular / prices.factor)}</span>
                 <span className="mt-3 block text-xl">
                   {t(
-                    `Los ${f.ars(today.regular)} que cobraste compran lo mismo que esa plata en ${f.month(base)}. Desde entonces, los precios subieron ${f.percent(prices.factor - 1, 1)}.`,
-                    `The ${f.ars(today.regular)} you received buys what that amount did in ${f.month(base)}. Prices have risen ${f.percent(prices.factor - 1, 1)} since then.`,
+                    `Equivalente en pesos de ${f.month(base)} a los ${f.ars(today.regular)} que cobraste. Desde entonces, los precios subieron ${f.percent(prices.factor - 1, 1)}.`,
+                    `Equivalent in ${f.month(base)} pesos of the ${f.ars(today.regular)} you received. Prices have risen ${f.percent(prices.factor - 1, 1)} since then.`,
                   )}
                 </span>
               </p>
               <p className="mb-4 mt-8">
                 {t(
-                  `Si cargás lo que cobrabas en ${f.month(base)}, te decimos si tu jubilación le ganó a los precios.`,
-                  `Add what you received in ${f.month(base)} and we’ll tell you whether your pension kept up with prices.`,
+                  `Cargá lo que cobraste en ${f.month(base)} para comparar tu jubilación con los precios.`,
+                  `Add what you received in ${f.month(base)} to compare your pension with prices.`,
                 )}
               </p>
               <Button onClick={() => onAddPension(base)}>{t(`Cargar la de ${f.month(base)}`, `Add ${f.month(base)}`)}</Button>
@@ -160,8 +160,8 @@ export function PensionPower({
             {then && then.count !== now.count ? (
               <p>
                 {t(
-                  `Ojo: cargaste ${now.count} en ${f.monthName(month)} y ${then.count} en ${f.month(base!)}. Si falta alguna, la comparación no sirve.`,
-                  `Careful: you added ${now.count} in ${f.monthName(month)} and ${then.count} in ${f.month(base!)}. If one is missing, this comparison is wrong.`,
+                  `Cargaste ${now.count} en ${f.monthName(month)} y ${then.count} en ${f.month(base!)}. Si falta alguna, la comparación no sirve.`,
+                  `You added ${now.count} in ${f.monthName(month)} and ${then.count} in ${f.month(base!)}. If one is missing, this comparison is wrong.`,
                 )}
               </p>
             ) : null}

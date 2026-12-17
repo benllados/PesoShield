@@ -63,7 +63,7 @@ export function ValuationFields({
       <Field
         id="prop-fecha"
         label={t('Fecha de ese valor', 'Date of that value')}
-        hint={t('El día en que valía eso. No hace falta que sea hoy.', 'The day it was worth that. It need not be today.')}
+        hint={t('Puede ser anterior a hoy.', 'It can be earlier than today.')}
         error={problem === 'date' ? t('Elegí una fecha hasta hoy.', 'Choose a date up to today.') : null}
       >
         <input
@@ -80,7 +80,7 @@ export function ValuationFields({
       <Field
         id="prop-fuente"
         label={t('De dónde salió (opcional)', 'Where it came from (optional)')}
-        hint={t('Por ejemplo: tasación de la inmobiliaria.', 'For example: an estate agent’s appraisal.')}
+        hint={t('Por ejemplo: tasación de la inmobiliaria.', 'For example: a real estate agent’s appraisal.')}
       >
         <input
           id="prop-fuente"

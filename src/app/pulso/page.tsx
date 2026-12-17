@@ -10,7 +10,7 @@ import { mainPoints } from './informes/points'
 
 export const metadata: Metadata = {
   title: 'Pulso: noticias fintech',
-  description: 'Novedades, regulación y empresas fintech de América Latina, con sus fuentes. Gratis.',
+  description: 'Novedades, regulación y empresas fintech de América Latina, con sus fuentes.',
 }
 
 /** Content changes once a week; five minutes is soon enough to show it. */

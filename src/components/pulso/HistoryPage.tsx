@@ -50,14 +50,14 @@ function SignedOut() {
     <div className="appear max-w-[40rem]">
       <p className="text-xl leading-snug">
         {t(
-          'Con una cuenta gratis podés hacer preguntas y volver a leer las respuestas cuando quieras.',
-          'With a free account you can ask questions and read the answers again whenever you like.',
+          'Con una cuenta gratis podés hacer preguntas y volver a leer las respuestas.',
+          'With a free account you can ask questions and read the answers again.',
         )}
       </p>
       <p className="mt-3 text-muted">
         {t(
-          'Cada búsqueda gasta créditos, y la cuenta permite repartirlos entre todos. Es la misma cuenta de Alcanza. Las novedades, la regulación y los informes se leen sin entrar.',
-          'Each search uses up credits, and accounts let us share them out fairly. It’s the same account as Alcanza. News, regulation and reports need no account.',
+          'Es la misma cuenta de Alcanza. Las novedades, la regulación y los informes se leen sin entrar.',
+          'It’s the same account as Alcanza. News, regulation and reports need no account.',
         )}
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
@@ -82,7 +82,7 @@ function Mine({ me, onRemove }: { me: Me; onRemove: (id: string) => void }) {
           {t('Todavía no hiciste ninguna pregunta', 'You haven’t asked anything yet')}
         </h2>
         <p className="mb-5 mt-2 max-w-[38rem] text-muted">
-          {t('Hacé la primera acá. La respuesta queda guardada en esta página, con sus fuentes.', 'Ask your first one here. The answer is kept on this page, with its sources.')}
+          {t('Las respuestas quedan guardadas acá, con sus fuentes.', 'Answers are saved here, with their sources.')}
         </p>
         <AskForm tone="light" />
       </section>
@@ -172,7 +172,7 @@ function Past({ item, onRemove }: { item: ResearchSummary; onRemove: () => void 
               <p role="alert" className="w-full font-medium">
                 {step === 'failed'
                   ? t('No se pudo borrar. Probá de nuevo.', 'It couldn’t be deleted. Try again.')
-                  : t('Se borra de tu historial y, si la compartiste, el enlace deja de andar.', 'It goes from your history and, if you shared it, the link stops working.')}
+                  : t('Se borra de tu historial y, si la compartiste, el enlace deja de andar.', 'It will be removed from your history and, if you shared it, the link will stop working.')}
               </p>
               <Button autoFocus tone="outline" disabled={step !== 'asking' && step !== 'failed'} onClick={() => setStep('idle')}>
                 {t('No borrar', 'Don’t delete')}

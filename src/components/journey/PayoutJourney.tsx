@@ -137,12 +137,7 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
 
   return (
     <>
-      <PageHead footage="cobrar" title={t('Cobrar del exterior', 'Get paid from abroad')}>
-        {t(
-          'Cuántos pesos te llegan, cuánto valor conservan y cuántos meses te cubren.',
-          'How many pesos arrive, how well they hold their value, and how many months they cover.',
-        )}
-      </PageHead>
+      <PageHead footage="cobrar" title={t('Cobrar del exterior', 'Get paid from abroad')} />
 
       {/* 1. What arrives */}
       <section aria-labelledby="llega">
@@ -201,12 +196,12 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
             <h2 id="llega" className="title">
               {comparison.winner
                 ? t(
-                    `${PROVIDER_NAMES[comparison.winner]} paga más por este monto.`,
-                    `${PROVIDER_NAMES[comparison.winner]} pays the most for this amount.`,
+                    `${PROVIDER_NAMES[comparison.winner]} paga más por este monto`,
+                    `${PROVIDER_NAMES[comparison.winner]} pays the most for this amount`,
                   )
                 : comparison.tooClose
-                  ? t('Está muy parejo para elegir.', 'It’s too close to call.')
-                  : t('No hay suficientes opciones para comparar.', 'Not enough options to compare.')}
+                  ? t('Muy parejo para elegir', 'Too close to call')
+                  : t('No hay suficientes opciones para comparar', 'Not enough options to compare')}
             </h2>
             <p className="mt-4 max-w-[38rem] text-muted">
               {comparison.winner
@@ -311,12 +306,12 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
           <div className="wrap band grid gap-x-16 gap-y-12 md:grid-cols-[1fr_1.25fr]">
             <div>
               <h2 id="conserva" className="title">
-                {t('Cuánto valor conserva', 'How well it holds its value')}
+                {t('Después de la inflación', 'After inflation')}
               </h2>
               <p className="mb-8 mt-5 text-muted">
                 {t(
-                  `Qué habría pasado con ${f.ars(pesos)}, cobrados por ${PROVIDER_NAMES[selected.provider]} y guardados entre estas fechas, descontando la inflación.`,
-                  `What would have happened to ${f.ars(pesos)}, paid through ${PROVIDER_NAMES[selected.provider]} and saved between these dates, after inflation.`,
+                  `Poder adquisitivo de ${f.ars(pesos)} cobrados por ${PROVIDER_NAMES[selected.provider]}, si los hubieras guardado entre estas fechas.`,
+                  `Purchasing power of ${f.ars(pesos)} paid through ${PROVIDER_NAMES[selected.provider]}, had you saved it between these dates.`,
                 )}
               </p>
               <div className="grid gap-5 sm:grid-cols-2">
@@ -350,12 +345,12 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
                           <p className="mt-2 text-base text-muted">
                             {result.kept >= 1
                               ? t(
-                                  `Le ganó a la inflación por ${f.percent(result.kept - 1, 1)}`,
-                                  `Beat inflation by ${f.percent(result.kept - 1, 1)}`,
+                                  `Ganó ${f.percent(result.kept - 1, 1)} de poder adquisitivo`,
+                                  `Gained ${f.percent(result.kept - 1, 1)} in purchasing power`,
                                 )
                               : t(
-                                  `Conservó el ${f.percent(result.kept, 1)} de su valor`,
-                                  `Kept ${f.percent(result.kept, 1)} of its value`,
+                                  `Conservó el ${f.percent(result.kept, 1)} de su poder adquisitivo`,
+                                  `Kept ${f.percent(result.kept, 1)} of its purchasing power`,
                                 )}
                           </p>
                         </li>
@@ -386,13 +381,13 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
 
             <div className="grid gap-x-16 gap-y-4 border-t border-field pt-8 md:col-span-2 md:grid-cols-[1fr_1.25fr]">
               <h3 className="text-2xl">
-                {t('El ganador cambia según las fechas', 'The winner depends on the dates')}
+                {t('Resultados en otros períodos', 'Results over other periods')}
               </h3>
               <div className="flex flex-col gap-4">
                 <p>
                   {t(
-                    `En ${RECORD.periods} períodos de 12 meses, el fondo superó al dólar en ${RECORD.fundBeatMep}. A la inflación le ganaron el fondo en ${RECORD.fundBeatInflation} y el dólar en ${RECORD.mepBeatInflation}. Los períodos se superponen y todos terminan en 2025 o 2026.`,
-                    `Across ${RECORD.periods} 12-month periods, the fund beat dollars in ${RECORD.fundBeatMep}. The fund beat inflation in ${RECORD.fundBeatInflation} and dollars did in ${RECORD.mepBeatInflation}. The periods overlap and all end in 2025 or 2026.`,
+                    `En ${RECORD.periods} períodos de 12 meses, el fondo superó al dólar en ${RECORD.fundBeatMep}. El fondo superó a la inflación en ${RECORD.fundBeatInflation} y el dólar, en ${RECORD.mepBeatInflation}. Los períodos se superponen y todos terminan en 2025 o 2026.`,
+                    `Across ${RECORD.periods} 12-month periods, the fund outperformed dollars in ${RECORD.fundBeatMep}. The fund outpaced inflation in ${RECORD.fundBeatInflation} and dollars did in ${RECORD.mepBeatInflation}. The periods overlap and all end in 2025 or 2026.`,
                   )}
                 </p>
                 <p className="text-base text-muted">
@@ -424,8 +419,8 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
                     costFromBudget
                       ? t('Tomado de tu presupuesto en Mi mes.', 'Taken from your budget in My month.')
                       : t(
-                          'Alquiler, comida, servicios: lo que necesitás para vivir un mes.',
-                          'Rent, food, bills: what you need to live for a month.',
+                          'Alquiler, comida, servicios y otros gastos.',
+                          'Rent, food, bills and other costs.',
                         )
                   }
                 >
@@ -509,8 +504,8 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
                         `You already added ${f.ars(added.amount)} via ${PROVIDER_NAMES[added.provider]} today. If it’s the same payment, replace it with ${f.ars(pesos)} via ${PROVIDER_NAMES[selected.provider]}.`,
                       )
                     : t(
-                      `¿Vas a cobrar por ${PROVIDER_NAMES[selected.provider]}? Sumá ${f.ars(pesos)} a los ingresos del mes.`,
-                      `Getting paid through ${PROVIDER_NAMES[selected.provider]}? Add ${f.ars(pesos)} to this month’s income.`,
+                      `Sumá ${f.ars(pesos)} de ${PROVIDER_NAMES[selected.provider]} a los ingresos del mes.`,
+                      `Add ${f.ars(pesos)} from ${PROVIDER_NAMES[selected.provider]} to this month’s income.`,
                     )}
               </p>
               {isAdded ? (
@@ -545,24 +540,18 @@ export function PayoutJourney({ rates }: { rates: RateReadings }) {
       ) : null}
 
       <section className="wrap band grid gap-x-16 gap-y-6 md:grid-cols-[1fr_1.25fr]">
-        <h2 className="title">{t('Por qué lo medimos en meses', 'Why we measure in months')}</h2>
+        <h2 className="title">{t('Ejemplo: alquiler', 'Example: rent')}</h2>
         <div className="flex flex-col gap-5">
           <p>
             {t(
-              'En una investigación sobre jóvenes en Argentina, las experiencias de quienes volvieron a 9 de Julio sugieren que conservar un trabajo en otro lugar puede hacer posible el regreso. La pregunta no es solo cuánto ganás, sino qué te permite elegir.',
-              'In a study of young people in Argentina, the experiences of people who returned to the town of 9 de Julio suggest that keeping a job elsewhere can make going back possible. The question is not only what you earn, but what it lets you choose.',
-            )}
-          </p>
-          <p>
-            {t(
-              `Un ejemplo: 12 meses de alquiler de un monoambiente en Buenos Aires, ahorrados a fines de 2022, un año después alcanzaban para ${f.number(RENT_EXAMPLE.cashMonths, 1)} meses en pesos sin invertir o ${f.number(RENT_EXAMPLE.mepMonths, 1)} en dólar MEP.`,
-              `An example: 12 months of rent for a Buenos Aires studio, saved in late 2022, covered ${f.number(RENT_EXAMPLE.cashMonths, 1)} months a year later in uninvested pesos, or ${f.number(RENT_EXAMPLE.mepMonths, 1)} in MEP dollars.`,
+              `El alquiler de 12 meses de un monoambiente en Buenos Aires, ahorrado a fines de 2022, un año después alcanzaba para ${f.number(RENT_EXAMPLE.cashMonths, 1)} meses en pesos sin invertir o ${f.number(RENT_EXAMPLE.mepMonths, 1)} en dólar MEP.`,
+              `12 months of rent for a Buenos Aires studio, saved in late 2022, covered ${f.number(RENT_EXAMPLE.cashMonths, 1)} months a year later in uninvested pesos, or ${f.number(RENT_EXAMPLE.mepMonths, 1)} in MEP dollars.`,
             )}
           </p>
           <p className="text-base text-muted">
             {t(
-              'Se basa en cinco entrevistas y alquileres publicados. No representa a todo el país. ',
-              'Based on five interviewees and advertised rents. It does not represent the whole country. ',
+              'Alquileres publicados de monoambientes usados de 30 m² en la Ciudad de Buenos Aires. No representan a todo el país. ',
+              'Advertised rents for used 30 m² studios in the city of Buenos Aires. They do not represent the whole country. ',
             )}
             <ExternalLink href={RESEARCH.pageUrl}>
               {t('Leer la investigación', 'Read the research')}

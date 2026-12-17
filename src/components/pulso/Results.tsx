@@ -40,9 +40,9 @@ export function Results({
   const { t, lang } = useLocale()
   const typed = query.trim()
   const heading = !typed
-    ? t('Respuestas para empezar', 'Answers to start with')
+    ? t('Respuestas publicadas', 'Published answers')
     : items.length
-      ? t('Ya publicado, gratis', 'Already published, free')
+      ? t('Ya publicado', 'Already published')
       : loaded && typed.length > 2
         ? t('Nada publicado sobre esto todavía', 'Nothing published on this yet')
         : t('Pregunta nueva', 'New question')

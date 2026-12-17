@@ -97,8 +97,8 @@ function Estimated({
             <p>{words.change(rate.value / startRate.value - 1)}</p>
             <p className="text-base text-muted">
               {t(
-                'Cambia el número en pesos. No quiere decir que la propiedad valga más o menos en dólares.',
-                'This changes the number in pesos. It does not mean the home is worth more or less in dollars.',
+                'Cambia solo el valor en pesos, no el valor en dólares.',
+                'This changes only the value in pesos, not the value in dollars.',
               )}
             </p>
           </Row>

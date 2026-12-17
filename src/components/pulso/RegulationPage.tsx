@@ -18,7 +18,7 @@ export function RegulationPage({ briefs, country, status }: { briefs: Brief[]; c
   return (
     <PulsoPage title={['Regulación', 'Regulation']} example={isExample(...briefs)}>
       <PageTop title={t('Regulación', 'Regulation')} footage="patrimonio">
-        {t('Normas, proyectos y consultas que tocan a las fintech: en qué estado están y desde cuándo rigen.', 'Rules, bills and consultations that affect fintech: where they stand and when they apply.')}
+        {t('Normas, proyectos y consultas que afectan a las fintech, con su estado y fecha de vigencia.', 'Rules, bills and consultations that affect fintech, with their status and effective date.')}
       </PageTop>
 
       <Filters

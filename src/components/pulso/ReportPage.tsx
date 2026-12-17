@@ -89,7 +89,7 @@ export function ReportPage({ report, points }: { report: Report; points: Brief[]
           </header>
 
           {points.length ? (
-            <section aria-label={t('Lo más importante', 'What matters most')} className="mt-7 border-t-2 border-ink">
+            <section aria-label={t('Lo más importante', 'Top stories')} className="mt-7 border-t-2 border-ink">
               <ol className="[&>li]:border-b [&>li]:border-line">
                 {points.map((brief) => (
                   <li key={brief.id}>

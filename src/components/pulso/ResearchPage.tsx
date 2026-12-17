@@ -77,7 +77,7 @@ export function ResearchPage({ id, initial }: { id: string; initial: Research | 
     const words = problemWords('not-found', t)
     return (
       <Notice
-        title={state === 'missing' ? words.title : t('No pudimos abrir esta consulta', 'We couldn’t open this research')}
+        title={state === 'missing' ? words.title : t('No pudimos abrir esta consulta', 'We couldn’t open this question')}
         text={state === 'missing' ? (signedIn ? t('Revisá el enlace, o buscala en Mis consultas.', 'Check the link, or look for it under My questions.') : words.text) : t('Sigue guardada. Probá de nuevo en un momento.', 'It’s still saved. Try again in a moment.')}
       >
         {state === 'failed' ? (
@@ -279,7 +279,7 @@ function Answer({ research, result, tools }: { research: Research; result: Resea
 
             {result.findings.length ? (
               <section aria-labelledby="hallazgos" className="mt-12">
-                <SectionHead id="hallazgos" title={t('Qué encontramos', 'What we found')} />
+                <SectionHead id="hallazgos" title={t('Hallazgos', 'Findings')} />
                 <ul className="mt-1">
                   {result.findings.map((finding) => (
                     <Found key={finding.title} finding={finding} numbers={numbers(finding.citations)} />
@@ -385,7 +385,7 @@ function Compared({ comparison: { columns, rows }, numbers }: { comparison: Comp
   const shared = cited.every((list) => String(list) === String(cited[0])) ? cited[0] : null
   return (
     <section aria-labelledby="comparacion" className="mt-12">
-      <SectionHead id="comparacion" title={t('Lado a lado', 'Side by side')} />
+      <SectionHead id="comparacion" title={t('Comparación', 'Comparison')} />
       <div className="lg:overflow-x-auto">
         <table role="table" aria-labelledby="comparacion" className="pulso-table text-[0.9375rem] leading-snug" style={{ minWidth: columns.length > 4 ? `${(columns.length + 1) * 8.5}rem` : undefined }}>
           <thead role="rowgroup">

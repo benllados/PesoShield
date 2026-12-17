@@ -132,7 +132,7 @@ export function Converter({
         <h2 className="mb-6 text-2xl">
           {past
             ? t(`En dólares, el ${f.date(past)}`, `In dollars, on ${f.date(past)}`)
-            : have === 'USD' ? t('Recibís en pesos', 'You get, in pesos') : t('Recibís en dólares', 'You get, in dollars')}
+            : have === 'USD' ? t('Recibís en pesos', 'You receive in pesos') : t('Recibís en dólares', 'You receive in dollars')}
         </h2>
         {past ? (
           <>

@@ -104,7 +104,7 @@ function Details({ name, email }: { name: string; email: string }) {
               <p>
                 {t(
                   'Descargá una copia de tus movimientos, jubilaciones, gastos fijos, presupuestos y propiedades.',
-                  'Download a copy of your movements, pensions, regular costs, budgets and homes.',
+                  'Download a copy of your transactions, pensions, regular costs, budgets and homes.',
                 )}
               </p>
               <Button tone="outline" onClick={exportUserData}>
@@ -112,11 +112,11 @@ function Details({ name, email }: { name: string; email: string }) {
               </Button>
             </li>
             <Erase
-              explain={t('Vaciá tu cuenta y empezá de cero. Seguís teniendo cuenta.', 'Empty your account and start over. You keep the account.')}
+              explain={t('Borrá todo lo que cargaste. La cuenta sigue abierta.', 'Delete everything you entered. The account stays open.')}
               action={t('Borrar mis registros', 'Delete my records')}
               warning={t(
                 `Se borran tus ${count} movimientos, tus gastos fijos, tus presupuestos y tus propiedades. No se puede deshacer.`,
-                `This deletes your ${count} movements, regular costs, budgets and homes. It can’t be undone.`,
+                `This deletes your ${count} transactions, regular costs, budgets and homes. It can’t be undone.`,
               )}
               confirm={t('Sí, borrar los registros', 'Yes, delete the records')}
               done={t('Listo, tu cuenta quedó vacía.', 'Done. Your account is empty.')}

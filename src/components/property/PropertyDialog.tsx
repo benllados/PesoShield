@@ -262,7 +262,7 @@ export function PropertyDialog({
             </select>
           </Field>
 
-          <Field id="prop-localidad" label={t('Barrio o localidad (opcional)', 'Neighbourhood or town (optional)')}>
+          <Field id="prop-localidad" label={t('Barrio o localidad (opcional)', 'Neighborhood or town (optional)')}>
             <input
               id="prop-localidad"
               type="text"

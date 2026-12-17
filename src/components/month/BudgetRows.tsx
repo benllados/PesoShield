@@ -21,7 +21,7 @@ export function BudgetRows({
     if (line.status === 'over') {
       return t(`Se pasó por ${f.ars(-line.remaining)}`, `Over by ${f.ars(-line.remaining)}`)
     }
-    if (line.remaining === 0) return t('Plan completo', 'Plan used')
+    if (line.remaining === 0) return t('Llegaste al límite', 'At the limit')
     const left = t(`Quedan ${f.ars(line.remaining)}`, `${f.ars(line.remaining)} left`)
     return line.status === 'near' ? `${t('Cerca del límite', 'Near the limit')}. ${left}` : left
   }

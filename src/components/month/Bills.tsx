@@ -151,7 +151,7 @@ export function BillDialog({
         <Field
           id="fijo-amount"
           label={t('¿Cuánto pagás, más o menos?', 'About how much?')}
-          hint={t('Cuando lo pagues, vas a poder poner el monto exacto.', 'You can enter the exact amount when you pay it.')}
+          hint={t('Cuando lo pagues, podés poner el monto exacto.', 'You can enter the exact amount when you pay it.')}
           error={error === 'amount' ? t('Escribí un monto mayor a cero.', 'Enter an amount above zero.') : null}
         >
           <AmountInput

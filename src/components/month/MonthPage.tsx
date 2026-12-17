@@ -230,7 +230,7 @@ export function MonthPage() {
         <div className="wrap pt-8 md:pt-10">
           <div className="flex flex-wrap gap-3 max-sm:w-full max-sm:*:w-full">
             <Button tone="yellow" onClick={() => setOpen({ name: 'movement', movement: null })}>
-              {t('Agregar movimiento', 'Add movement')}
+              {t('Agregar movimiento', 'Add transaction')}
             </Button>
             <Button tone="outline" onClick={() => setOpen({ name: 'pension', movement: null })}>
               {t('Importar jubilación', 'Import pension')}
@@ -259,7 +259,7 @@ export function MonthPage() {
                   ? t('Te pasaste del presupuesto por', 'Over budget by')
                   : t('Queda del presupuesto', 'Left in the budget')
               }
-              value={totalPlanned > 0 ? f.ars(Math.abs(left)) : t('Sin plan', 'No plan yet')}
+              value={totalPlanned > 0 ? f.ars(Math.abs(left)) : t('Sin plan', 'No plan set')}
               alert={totalPlanned > 0 && left < 0}
             />
           </dl>
@@ -282,8 +282,8 @@ export function MonthPage() {
           <h2 className="title">{t('Presupuesto', 'Budget')}</h2>
           <p className="mb-8 mt-4 max-w-[34rem] text-muted">
             {t(
-              'Escribí cuánto pensás gastar en cada categoría. Se guarda solo.',
-              'Enter what you plan to spend in each category. It saves as you type.',
+              'Cuánto pensás gastar en cada categoría. Se guarda solo.',
+              'Planned spending by category. It saves as you type.',
             )}
           </p>
           <BudgetRows lines={lines} onChange={setPlan} />
@@ -292,7 +292,7 @@ export function MonthPage() {
         {summary ? (
           <section className="bg-taxi">
             <div className="wrap grid gap-8 py-16 md:grid-cols-[1fr_1.6fr] md:py-20">
-              <h2 className="title">{t('En pocas palabras', 'In short')}</h2>
+              <h2 className="title">{t('Resumen', 'Summary')}</h2>
               <ul className="flex flex-col gap-3 text-xl md:text-2xl">
                 {summary.map((sentence) => (
                   <li key={sentence}>{sentence}</li>
@@ -304,7 +304,7 @@ export function MonthPage() {
 
         <section className="wrap band">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h2 ref={heading} tabIndex={-1} className="title shadow-none outline-none">{t('Movimientos', 'Movements')}</h2>
+            <h2 ref={heading} tabIndex={-1} className="title shadow-none outline-none">{t('Movimientos', 'Transactions')}</h2>
             <Button tone="outline" onClick={() => setOpen({ name: 'movement', movement: null })}>
               {t('Agregar', 'Add')}
             </Button>

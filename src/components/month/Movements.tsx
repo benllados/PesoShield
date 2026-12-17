@@ -46,8 +46,8 @@ export function Movements({
     return (
       <p className="max-w-[34rem] text-muted">
         {t(
-          'Todavía no hay movimientos este mes. Agregá un gasto o un ingreso para empezar.',
-          'No movements this month yet. Add an expense or some income to start.',
+          'Todavía no hay movimientos este mes.',
+          'No transactions this month yet.',
         )}
       </p>
     )
@@ -80,8 +80,8 @@ export function Movements({
 
       <p role="status" className={shown.length > 0 ? 'sr-only' : 'text-muted'}>
         {shown.length > 0
-          ? t(`Movimientos: ${shown.length}`, `Movements: ${shown.length}`)
-          : t('Ningún movimiento coincide.', 'No movements match.')}
+          ? t(`Movimientos: ${shown.length}`, `Transactions: ${shown.length}`)
+          : t('Ningún movimiento coincide.', 'No transactions match.')}
       </p>
 
       <ul className={shown.length > 0 ? 'rows' : undefined}>

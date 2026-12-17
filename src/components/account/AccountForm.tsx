@@ -49,7 +49,7 @@ export function AccountForm({
   children,
 }: {
   title: string
-  lead: string
+  lead?: string
   onSubmit?: (event: FormEvent) => void
   children?: ReactNode
 }) {
@@ -62,9 +62,11 @@ export function AccountForm({
           <h1 key={title} className="display arrive">
             {title}
           </h1>
-          <p key={lead} className="arrive mt-4 max-w-[30rem] text-xl">
-            {lead}
-          </p>
+          {lead ? (
+            <p key={lead} className="arrive mt-4 max-w-[30rem] text-xl">
+              {lead}
+            </p>
+          ) : null}
         </div>
       </header>
       <form

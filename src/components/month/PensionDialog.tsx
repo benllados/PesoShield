@@ -366,7 +366,7 @@ function Review({
 
       <details open={draft.aguinaldo > 0 || draft.bonus > 0 || foreign || undefined} className="border-y border-line py-3">
         <summary className="flex min-h-11 items-center text-base underline underline-offset-4">
-          {t('Aguinaldo, bono y moneda', 'Extra salary, bonus and currency')}
+          {t('Aguinaldo, bono y moneda', 'Aguinaldo, bonus and currency')}
         </summary>
         <div className="grid gap-6 pb-3 pt-4 sm:grid-cols-2">
           {amount('aguinaldo', t('Aguinaldo incluido', 'Aguinaldo included'))}

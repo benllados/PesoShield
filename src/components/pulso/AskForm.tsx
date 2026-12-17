@@ -321,7 +321,7 @@ export function AskForm({
         </p>
         <p id={`${list}-note`} className={cn('py-1 text-sm', quiet)}>
           {restored ? (
-            t('Guardamos tu pregunta. Cuando quieras, buscá.', 'We kept your question. Search whenever you’re ready.')
+            t('Guardamos tu pregunta.', 'We kept your question.')
           ) : question.length > QUESTION_MAX - 60 ? (
             <span className="tabular-nums">
               {question.length}/{QUESTION_MAX}

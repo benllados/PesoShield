@@ -35,7 +35,7 @@ export function PulsoPage({ title, example = false, children }: { title?: [es: s
         <p role="note" className="bg-taxi py-2.5 text-ink">
           <span className="wrap block">
             <strong className="font-medium">{t('Datos de ejemplo.', 'Example data.')}</strong>{' '}
-            {t('Sirven para probar la página. No los uses como información real.', 'It’s here to test the page. Don’t treat it as real information.')}
+            {t('Son para probar la página. No los uses como información real.', 'It is for testing this page. Don’t use it as real information.')}
           </span>
         </p>
       ) : null}

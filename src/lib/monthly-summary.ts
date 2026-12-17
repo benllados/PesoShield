@@ -83,7 +83,7 @@ export function buildMonthlySummary(input: SummaryInput): string[] | null {
     } else if (line.status === 'near' && line.remaining > 0) {
       const left = f.ars(line.remaining)
       sentences.push(
-        t(`En ${category} te quedan solo ${left}.`, `${category} has only ${left} left.`),
+        t(`En ${category} te quedan ${left}.`, `${category} has ${left} left.`),
       )
     }
   }
@@ -94,7 +94,7 @@ export function buildMonthlySummary(input: SummaryInput): string[] | null {
     const share = f.percent(top.spent / totals.spent)
     sentences.push(
       t(
-        `Tu mayor gasto fue ${category}: el ${share} del total.`,
+        `Tu categoría con más gasto fue ${category}: el ${share} del total.`,
         `Your largest category was ${category}, at ${share} of spending.`,
       ),
     )

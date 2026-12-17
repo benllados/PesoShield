@@ -28,7 +28,7 @@ export function RadarTable({ companies, briefs }: { companies: Company[]; briefs
           <th role="columnheader" scope="col" className="w-[30%]">{t('Empresa', 'Company')}</th>
           <th role="columnheader" scope="col">{t('Lo último', 'Latest')}</th>
           <th role="columnheader" scope="col" className="w-32">{t('Fecha', 'Date')}</th>
-          <th role="columnheader" scope="col" className="w-52">{t('Dónde la seguimos', 'Where we follow it')}</th>
+          <th role="columnheader" scope="col" className="w-52">{t('Países que seguimos', 'Countries we follow')}</th>
         </tr>
       </thead>
       <tbody role="rowgroup">
@@ -48,7 +48,7 @@ export function RadarTable({ companies, briefs }: { companies: Company[]; briefs
                     {latest.headline[lang]}
                   </Link>
                   <span className="text-sm text-muted">
-                    {[eventName(latest.event, lang), count > 1 ? t(`${count} novedades en total`, `${count} items in all`) : null].filter(Boolean).join(', ')}
+                    {[eventName(latest.event, lang), count > 1 ? t(`${count} novedades en total`, `${count} items in total`) : null].filter(Boolean).join(', ')}
                   </span>
                 </>
               ) : (

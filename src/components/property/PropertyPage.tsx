@@ -49,12 +49,7 @@ export function PropertyPage() {
 
   return (
     <>
-      <PageHead footage="patrimonio" title={t('Patrimonio', 'Property')}>
-        {/* With nothing saved yet, the explanation below does this job. */}
-        {properties.length > 0
-          ? t('Cuánto vale lo que tenés y cómo cambia con el tiempo.', 'What your property is worth and how that changes over time.')
-          : null}
-      </PageHead>
+      <PageHead footage="patrimonio" title={t('Patrimonio', 'Property')} />
       <div className="wrap flex flex-col gap-12 pb-24 pt-10 md:pt-14">
         <MoveRecords />
         {properties.length > 0 && mep === undefined ? (

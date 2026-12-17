@@ -16,9 +16,7 @@ export function ReportsPage({ reports: [latest, ...older], points }: { reports: 
   const address = (report: ReportSummary) => `/pulso/informes/${encodeURIComponent(report.slug)}`
   return (
     <PulsoPage title={['Informes semanales', 'Weekly reports']} example={isExample(latest, ...older)}>
-      <PageTop title={t('Informes semanales', 'Weekly reports')} footage="mes">
-        {t('Lo más importante de cada semana, para leer, imprimir o compartir.', 'What mattered each week, to read, print or share.')}
-      </PageTop>
+      <PageTop title={t('Informes semanales', 'Weekly reports')} footage="mes" />
       <div className="wrap pb-20 pt-7 lg:pt-10">
         {latest ? (
           <>

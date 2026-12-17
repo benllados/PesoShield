@@ -77,7 +77,7 @@ export function MovementDialog({
     <Dialog titleId="mov-titulo" focusId="mov-monto" onRequestClose={requestClose} onClosed={onClose}>
       <form onSubmit={save} noValidate className="flex flex-col gap-7 p-6 sm:p-9">
         <h2 id="mov-titulo" className="text-3xl">
-          {paying ? t(`Pagaste: ${paying.bill.name}`, `You paid: ${paying.bill.name}`) : movement ? t('Editar movimiento', 'Edit movement') : t('Agregar movimiento', 'Add movement')}
+          {paying ? t(`Pagaste: ${paying.bill.name}`, `You paid: ${paying.bill.name}`) : movement ? t('Editar movimiento', 'Edit transaction') : t('Agregar movimiento', 'Add transaction')}
         </h2>
 
         {paying ? null : (

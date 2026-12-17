@@ -50,7 +50,7 @@ export function problemWords(problem: AskProblem, t: Translate, depth?: Depth): 
   switch (problem) {
     case 'invalid':
       return {
-        title: t('Contanos un poco más', 'Tell us a little more'),
+        title: t('Revisá el largo de la pregunta', 'Check the question’s length'),
         text: t('Escribí una pregunta de entre 12 y 300 caracteres.', 'Write a question between 12 and 300 characters long.'),
       }
     case 'personal':
@@ -65,8 +65,8 @@ export function problemWords(problem: AskProblem, t: Translate, depth?: Depth): 
       return {
         title: t('Para una pregunta nueva necesitás una cuenta', 'You need an account to ask a new question'),
         text: t(
-          'Es gratis y no pide tarjeta. La usamos para repartir las búsquedas del mes entre todos. Guardamos tu pregunta: cuando entres, volvés acá.',
-          'It’s free and needs no card. We use it to share out each month’s searches fairly. Your question is saved: once you sign in, you’ll come back here.',
+          'Es gratis y no pide tarjeta. Cada cuenta tiene un límite mensual de búsquedas. Guardamos tu pregunta: cuando entres, volvés acá.',
+          'It’s free and needs no card. Each account has a monthly search limit. Your question is saved: once you sign in, you’ll come back here.',
         ),
       }
     case 'quota':
@@ -89,8 +89,8 @@ export function problemWords(problem: AskProblem, t: Translate, depth?: Depth): 
       return {
         title: t('Por hoy no hay más búsquedas', 'No more searches today'),
         text: t(
-          'Hay un tope diario para que el presupuesto alcance para todos, y hoy se llenó. Probá mañana. Todo lo publicado sigue disponible.',
-          'There’s a daily cap so the budget lasts for everyone, and today’s is full. Try tomorrow. Everything published is still available.',
+          'Se alcanzó el tope diario de búsquedas de Pulso. Probá mañana. Todo lo publicado sigue disponible.',
+          'Pulso reached its daily search cap. Try tomorrow. Everything published is still available.',
         ),
       }
     case 'paused':
@@ -111,7 +111,7 @@ export function problemWords(problem: AskProblem, t: Translate, depth?: Depth): 
       }
     case 'not-found':
       return {
-        title: t('Esta consulta no existe o es privada', 'This research doesn’t exist or is private'),
+        title: t('Esta consulta no existe o es privada', 'This question doesn’t exist or is private'),
         text: t('Si es tuya, entrá a tu cuenta para verla.', 'If it’s yours, sign in to see it.'),
       }
     case 'lost':

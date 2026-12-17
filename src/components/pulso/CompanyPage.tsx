@@ -20,7 +20,7 @@ export function CompanyPage({ company, briefs, answers }: { company: Company; br
   const questions = [
     t(`¿Qué novedades tuvo ${name} este año en América Latina?`, `What has ${name} announced this year in Latin America?`),
     t(`¿Cuánto cobra ${name} por sus servicios y en qué países?`, `What does ${name} charge for its services, and in which countries?`),
-    t(`¿Qué licencias tiene ${name} en América Latina?`, `Which licences does ${name} hold in Latin America?`),
+    t(`¿Qué licencias tiene ${name} en América Latina?`, `Which licenses does ${name} hold in Latin America?`),
   ]
 
   useLinkedItem((id) => (briefs.some((brief) => brief.id === id) ? id : null))
@@ -79,7 +79,7 @@ export function CompanyPage({ company, briefs, answers }: { company: Company; br
               ))}
             </ul>
             <ButtonLink href={ask(t(`Sobre ${name}: `, `About ${name}: `))} tone="yellow" className="mt-5 w-full">
-              {t('Escribir otra pregunta', 'Write your own question')}
+              {t('Escribir otra pregunta', 'Write another question')}
             </ButtonLink>
           </section>
 
@@ -142,6 +142,6 @@ const mentions = (text: string, name: string) => ` ${text.toLowerCase().replace(
 function origin(founded: string, t: Translate): string {
   const [year, rest] = founded.split(/[,;] /)
   if (!rest) return ''
-  if (founded.includes(';')) return t(`Nació en ${year} y está ${rest}.`, `It started in ${year} and has been ${rest}.`)
-  return t(`Nació en ${year} en ${rest}.`, `It started in ${year} in ${rest.replace(/^United/, 'the United')}.`)
+  if (founded.includes(';')) return t(`Fundada en ${year}; está ${rest}.`, `Founded in ${year}; ${rest}.`)
+  return t(`Fundada en ${year} en ${rest}.`, `Founded in ${year} in ${rest.replace(/^United/, 'the United')}.`)
 }

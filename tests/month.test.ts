@@ -102,7 +102,7 @@ test('editing replaces one movement and leaves the rest', () => {
 test('summary of a finished month', () => {
   assert.deepEqual(summary(), [
     'You finished 2026-11 with $950 left over.',
-    'Food has only $100 left.',
+    'Food has $100 left.',
     'Health went over plan by $50.',
     'Your largest category was Food, at 86% of spending.',
     'You spent 50% less than in 2026-10.',

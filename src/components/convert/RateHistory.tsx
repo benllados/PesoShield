@@ -42,7 +42,7 @@ export function RateHistory({ history }: { history: RateHistoryPoint[] }) {
   return (
     <section className="bg-mist">
       <div className="wrap band">
-        <h2 className="title">{t('Cómo se movió el dólar', 'How the dollar moved')}</h2>
+        <h2 className="title">{t('Evolución del dólar', 'Dollar rate history')}</h2>
         <div className="my-8 flex flex-wrap gap-x-10 gap-y-5">
           <Segmented
             label={t('Cotización', 'Rate')}

@@ -24,7 +24,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/ayuda#videos" className="link">
-                {t('Videos', 'Video credits')}
+                {t('Créditos de los videos', 'Video credits')}
               </Link>
             </li>
             <li>

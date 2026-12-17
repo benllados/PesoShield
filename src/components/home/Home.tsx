@@ -54,16 +54,14 @@ export function Home({
         <div className="absolute inset-0 -z-10 row-start-1 row-end-2 bg-[linear-gradient(to_bottom,rgb(11_14_20/.6),rgb(11_14_20/.54)_35%,rgb(11_14_20/.68))]" />
         <div className="wrap flex flex-col justify-end gap-4 pb-28 pt-36 md:pb-24">
           <h1 className="display">
-            <span className="block">{t('Cuánto te llega.', 'What arrives.')}</span>
-            <span className="block">{t('Cuánto te dura.', 'How long it lasts.')}</span>
+            {t('Compará cómo cobrar del exterior', 'Compare ways to get paid from abroad')}
           </h1>
           <p className="max-w-[34rem] text-xl">
             {t(
-              'Compará tres formas de cobrar del exterior en Argentina y planeá el mes con esos pesos.',
-              'Compare three ways to get paid from abroad in Argentina, then plan your month with those pesos.',
+              'Estimá cuántos pesos recibís en Argentina con ARQ, Bitso o Prex y armá el presupuesto del mes.',
+              'Estimate the pesos you receive in Argentina with ARQ, Bitso or Prex, and set a monthly budget.',
             )}
           </p>
-          <p className="text-base">Buenos Aires</p>
         </div>
 
         <div className="wrap relative z-10 max-md:px-0 md:-mt-16">
@@ -127,12 +125,14 @@ export function Home({
         <section className="wrap py-[clamp(64px,9vw,128px)]">
           <div className="grid gap-x-16 gap-y-10 md:grid-cols-[1fr_1.25fr]">
             <div>
-              <h2 className="title">{t('Después viene la inflación.', 'Then comes inflation.')}</h2>
+              <h2 className="title">{t('Después de la inflación', 'After inflation')}</h2>
               <p className="mt-5 max-w-[28rem] text-muted">
                 {t(
-                  `Fue del ${f.percent(YEAR.inflation)} en los 12 meses hasta ${f.month(END)}. Esto conservó cada opción. Con otras fechas, el resultado cambia.`,
-                  `It was ${f.percent(YEAR.inflation)} in the 12 months to ${f.month(END)}. This is what each option kept. Other dates give other results.`,
+                  `Inflación anual a ${f.month(END)}: ${f.percent(YEAR.inflation)}. Los porcentajes muestran el poder adquisitivo que conservó cada opción. Con otras fechas, el resultado cambia. `,
+                  `Annual inflation to ${f.month(END)}: ${f.percent(YEAR.inflation)}. Percentages show the purchasing power each option kept. Other dates give other results. `,
                 )}
+                {t('Fuente: ', 'Source: ')}
+                <ExternalLink href={history.source}>argentinadatos.com</ExternalLink>.
               </p>
             </div>
             <ul className="flex flex-col gap-8">
@@ -166,7 +166,7 @@ export function Home({
       <section className="band wrap">
         <div className="grid gap-x-16 gap-y-10 md:grid-cols-[1fr_1.25fr]">
           <div className="flex flex-col items-start gap-7">
-            <h2 className="title">{t('Un dólar, tres precios.', 'One dollar, three prices.')}</h2>
+            <h2 className="title">{t('Cotización del dólar', 'Dollar exchange rates')}</h2>
             <ButtonLink href="/convertir" tone="outline">
               {t('Convertir', 'Convert')}
             </ButtonLink>
@@ -204,12 +204,12 @@ export function Home({
       <section className="bg-mist">
         <div className="wrap band grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-end">
           <h2 className="title">
-            {t('Cobrar bien también es poder elegir dónde vivir.', 'Getting paid well is also being able to choose where to live.')}
+            {t('La investigación detrás de Alcanza', 'The research behind Alcanza')}
           </h2>
           <p className="text-muted">
             {t(
-              'Alcanza nació de una investigación sobre jóvenes, trabajo y migración en Argentina. ',
-              'Alcanza grew out of research on young people, work and migration in Argentina. ',
+              'Un estudio sobre jóvenes, trabajo y migración en Argentina. ',
+              'A study of young people, work and migration in Argentina. ',
             )}
             <ExternalLink href={RESEARCH.pageUrl}>{t('Leer la investigación', 'Read the research')}</ExternalLink>
           </p>
@@ -229,12 +229,12 @@ function PulsoPreview({ headlines }: { headlines: Headline[] }) {
       </div>
       <div className="flex flex-col justify-center gap-7 px-[clamp(20px,4.5vw,64px)] py-16 min-[1360px]:pl-[calc((100vw-1360px)/2+64px)]">
         <h2 id="pulso" className="title">
-          {t('Pulso: qué cambia en pagos y bancos.', 'Pulso: what’s changing in payments and banking.')}
+          {t('Pulso: noticias fintech de América Latina', 'Pulso: Latin American fintech news')}
         </h2>
         <p className="max-w-[34rem] text-muted">
           {t(
-            'Noticias y reglas sobre billeteras, bancos y cripto en América Latina, con sus fuentes. Buscá un tema o preguntá. Es gratis.',
-            'News and rules on digital wallets, banks and crypto in Latin America, with sources. Search a topic or ask a question. It’s free.',
+            'Novedades y regulación de billeteras, bancos y cripto, con sus fuentes. Es gratis.',
+            'News and regulation on digital wallets, banks and crypto, with sources. It’s free.',
           )}
         </p>
         {headlines.length ? (
@@ -277,7 +277,7 @@ function MonthPreview() {
 
   return (
     <div className="flex flex-col justify-center gap-8 px-[clamp(20px,4.5vw,64px)] py-16">
-      <h2 className="title">{t('Y con eso, vivís el mes.', 'And that has to last the month.')}</h2>
+      <h2 className="title">{t('Presupuesto del mes', 'Monthly budget')}</h2>
       {month ? (
         <dl className="flex flex-wrap gap-x-14 gap-y-6">
           <div>
@@ -295,7 +295,7 @@ function MonthPreview() {
         <ul className="[&>li]:border-t [&>li]:border-white/25 [&>li]:py-4">
           <li>{t('Poné cuánto pensás gastar', 'Set what you plan to spend')}</li>
           <li>{t('Anotá lo que entra y lo que sale', 'Log what comes in and goes out')}</li>
-          <li>{t('Mirá qué categoría se está pasando', 'See which category is running over')}</li>
+          <li>{t('Mirá qué categorías se pasaron del presupuesto', 'See which categories are over budget')}</li>
         </ul>
       )}
       <ButtonLink href="/mi-mes" tone="yellow" className="self-start">

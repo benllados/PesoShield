@@ -18,7 +18,7 @@ export function NewsPage({ briefs, toldIn, updatedAt, country, category }: { bri
   return (
     <PulsoPage title={['Novedades', 'News']} example={isExample(...briefs)}>
       <PageTop title={t('Novedades', 'News')} footage="ayuda">
-        {t('Qué pasó en fintech, bancos y pagos en cinco países, resumido con sus fuentes.', 'What happened in fintech, banking and payments in five countries, summed up with sources.')}
+        {t('Fintech, bancos y pagos en cinco países, con sus fuentes.', 'Fintech, banking and payments in five countries, with sources.')}
       </PageTop>
 
       <Filters

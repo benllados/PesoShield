@@ -4,7 +4,7 @@ import { MonthPage } from '@/components/month/MonthPage'
 
 export const metadata: Metadata = {
   title: 'Mi mes',
-  description: 'Armá el presupuesto del mes, anotá lo que entra y sale, y mirá cómo venís.',
+  description: 'Presupuesto, ingresos y gastos del mes por categoría.',
 }
 
 export default function MiMes() {

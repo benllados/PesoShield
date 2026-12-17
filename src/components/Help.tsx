@@ -12,7 +12,7 @@ export function Help() {
       t('¿Por qué los montos son estimados?', 'Why are the amounts estimates?'),
       t(
         'Los calculamos con comisiones publicadas y cotizaciones públicas. No los comprobamos con operaciones reales. Antes de mover plata, mirá la cotización final en la app que elijas.',
-        'We calculate them from published fees and public rates. We have not checked them against real transactions. Before moving money, look at the final quote in the app you choose.',
+        'We calculate them from published fees and public rates. We have not checked them against real transactions. Before moving money, check the final quote in the app you choose.',
       ),
     ],
     [
@@ -57,7 +57,7 @@ export function Help() {
         ))}
       </dl>
       <section id="videos" className="wrap scroll-mt-24 border-t border-line pb-24 pt-8">
-        <h2 className="text-2xl leading-tight">{t('Videos de Buenos Aires', 'Videos of Buenos Aires')}</h2>
+        <h2 className="text-2xl leading-tight">{t('Créditos de los videos', 'Video credits')}</h2>
         <p className="mt-2 text-base text-muted">
           {t('De', 'From')} <ExternalLink href="https://coverr.co/license">Coverr</ExternalLink> {t('y', 'and')}{' '}
           <ExternalLink href="https://pixabay.com/service/license-summary/">Pixabay</ExternalLink>

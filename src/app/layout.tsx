@@ -13,7 +13,7 @@ const host = Host_Grotesk({ subsets: ['latin'], display: 'swap', variable: '--fo
 export const metadata: Metadata = {
   title: { default: 'Alcanza', template: '%s | Alcanza' },
   description:
-    'Compará cuántos pesos recibís al cobrar del exterior, cuánto valor conservan y cuántos meses te cubren.',
+    'Compará formas de cobrar del exterior en Argentina, armá el presupuesto del mes y leé noticias fintech con sus fuentes.',
 }
 
 export const viewport: Viewport = { themeColor: '#0b0e14' }

@@ -27,24 +27,24 @@ export function MethodPage() {
     },
     {
       id: 'orden',
-      title: t('Qué fuentes valen más', 'Which sources weigh more'),
+      title: t('Prioridad de las fuentes', 'Source priority'),
       body: [
         t('Cada fuente dice de qué tipo es. Le pedimos al buscador que prefiera las primeras de esta lista.', 'Every source says what kind it is. We ask the search engine to prefer the ones higher on this list.'),
         t(
-          'No siempre las hay. Si la mayoría de las citas de una respuesta son del último tipo, te avisamos.',
-          'They don’t always exist. If most of an answer’s citations are of the last kind, we say so.',
+          'No siempre hay fuentes de los primeros tipos. Si la mayoría de las citas de una respuesta son del último tipo, te avisamos.',
+          'Sources of the first kinds aren’t always available. If most of an answer’s citations are of the last kind, we say so.',
         ),
       ],
       list: [
         [TIER_NAMES.official[lang], t('Bancos centrales, reguladores, boletines oficiales y gobiernos.', 'Central banks, regulators, official gazettes and governments.')],
         [TIER_NAMES.company[lang], t('Lo que publica la propia empresa. Sirve para saber qué anunció, no para juzgarlo.', 'What the company itself publishes. Good for knowing what it announced, not for judging it.')],
         [TIER_NAMES.press[lang], t('Medios que conocemos.', 'News outlets we know.')],
-        [TIER_NAMES.other[lang], t('Blogs, estudios y páginas que no clasificamos. Leelas con más cuidado.', 'Blogs, law firms and pages we haven’t classified. Read them with more care.')],
+        [TIER_NAMES.other[lang], t('Blogs, estudios jurídicos y páginas que no clasificamos. Leelas con más cuidado.', 'Blogs, law firms and pages we haven’t classified. Read them with more care.')],
       ],
     },
     {
       id: 'generado',
-      title: t('Qué escribe una máquina', 'What a machine writes'),
+      title: t('Qué se genera con IA', 'What is AI-generated'),
       body: [
         t(
           'Los titulares, los resúmenes, las traducciones, las respuestas y el “posible impacto” los escribe un modelo. Nadie los revisa uno por uno antes de publicarlos.',
@@ -62,7 +62,7 @@ export function MethodPage() {
     },
     {
       id: 'limites',
-      title: t('Cuánto podés buscar', 'How much you can search'),
+      title: t('Límites de búsqueda', 'Search limits'),
       body: [
         t('Pulso es gratis. Leer lo publicado nunca gasta tu cupo; para buscar necesitás una cuenta.', 'Pulso is free. Reading what’s published never uses your allowance; to search you need an account.'),
         t(
@@ -78,7 +78,7 @@ export function MethodPage() {
     },
     {
       id: 'frecuencia',
-      title: t('Cada cuánto se actualiza', 'How often it’s updated'),
+      title: t('Frecuencia de actualización', 'Update frequency'),
       body: [
         t(
           'Las novedades, la regulación, el radar y el informe se actualizan una vez por semana, o cada dos si quedan pocos créditos. No es un servicio en tiempo real: puede faltar algo de los últimos días.',
@@ -106,7 +106,7 @@ export function MethodPage() {
     },
     {
       id: 'correcciones',
-      title: t('Si algo está mal', 'If something is wrong'),
+      title: t('Errores y correcciones', 'Errors and corrections'),
       body: [
         t(
           'Vale siempre lo que dice la fuente original. Cuando encontramos un error, sacamos el texto.',
@@ -122,9 +122,7 @@ export function MethodPage() {
 
   return (
     <PulsoPage title={['Cómo funciona', 'How it works']}>
-      <PageTop title={t('Cómo funciona Pulso', 'How Pulso works')} footage="cuenta">
-        {t('De dónde sale la información, qué escribe una máquina y cuáles son los límites.', 'Where the information comes from, what a machine writes and what the limits are.')}
-      </PageTop>
+      <PageTop title={t('Cómo funciona Pulso', 'How Pulso works')} footage="cuenta" />
       <div className="wrap grid gap-x-16 pb-20 pt-2 lg:grid-cols-[15rem_1fr] lg:pt-10">
         <div className="max-lg:hidden">
           <div className="sticky top-24">

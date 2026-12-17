@@ -59,7 +59,6 @@ export function NewPassword() {
   return (
     <AccountForm
       title={t('Contraseña nueva', 'New password')}
-      lead={t('Elegí una que te acuerdes. Después entrás directo a tu cuenta.', 'Choose one you’ll remember. Then you go straight to your account.')}
       onSubmit={submit}
     >
       <PasswordField value={password} error={error} isNew onChange={setPassword} />

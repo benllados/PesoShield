@@ -5,7 +5,7 @@ import { fetchAllRates, fetchRateHistory } from '@/lib/fetch-rates'
 
 export const metadata: Metadata = {
   title: 'Convertir',
-  description: 'Pasá de dólares a pesos, o de pesos a dólares, con la cotización oficial, MEP y blue.',
+  description: 'Convertí entre dólares y pesos con la cotización oficial, MEP y blue.',
 }
 
 export const revalidate = 900

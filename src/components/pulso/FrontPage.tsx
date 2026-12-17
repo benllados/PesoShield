@@ -43,7 +43,7 @@ export function FrontPage({
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(11_14_20/.5),rgb(11_14_20/.5)_30%,rgb(11_14_20/.82))] print:hidden" />
         <div className="wrap pb-8 pt-14 md:pb-10 md:pt-28 print:p-0">
           <h1 id="preguntar" className="max-w-[60rem] text-pretty text-[clamp(2.375rem,6vw,5.25rem)] leading-[0.98] tracking-[-0.035em]">
-            {t('Qué pasa con las fintech en América Latina', 'What’s new in Latin American fintech')}
+            {t('Fintech en América Latina', 'Fintech in Latin America')}
           </h1>
           {/* As tall as what replaces it while it searches, so the page below stays put. */}
           <div className="mt-7 max-w-[56rem] md:mt-9 md:min-h-36 print:hidden">
@@ -66,7 +66,7 @@ export function FrontPage({
               <Where brief={lead} className="mt-3" />
               {updatedAt ? (
                 <p className="mt-auto pt-6 text-sm text-muted max-lg:hidden">
-                  {t('Pulso se actualizó el', 'Pulso was updated')} <time dateTime={updatedAt}>{f.dateTime(updatedAt)}</time>
+                  {t('Actualizado el', 'Updated')} <time dateTime={updatedAt}>{f.dateTime(updatedAt)}</time>
                 </p>
               ) : null}
             </article>
@@ -83,7 +83,7 @@ export function FrontPage({
           </div>
         ) : (
           <Empty title={t('Todavía no hay novedades publicadas', 'No news published yet')}>
-            {t('Se publican una vez por semana. Mientras tanto podés hacer una pregunta arriba.', 'It’s published once a week. Meanwhile, you can ask a question above.')}
+            {t('Se publican una vez por semana. Arriba podés hacer una pregunta.', 'News is published once a week. You can ask a question above.')}
           </Empty>
         )}
       </section>
@@ -118,7 +118,7 @@ export function FrontPage({
           <div className="wrap grid gap-x-14 gap-y-6 py-12 md:py-14 lg:grid-cols-[5fr_7fr]">
             <div>
               <h2 id="informe" className="title">
-                {t('La semana en un informe', 'The week in one report')}
+                {t('Informe semanal', 'Weekly report')}
               </h2>
               <p className="mt-3">
                 <ExampleTag mode={report.mode} />
