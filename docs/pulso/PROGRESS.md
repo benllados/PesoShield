@@ -51,10 +51,10 @@ Passing: 176 unit tests, types, lint, production build, `check:pulso` 17 of 17, 
 Not tested: searching against the hosted database (its access rules are checked), the schedule on Vercel, a real "no credits" reply, Safari, Firefox, real phones, screen readers.
 
 ## To go live (needs Ben's approval)
-1. Exa's written permission, and a new Exa key.
+1. Exa's permission: Ben reported it on 2026-12-17. A new Exa key is still needed, because the current one was pasted in chat.
 2. Done 2026-12-17: `supabase/migrations/20261216000000_pulso.sql` is applied to the hosted project (`alcanza`). The tables are empty. Change them with a new migration, never by editing that file.
-3. In Vercel, Production only: `EXA_API_KEY`, `SUPABASE_SECRET_KEY`, `PULSO_HASH_SECRET`, `CRON_SECRET`, and `PULSO_MONTHLY_BUDGET_USD=8` for December.
-4. Merge into `main`, which deploys. Run the first update by hand with `GET /api/pulso/refresh`, then `?examples=1`.
+3. Ben runs `scripts/pulso/set-production.sh`, which saves `EXA_API_KEY`, `SUPABASE_SECRET_KEY`, `PULSO_HASH_SECRET`, `CRON_SECRET` and `PULSO_MONTHLY_BUDGET_USD=8` in Vercel, production only.
+4. Merge into `main`, which deploys. Start the first update with `vercel crons run /api/pulso/refresh`, which costs about US$0.19. Until it runs, pages show the saved snapshot.
 5. Choose a contact address for corrections and add it to the method page.
 
 To undo: `vercel rollback`. Setting `PULSO_MODE=off` in Vercel and redeploying stops all searching.

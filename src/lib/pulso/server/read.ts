@@ -80,9 +80,12 @@ const loadReports = cached('reports', async (mode) => {
 })
 
 export async function listReports(): Promise<ReportSummary[]> {
-  const stored = await attempt('pulso-reports', () => loadReports(visibleMode()))
-  if (stored && stored.length > 0) return stored
-  return snapshot.reports.map(({ slug, from, to, overview, counts, mode, createdAt }) => ({ slug, from, to, overview, counts, mode, createdAt }))
+  const stored = (await attempt('pulso-reports', () => loadReports(visibleMode()))) ?? []
+  if (stored.length > 0 && visibleMode() === 'fixture') return stored
+  // The first reports were written before the hosted database existed, and the archive keeps them.
+  const older = snapshot.reports.filter(({ slug }) => !stored.some((report) => report.slug === slug))
+    .map(({ slug, from, to, overview, counts, mode, createdAt }) => ({ slug, from, to, overview, counts, mode, createdAt }))
+  return [...stored, ...older].sort((a, b) => b.slug.localeCompare(a.slug))
 }
 
 const loadReport = cached('report', async (mode, slug: string) => {
