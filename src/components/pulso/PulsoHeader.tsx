@@ -11,7 +11,7 @@ import { useLocale } from '@/lib/locale'
 import { SearchButton } from './Search'
 
 const SECTIONS = [
-  { href: '/pulso', es: 'Portada', en: 'Front page' },
+  { href: '/pulso', es: 'Inicio', en: 'Home' },
   { href: '/pulso/novedades', es: 'Novedades', en: 'News' },
   { href: '/pulso/regulacion', es: 'Regulación', en: 'Regulation' },
   { href: '/pulso/radar', es: 'Radar', en: 'Radar' },

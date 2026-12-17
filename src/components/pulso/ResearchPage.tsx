@@ -95,7 +95,7 @@ export function ResearchPage({ id, initial }: { id: string; initial: Research | 
           <SignIn path={`/pulso/consulta/${encodeURIComponent(id)}`} />
         )}
         <ButtonLink href="/pulso" tone="outline">
-          {t('Ir a la portada', 'Go to the front page')}
+          {t('Ir al inicio', 'Go to Home')}
         </ButtonLink>
       </Notice>
     )

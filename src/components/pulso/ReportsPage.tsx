@@ -74,7 +74,7 @@ export function ReportsPage({ reports: [latest, ...older], points }: { reports: 
           </>
         ) : (
           <Empty title={t('El primer informe todavía no salió', 'The first report isn’t out yet')}>
-            {t('Se publica uno por semana. Las novedades sueltas están en la portada.', 'One is published each week. Individual news items are on the front page.')}
+            {t('Se publica uno por semana. Las novedades sueltas están en Inicio.', 'One is published each week. Individual news items are on Home.')}
           </Empty>
         )}
       </div>

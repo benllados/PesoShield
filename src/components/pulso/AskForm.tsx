@@ -327,10 +327,7 @@ export function AskForm({
               {question.length}/{QUESTION_MAX}
             </span>
           ) : (
-            <>
-              {account && (!shown || IN_TEXT.includes(shown)) ? <Standing me={account} onSignIn={keep} /> : null}
-              {t('No escribas datos personales.', 'Don’t include personal data.')}
-            </>
+            account && (!shown || IN_TEXT.includes(shown)) ? <Standing me={account} onSignIn={keep} /> : null
           )}
         </p>
       </div>

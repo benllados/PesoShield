@@ -65,7 +65,7 @@ function SignedOut() {
           {t('Entrar o crear cuenta', 'Sign in or create an account')}
         </ButtonLink>
         <ButtonLink href="/pulso" tone="outline">
-          {t('Ir a la portada', 'Go to the front page')}
+          {t('Ir al inicio', 'Go to Home')}
         </ButtonLink>
       </div>
     </div>

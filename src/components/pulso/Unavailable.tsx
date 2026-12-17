@@ -18,7 +18,7 @@ export function Unavailable({ retry }: { retry?: () => void }) {
         <div className="mt-8 flex flex-wrap gap-3">
           {retry ? <Button onClick={retry}>{t('Probar de nuevo', 'Try again')}</Button> : null}
           <ButtonLink href="/pulso" tone={retry ? 'outline' : 'dark'}>
-            {t('Ir a la portada de Pulso', 'Go to Pulso’s front page')}
+            {t('Ir al inicio de Pulso', 'Go to Pulso Home')}
           </ButtonLink>
         </div>
       </div>
