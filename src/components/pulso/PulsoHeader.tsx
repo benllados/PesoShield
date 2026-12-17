@@ -56,7 +56,11 @@ export function PulsoBar() {
     }
   }, [lang, user])
 
-  const slide = (way: 1 | -1) => strip.current?.scrollBy({ left: way * strip.current.clientWidth * 0.6, behavior: 'smooth' })
+  const slide = (way: 1 | -1) =>
+    strip.current?.scrollBy({
+      left: way * strip.current.clientWidth * 0.6,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
 
   return (
     <div className="pulso-bar sticky top-0 z-40 bg-night text-white print:hidden">

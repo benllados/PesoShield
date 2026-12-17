@@ -63,7 +63,7 @@ export function problemWords(problem: AskProblem, t: Translate, depth?: Depth): 
       }
     case 'signed-out':
       return {
-        title: t('Para buscar necesitás una cuenta', 'You need an account to search'),
+        title: t('Para una pregunta nueva necesitás una cuenta', 'You need an account to ask a new question'),
         text: t(
           'Es gratis y no pide tarjeta. La usamos para repartir las búsquedas del mes entre todos. Guardamos tu pregunta: cuando entres, volvés acá.',
           'It’s free and needs no card. We use it to share out each month’s searches fairly. Your question is saved: once you sign in, you’ll come back here.',

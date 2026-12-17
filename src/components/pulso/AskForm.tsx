@@ -12,6 +12,7 @@ import { COUNTRIES, QUESTION_MAX, QUESTION_MIN, type Country, type Depth, type L
 import { ask, readLibrary, useMe } from './api'
 import { comeBackTo, forgetDraft, markAsked, readDraft, saveDraft } from './draft'
 import { firstAnswers, searchLibrary } from './match'
+import { Reveal } from './parts'
 import { Results, optionId } from './Results'
 import { track } from './track'
 import { Waiting, type Tone } from './Waiting'
@@ -65,13 +66,14 @@ export function AskForm({
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
   const [working, setWorking] = useState(false)
+  const [waited, setWaited] = useState(false)
   const [problem, setProblem] = useState<AskProblem | null>(null)
   const [restored, setRestored] = useState(false)
 
   const account = typeof me === 'object' ? me : null
   const closed = account && CLOSED.includes(account.service as AskProblem) ? (account.service as AskProblem) : null
   const shown = problem ?? closed
-  const settings = `${DEPTH_NAMES[depth][lang]}, ${country ? COUNTRY_NAMES[country][lang] : t('toda la región', 'whole region')}`
+  const settings = `${t(`Búsqueda ${DEPTH_NAMES[depth].es.toLowerCase()}`, `${DEPTH_NAMES[depth].en} search`)}, ${country ? COUNTRY_NAMES[country][lang] : t('toda la región', 'whole region')}`
 
   const typed = question.trim()
   const items = useMemo(() => (library ? (typed ? searchLibrary(library, typed, lang) : firstAnswers(library, lang)) : []), [library, typed, lang])
@@ -144,10 +146,16 @@ export function AskForm({
     comeBackTo('/pulso')
   }
 
-  async function submit(event?: React.FormEvent) {
+  async function submit(event?: React.SyntheticEvent) {
     event?.preventDefault()
     if (working || closed === 'off') return
     const text = question.replace(/\s+/g, ' ').trim()
+    // "pix" is too short to research, but not to look up: the first thing published on it is marked, and Enter opens it.
+    if (event && text.length < QUESTION_MIN && typed && items.length) {
+      box.current?.focus()
+      setOpen(true)
+      return setActive(0)
+    }
     hide()
     setRestored(false)
     if (text.length < QUESTION_MIN) return setProblem('invalid')
@@ -155,6 +163,7 @@ export function AskForm({
 
     setProblem(null)
     setWorking(true)
+    setWaited(true)
     track('search', depth)
     const reply = await ask({ question: text, lang, depth, country })
     // Whoever went elsewhere meanwhile isn't pulled back. The answer is in their history.
@@ -181,7 +190,7 @@ export function AskForm({
       event.preventDefault()
       const option = listed && active >= 0 && active < items.length ? document.getElementById(optionId(list, active)) : null
       if (option) option.click()
-      else void submit()
+      else void submit(event)
     } else if (event.key === 'Escape' && listed && !inline) {
       event.preventDefault()
       hide()
@@ -219,7 +228,7 @@ export function AskForm({
     <Results id={list} query={question} items={items} loaded={library !== null} active={active} settings={settings} inline={inline} onAsk={() => void submit()} onOpen={leave} />
   ) : null
   return (
-    <form onSubmit={submit} noValidate role="search" aria-label={t('Buscar en Pulso', 'Search Pulso')} className={cn('min-w-0', tone === 'dark' ? 'text-white' : 'text-ink')}>
+    <form onSubmit={submit} noValidate role="search" aria-label={t('Buscar en Pulso', 'Search Pulso')} className={cn('min-w-0', waited && 'appear', tone === 'dark' ? 'text-white' : 'text-ink')}>
       <div
         className="relative"
         onBlur={(event) => {
@@ -264,6 +273,26 @@ export function AskForm({
             onKeyDown={keys}
             className="block min-h-12 w-full min-w-0 resize-none overflow-hidden bg-transparent px-3 py-2.5 text-lg leading-7 shadow-none outline-none [field-sizing:content] placeholder:text-muted"
           />
+          {question ? (
+            <button
+              type="button"
+              aria-label={t('Vaciar el campo', 'Clear the field')}
+              onClick={() => {
+                setQuestion('')
+                setProblem(null)
+                setRestored(false)
+                forgetDraft()
+                setActive(-1)
+                box.current?.focus()
+                show()
+              }}
+              className="grid size-11 shrink-0 place-items-center self-center text-muted hover:text-ink max-[359px]:hidden"
+            >
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="m1 1 12 12M13 1 1 13" />
+              </svg>
+            </button>
+          ) : null}
           <Button type="submit" tone="yellow" disabled={closed === 'off'} className="min-h-12! shrink-0 px-5! sm:px-8!">
             {t('Buscar', 'Search')}
           </Button>
@@ -274,11 +303,13 @@ export function AskForm({
         </p>
       </div>
 
-      {problem && IN_TEXT.includes(problem) ? (
-        <div className="appear mt-4">
-          <Problem problem={problem} quiet={false} tone={tone} />
-        </div>
-      ) : null}
+      <Reveal>
+        {problem && IN_TEXT.includes(problem) ? (
+          <div className="pb-2 pt-4">
+            <Problem problem={problem} quiet={false} tone={tone} />
+          </div>
+        ) : null}
+      </Reveal>
 
       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-8 text-[0.9375rem]">
         <p className="flex items-center gap-3">
@@ -306,8 +337,8 @@ export function AskForm({
 
       <div id={`${list}-settings`} className="fold" data-open={choosing}>
         {/* Room for the focus ring, which the fold would cut. */}
-        <div className="-mx-1.5 px-1.5">
-          <div className="grid gap-x-8 gap-y-4 pb-3 pt-2 md:grid-cols-[1fr_1fr_14rem]">
+        <div className="@container -mx-1.5 px-1.5">
+          <div className="grid gap-x-8 gap-y-4 pb-3 pt-2 @lg:grid-cols-2 @3xl:grid-cols-[1fr_1fr_14rem]">
             <fieldset className="contents">
               <legend className="sr-only">{t('Tipo de búsqueda', 'Kind of search')}</legend>
               <DepthChoice name={`${list}-depth`} value="standard" chosen={depth} tone={tone} onChoose={setDepth}>
@@ -336,21 +367,23 @@ export function AskForm({
         </div>
       </div>
 
-      {shown && !IN_TEXT.includes(shown) ? (
-        <div className="appear mt-4">
-          <Problem problem={shown} depth={depth} quiet={!problem} tone={tone}>
-            {shown === 'signed-out' ? (
-              <ButtonLink href="/cuenta" tone={tone === 'dark' ? 'yellow' : 'dark'} className="mt-4">
-                {t('Entrar o crear cuenta', 'Sign in or create an account')}
-              </ButtonLink>
-            ) : shown === 'quota' || shown === 'lost' ? (
-              <Link href="/pulso/mis-consultas" onClick={onLeave} className="link mt-2 inline-flex min-h-11 items-center">
-                {t('Ver mis consultas', 'See my questions')}
-              </Link>
-            ) : null}
-          </Problem>
-        </div>
-      ) : null}
+      <Reveal>
+        {shown && !IN_TEXT.includes(shown) ? (
+          <div className="pt-4">
+            <Problem problem={shown} depth={depth} quiet={!problem} tone={tone}>
+              {shown === 'signed-out' ? (
+                <ButtonLink href="/cuenta" tone={tone === 'dark' ? 'yellow' : 'dark'} className="mt-4">
+                  {t('Entrar o crear cuenta', 'Sign in or create an account')}
+                </ButtonLink>
+              ) : shown === 'quota' || shown === 'lost' ? (
+                <Link href="/pulso/mis-consultas" onClick={onLeave} className="link mt-2 inline-flex min-h-11 items-center">
+                  {t('Ver mis consultas', 'See my questions')}
+                </Link>
+              ) : null}
+            </Problem>
+          </div>
+        ) : null}
+      </Reveal>
 
       {inline ? results : null}
     </form>
@@ -363,7 +396,7 @@ function Standing({ me, onSignIn }: { me: Me; onSignIn: () => void }) {
   if (!me.signedIn) {
     return (
       <>
-        {t('Leer lo publicado es libre. Para una pregunta nueva necesitás una ', 'Anyone can read what’s published. To ask a new question you need a ')}
+        {t('Para una pregunta nueva necesitás una ', 'To ask a new question you need a ')}
         <span className="whitespace-nowrap">
           <Link href="/cuenta" onClick={onSignIn} className="link inline-block py-1">
             {t('cuenta gratis', 'free account')}
@@ -381,8 +414,8 @@ function Standing({ me, onSignIn }: { me: Me; onSignIn: () => void }) {
         ? t('Quedan pocos créditos este mes, así que hay menos búsquedas por persona. ', 'Credits are running low this month, so everyone has fewer searches. ')
         : null}
       {t(
-        `Te quedan ${standard} ${standard === 1 ? 'búsqueda' : 'búsquedas'} estándar y ${deep} ${deep === 1 ? 'profunda' : 'profundas'} este mes. `,
-        `You have ${standard} standard and ${deep} deep ${deep === 1 ? 'search' : 'searches'} left this month. `,
+        `Te quedan ${standard} ${standard === 1 ? 'búsqueda' : 'búsquedas'} estándar y ${deep} ${deep === 1 ? 'profunda' : 'profundas'}. `,
+        `You have ${standard} standard and ${deep} deep ${deep === 1 ? 'search' : 'searches'} left. `,
       )}
     </>
   )

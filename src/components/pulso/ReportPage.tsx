@@ -8,9 +8,9 @@ import type { Brief, Report } from '@/lib/pulso/contract'
 import { rankBriefs } from '@/lib/pulso/rank'
 
 import { ReportCounts } from './FrontPage'
-import { SourceList, numberSources } from './References'
+import { CitedText, SourceList, numberSources } from './References'
 import { CopyLink, Day, ExampleTag, PrintButton, PulsoPage, Status, isExample } from './parts'
-import { Cited, Contents, More, paragraphs, useLinkedItem } from './reading'
+import { Contents, More, paragraphs, useLinkedItem } from './reading'
 import { track } from './track'
 import { countryName, eventName, weekWords } from './words'
 
@@ -108,7 +108,7 @@ export function ReportPage({ report, points }: { report: Report; points: Brief[]
             </h2>
             <div className="mt-3 flex flex-col gap-4 leading-relaxed [&>p:first-child]:text-lg [&>p:first-child]:md:text-xl">
               {text.map((paragraph, index) => (
-                <p key={paragraph}>{index === text.length - 1 ? <Cited text={paragraph} numbers={overview} /> : paragraph}</p>
+                <p key={paragraph}>{index === text.length - 1 ? <CitedText text={paragraph} numbers={overview} /> : paragraph}</p>
               ))}
             </div>
           </section>
@@ -138,7 +138,7 @@ export function ReportPage({ report, points }: { report: Report; points: Brief[]
                 <div key={item.title.es} className="border-t border-line py-4 first-of-type:border-t-0 print:break-inside-avoid">
                   <h3 className="text-xl leading-snug tracking-[-0.01em]">{item.title[lang]}</h3>
                   <p className="mt-2 leading-relaxed">
-                    <Cited text={item.detail[lang]} numbers={item.numbers} />
+                    <CitedText text={item.detail[lang]} numbers={item.numbers} />
                   </p>
                 </div>
               ))}
@@ -194,7 +194,7 @@ function Item({ brief, numbers }: { brief: Brief; numbers: number[] }) {
         ) : null}
       </p>
       <p className="mt-2 leading-relaxed">
-        <Cited text={brief.summary[lang]} numbers={numbers} />
+        <CitedText text={brief.summary[lang]} numbers={numbers} />
       </p>
       {brief.kind === 'regulation' && brief.impact?.[lang] ? (
         <p className="mt-2 border-l-2 border-field pl-3 text-[0.9375rem] text-muted">

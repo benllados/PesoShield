@@ -220,11 +220,13 @@ dialog[open]::backdrop {
 ::view-transition-old(page-banner),
 ::view-transition-new(page-banner) {
   height: 100%;
-  object-fit: cover;
-  object-position: bottom;
+  /* Its words keep their size and ride on the lower edge. Stretching the picture would stretch them. */
+  object-fit: none;
+  object-position: left bottom;
 }
 ::view-transition-group(page-banner) {
   overflow: clip;
+  background: var(--color-night);
 }
 ::view-transition-group(site-header),
 ::view-transition-group(pulso-bar) {
@@ -376,6 +378,10 @@ dialog[open]::backdrop {
     grid-template-rows: 1fr;
     visibility: visible;
     opacity: 1;
+    /* Reachable from the first frame, so what it holds can take the focus at once. */
+    transition:
+      grid-template-rows 280ms var(--ease-arrive),
+      opacity 200ms var(--ease-change);
   }
   .fold > * {
     min-height: 0;

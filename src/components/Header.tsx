@@ -48,15 +48,17 @@ function SiteHeader({ inPulso }: { inPulso: boolean }) {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    // Another page can open already scrolled, without a scroll event.
+  }, [pathname])
 
   return (
     <header
       className={cn(
-        'site-header inset-x-0 top-0 z-40 text-white transition-colors duration-300',
+        'site-header inset-x-0 top-0 z-40 text-white transition-colors',
         inPulso ? 'print:hidden' : 'md:sticky',
         pathname === '/' ? 'absolute md:-mb-18' : 'relative',
-        overPhoto ? 'bg-transparent' : 'bg-night',
+        // Turns solid quickly: until it does, its white words sit on whatever comes up the page.
+        overPhoto ? 'bg-transparent duration-300' : 'bg-night duration-100',
       )}
     >
       <div className={cn('wrap flex flex-wrap items-center gap-x-3 md:h-18 md:gap-x-5 md:py-0 lg:gap-x-8', inPulso ? 'py-1.5' : 'py-3')}>

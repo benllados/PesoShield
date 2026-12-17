@@ -67,7 +67,7 @@ export function Home({
         </div>
 
         <div className="wrap relative z-10 max-md:px-0 md:-mt-16">
-          <div className="grid gap-x-14 gap-y-6 bg-taxi px-[clamp(20px,4.5vw,64px)] py-6 text-ink md:grid-cols-[minmax(13rem,.8fr)_1.7fr_auto] md:items-end md:px-9 md:py-9">
+          <div className="grid gap-x-14 gap-y-6 bg-taxi px-[clamp(20px,4.5vw,64px)] py-6 text-ink lg:grid-cols-[minmax(13rem,.8fr)_1.7fr_auto] lg:items-end md:px-9 md:py-9">
             <div>
               <label htmlFor="cobro" className="mb-1 block text-base">
                 {t('Te pagan desde EE. UU.', 'You are paid from the US')}

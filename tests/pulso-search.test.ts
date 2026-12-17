@@ -37,6 +37,11 @@ test('the country counts though the title leaves it out', () => {
   assert.deepEqual(titles('nubank brasil'), ['Nubank pide licencia'])
 })
 
+test('a kind of thing and a country are enough', () => {
+  assert.deepEqual(titles('regulación brasil'), ['El banco central fija reglas para cuentas de pago'])
+  assert.deepEqual(titles('rules brazil', 'en'), ['The central bank sets rules for payment accounts'])
+})
+
 test('short searches need every word and long questions most of them', () => {
   assert.deepEqual(titles('nubank billetera'), [])
   assert.deepEqual(titles('¿Qué cuentas en dólares ofrecen hoy las fintech?'), ['¿Qué fintech ofrecen cuentas en dólares en Argentina?'])

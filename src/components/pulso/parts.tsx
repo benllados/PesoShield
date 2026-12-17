@@ -180,12 +180,12 @@ export function StatusName({ status }: { status: Brief['status'] }) {
   )
 }
 
-/** "Rige desde el 15 feb 2027", only for rules with a start date. Never broken across lines. */
+/** "Vigente, desde el…" or "Aprobada, rige desde el…", only for rules with a start date. Never broken across lines. */
 export function StartDate({ brief: { status, effective } }: { brief: Pick<Brief, 'status' | 'effective'> }) {
   const { t } = useLocale()
   return effective && (status === 'approved' || status === 'in_force') ? (
     <span className="whitespace-nowrap text-muted">
-      {status === 'approved' ? t('Rige desde el', 'Applies from') : t('Rige desde el', 'Since')} <Day value={effective} />
+      {status === 'approved' ? t('Rige desde el', 'Applies from') : t('Desde el', 'Since')} <Day value={effective} />
     </span>
   ) : null
 }
@@ -197,6 +197,18 @@ export function Status({ brief }: { brief: Pick<Brief, 'status' | 'effective'> }
       <StatusName status={brief.status} />
       <StartDate brief={brief} />
     </span>
+  )
+}
+
+/** Unfolds what it is given and folds it away when there is nothing, so a message never makes the page jump. */
+export function Reveal({ children }: { children: ReactNode }) {
+  const [kept, setKept] = useState(children)
+  // What it said stays until it has finished closing.
+  if (children && children !== kept) setKept(children)
+  return (
+    <div className="fold" data-open={Boolean(children)}>
+      <div>{children ?? kept}</div>
+    </div>
   )
 }
 

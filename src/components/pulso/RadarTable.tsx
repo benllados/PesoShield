@@ -43,7 +43,7 @@ export function RadarTable({ companies, briefs }: { companies: Company[]; briefs
             <td role="cell" className={latest ? 'max-lg:mt-2' : 'text-muted max-lg:mt-2'}>
               {latest ? (
                 <>
-                  <Link href={`/pulso/radar/${company.slug}#${latest.id}`} className="block leading-snug underline-offset-4 hover:underline max-lg:py-1.5">
+                  <Link href={`/pulso/radar/${company.slug}#${latest.id}`} className="block leading-snug underline-offset-4 hover:underline max-lg:py-2.5">
                     <ExampleTag mode={latest.mode} />
                     {latest.headline[lang]}
                   </Link>

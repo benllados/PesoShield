@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 
+import { cn } from '@/components/ui'
+
 /** A picture of the dialog that fades out, since the real one is gone as soon as it closes. */
 function fadeAway(dialog: HTMLDialogElement) {
   if (!dialog.open || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -31,6 +33,7 @@ export function Dialog({
   focusId,
   onRequestClose,
   onClosed,
+  className = 'sm:max-w-[36rem]',
   children,
 }: {
   titleId: string
@@ -40,6 +43,8 @@ export function Dialog({
   onRequestClose: () => void
   /** The browser closed it on its own. */
   onClosed: () => void
+  /** Its width from tablets up. */
+  className?: string
   children: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -62,7 +67,8 @@ export function Dialog({
     return () => {
       document.body.style.overflow = ''
       dialog.close()
-      opener?.focus()
+      // It may have scrolled out of view since. The page stays where the reader left it.
+      opener?.focus({ preventScroll: true })
     }
     // Only where the focus starts matters, so later changes are ignored.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -86,7 +92,7 @@ export function Dialog({
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onRequestClose()
       }}
-      className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-white text-ink backdrop:bg-night/60 sm:m-auto sm:h-fit sm:max-h-[92dvh] sm:max-w-[36rem]"
+      className={cn('m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-white text-ink backdrop:bg-night/60 sm:m-auto sm:h-fit sm:max-h-[92dvh]', className)}
     >
       {children}
     </dialog>

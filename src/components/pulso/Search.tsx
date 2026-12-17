@@ -20,12 +20,18 @@ function listen(event: KeyboardEvent) {
   if (slash && (event.target as Element | null)?.closest?.('input, textarea, select, [contenteditable]')) return
   if (document.querySelector('dialog[open]')) return palette ? event.preventDefault() : undefined
 
-  const field = slash && location.pathname === '/pulso' ? document.querySelector<HTMLElement>('[data-pulso-field]') : null
+  // A field already on screen is used where it is. Otherwise the search comes to the reader, who keeps their place.
+  const field = [...document.querySelectorAll<HTMLElement>('[data-pulso-field]')].find((element) => {
+    const { top, bottom } = element.getBoundingClientRect()
+    return top > 0 && bottom < innerHeight
+  })
   const open = [...buttons].find(([button]) => button.offsetParent)?.[1] ?? [...buttons.values()][0]
   if (!field && !open) return
   event.preventDefault()
-  if (field) field.focus()
-  else open()
+  if (field) {
+    field.focus()
+    field.click()
+  } else open?.()
 }
 
 /** Opens the search from any Pulso page. So do "/" and Cmd or Ctrl+K. */
@@ -73,7 +79,7 @@ export function SearchButton({ className }: { className?: string }) {
 function SearchDialog({ onClose }: { onClose: () => void }) {
   const { t } = useLocale()
   return createPortal(
-    <Dialog titleId="pulso-search-title" focusId="pulso-search" onRequestClose={onClose} onClosed={onClose}>
+    <Dialog titleId="pulso-search-title" focusId="pulso-search" onRequestClose={onClose} onClosed={onClose} className="sm:max-w-[46rem]">
       {/* One height whatever it holds, so the field stays put while results come and go. */}
       <div className="pulso flex min-h-full flex-col p-5 sm:h-[min(42rem,92dvh)] sm:min-h-0 sm:overflow-y-auto sm:p-6">
         <div className="mb-3 flex items-center justify-between gap-4">

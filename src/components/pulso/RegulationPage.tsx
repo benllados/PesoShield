@@ -93,7 +93,10 @@ function RegulationList({ briefs }: { briefs: Brief[] }) {
   const { t, lang } = useLocale()
   const { list, row, all, rest, showAll } = useBriefList(briefs)
   return (
-    <section ref={list} aria-label={t('Medidas, de la más nueva a la más vieja', 'Measures, newest first')}>
+    <section ref={list} aria-labelledby="medidas">
+      <h2 id="medidas" className="sr-only">
+        {t('Medidas, de la más nueva a la más vieja', 'Measures, newest first')}
+      </h2>
       <ul className="[&>li+li]:border-t [&>li+li]:border-line">
         {briefs.map((brief) => (
           <BriefRow

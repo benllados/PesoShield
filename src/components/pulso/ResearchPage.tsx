@@ -405,11 +405,11 @@ function Compared({ comparison: { columns, rows }, numbers }: { comparison: Comp
                   <CitedText text={row.label} numbers={shared ? [] : cited[at]} />
                 </th>
                 {columns.map((column, index) => (
-                  <td key={index} role="cell" className="max-lg:grid! max-lg:grid-cols-[7.5rem_1fr] max-lg:gap-x-4 hyphens-auto wrap-anywhere">
+                  <td key={index} role="cell" className="max-lg:grid! max-lg:grid-cols-[7.5rem_1fr] max-lg:gap-x-4 wrap-break-word pr-4!">
                     <span aria-hidden="true" className="text-sm leading-[1.4rem] text-muted lg:hidden">
                       {column}
                     </span>
-                    <span>{row.cells[index]?.trim() || <span lang={lang} className="text-muted">{t('Sin dato', 'No data')}</span>}</span>
+                    <Cell text={row.cells[index]?.trim() ?? ''} />
                   </td>
                 ))}
               </tr>
@@ -423,6 +423,20 @@ function Compared({ comparison: { columns, rows }, numbers }: { comparison: Comp
         </p>
       ) : null}
     </section>
+  )
+}
+
+/** What the answer writes when its sources don't say, in either language. */
+const UNSTATED = /^(sin datos?|no (consta|data)|not( stated| available)?|n\/[ad]|[-–—]+)?( en las fuentes| in the sources)?\.?$/i
+
+/** A gap is said more quietly than a fact, and always in the same words. */
+function Cell({ text }: { text: string }) {
+  const { t, lang } = useLocale()
+  if (!UNSTATED.test(text)) return <span>{text}</span>
+  return (
+    <span lang={lang} className="text-sm text-muted">
+      {t('Sin dato', 'Not stated')}
+    </span>
   )
 }
 

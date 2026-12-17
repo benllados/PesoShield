@@ -6,6 +6,8 @@ import { dedupeBriefs } from '@/lib/pulso/normalize'
 import { rankBriefs } from '@/lib/pulso/rank'
 import { getReport, listBriefs, listReports } from '@/lib/pulso/server/read'
 
+import { mainPoints } from './informes/points'
+
 export const metadata: Metadata = {
   title: 'Pulso: noticias fintech',
   description: 'Novedades, regulación y empresas fintech de América Latina, con sus fuentes. Gratis.',
@@ -17,7 +19,6 @@ export const revalidate = 300
 /** One lead and four more. The sections with everything are a tap away. */
 const STORIES = 5
 const MEASURES = 4
-const POINTS = 3
 const COMPANY_ROWS = 5
 
 export default async function PulsoFrontPage() {
@@ -30,10 +31,10 @@ export default async function PulsoFrontPage() {
   ])
   const report = latest ? await getReport(latest.slug) : null
 
-  // Each section leaves out what the ones above it already told.
+  // Each section leaves out what the ones above it already told. The report keeps its own main points, the same its page opens with.
   const stories = dedupeBriefs(rankBriefs(news.briefs, today)).slice(0, STORIES)
   const measures = dedupeBriefs(rankBriefs(regulation.briefs, today), stories).slice(0, MEASURES)
-  const points = dedupeBriefs(rankBriefs(report?.developments ?? [], today), [...stories, ...measures]).slice(0, POINTS)
+  const points = report ? mainPoints(report) : []
   const told = [...stories, ...measures, ...points]
   const moves = dedupeBriefs(companies.briefs, told)
   const active = COMPANIES.flatMap((company) => moves.find((brief) => brief.company === company.slug) ?? [])
@@ -45,7 +46,7 @@ export default async function PulsoFrontPage() {
       stories={stories}
       measures={measures}
       report={latest ?? null}
-      points={points.length === POINTS ? points : []}
+      points={points}
       companies={active}
       updatedAt={news.updatedAt}
     />

@@ -5,7 +5,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { cn } from '@/components/ui'
 import { useLocale } from '@/lib/locale'
 
-import { Cites } from './References'
 import { splitSentences } from './sentences'
 
 /** Pieces for pages that are scanned first and read later. */
@@ -82,21 +81,6 @@ export function Teaser({ open, children }: { open: boolean; children: ReactNode 
     <div className="fold visible! opacity-100!" data-open={open}>
       <p className={cn('min-h-12 max-w-[44rem] leading-6', cut && !open && 'line-clamp-2')}>{children}</p>
     </div>
-  )
-}
-
-/** Text with its source numbers, which stay beside the last word instead of starting a line alone. */
-export function Cited({ text, numbers }: { text: string; numbers: number[] }) {
-  if (!numbers.length) return text
-  const end = text.trimEnd().lastIndexOf(' ') + 1
-  return (
-    <>
-      {text.slice(0, end)}
-      <span className="whitespace-nowrap">
-        {text.slice(end).trimEnd()}
-        <Cites numbers={numbers} />
-      </span>
-    </>
   )
 }
 

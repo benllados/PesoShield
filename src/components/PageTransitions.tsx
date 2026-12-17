@@ -5,6 +5,8 @@ import { Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 
 /** The old page stays frozen while the next one gets ready, so never wait longer than this. */
 const MAX_WAIT = 700
+/** After this long, "Cargando…" says more than a page that doesn't move. */
+const PLACEHOLDER_WAIT = 400
 
 const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -55,14 +57,35 @@ function Blend() {
     if (shown.current !== pathname) document.documentElement.dataset.moved = ''
     shown.current = pathname
     if (!arrived) return
-    // Next leaves a page that is scrolled only a little where it was, half under the header.
-    if (toTop.current) scrollTo({ top: 0, behavior: 'instant' })
-    toTop.current = false
-    // The blend already fades all of it in; a second fade on top would dip to white.
-    for (const part of document.querySelectorAll('main > .arrive, main .appear, main .appear-each > *'))
-      part.getAnimations().forEach((animation) => animation.finish())
-    arrived()
-    arrived = null
+    const arrive = () => {
+      // Next leaves a page that is scrolled only a little where it was, half under the header.
+      if (toTop.current) scrollTo({ top: 0, behavior: 'instant' })
+      toTop.current = false
+      // The blend already fades all of it in; a second fade on top would dip to white.
+      for (const part of document.querySelectorAll('main > .arrive, main .appear, main .appear-each > *'))
+        part.getAnimations().forEach((animation) => animation.finish())
+      arrived?.()
+      arrived = null
+    }
+    const main = document.getElementById('contenido')
+    const loading = () => main?.querySelector('.pulso-loading')
+    if (!main || !loading()) return arrive()
+
+    // Most pages are a moment behind their placeholder. Waiting for them makes one change instead of two.
+    const stop = () => {
+      observer.disconnect()
+      clearTimeout(timer)
+    }
+    const end = () => {
+      stop()
+      arrive()
+    }
+    const observer = new MutationObserver(() => {
+      if (!loading()) end()
+    })
+    observer.observe(main, { childList: true, subtree: true })
+    const timer = setTimeout(end, PLACEHOLDER_WAIT)
+    return stop
   }, [pathname, query])
 
   useEffect(() => {

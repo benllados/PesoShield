@@ -9,7 +9,7 @@ import { useLocale } from '@/lib/locale'
 import type { Brief, ReportSummary } from '@/lib/pulso/contract'
 
 import { AskForm } from './AskForm'
-import { Day, Empty, ExampleTag, PulsoPage, StatusName, isExample } from './parts'
+import { Day, Empty, ExampleTag, PulsoPage, StartDate, StatusName, isExample } from './parts'
 import { splitSentences } from './sentences'
 import { countryName, weekWords } from './words'
 
@@ -25,7 +25,7 @@ export function FrontPage({
   stories: Brief[]
   measures: Brief[]
   report: ReportSummary | null
-  /** What the report tells that isn't above it already. Empty: its first sentence goes instead. */
+  /** The report's own three main developments. */
   points: Brief[]
   /** The latest move of each company. */
   companies: Brief[]
@@ -33,21 +33,20 @@ export function FrontPage({
 }) {
   const { t, lang, f } = useLocale()
   const [lead, ...others] = stories
+  const address = report ? `/pulso/informes/${encodeURIComponent(report.slug)}` : ''
 
   return (
     <PulsoPage example={isExample(...stories, ...measures, ...companies, report)}>
       {/* Above what follows, because the search can open a list over it. */}
-      <section aria-labelledby="preguntar" className="page-banner relative isolate z-10 flex flex-col justify-end text-white md:min-h-[31rem] print:min-h-0 print:text-ink">
+      <section aria-labelledby="preguntar" className="page-banner relative isolate z-10 flex flex-col justify-end text-white print:text-ink">
         <BackgroundVideo name="convertir" className="-z-20 print:hidden" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(11_14_20/.5),rgb(11_14_20/.5)_30%,rgb(11_14_20/.82))] print:hidden" />
-        <div className="wrap pb-8 pt-14 md:pb-12 md:pt-16 print:p-0">
+        <div className="wrap pb-8 pt-14 md:pb-10 md:pt-28 print:p-0">
           <h1 id="preguntar" className="max-w-[60rem] text-pretty text-[clamp(2.375rem,6vw,5.25rem)] leading-[0.98] tracking-[-0.035em]">
             {t('Qué pasa con las fintech en América Latina', 'What’s new in Latin American fintech')}
           </h1>
-          <p className="mb-6 mt-4 md:text-lg print:hidden">
-            {t('Buscá en lo publicado o hacé una pregunta nueva.', 'Search what’s published, or ask something new.')}
-          </p>
-          <div className="max-w-[52rem] print:hidden">
+          {/* As tall as what replaces it while it searches, so the page below stays put. */}
+          <div className="mt-7 max-w-[56rem] md:mt-9 md:min-h-36 print:hidden">
             <AskForm tone="dark" />
           </div>
         </div>
@@ -95,12 +94,16 @@ export function FrontPage({
           <ul className="rows">
             {measures.map((brief) => (
               <li key={brief.id}>
-                <Link href={`/pulso/regulacion#${brief.id}`} className="group grid gap-x-8 gap-y-1 py-3 md:grid-cols-[10rem_1fr_13rem] md:items-baseline">
-                  <span className="text-sm">
+                <Link href={`/pulso/regulacion#${brief.id}`} className="group grid gap-x-8 gap-y-1 py-3 md:grid-cols-[11.5rem_1fr_8rem] md:items-baseline">
+                  <span className="flex flex-wrap gap-x-3 text-sm md:flex-col">
                     <StatusName status={brief.status} />
+                    <StartDate brief={brief} />
                   </span>
                   <h3 className="line-clamp-2 leading-snug tracking-normal underline-offset-4 group-hover:underline group-hover:decoration-1">{brief.headline[lang]}</h3>
-                  <Where brief={brief} className="md:text-right" />
+                  <p className="text-sm text-muted md:text-right">
+                    <ExampleTag mode={brief.mode} />
+                    {countryName(brief.country, lang)}
+                  </p>
                 </Link>
               </li>
             ))}
@@ -126,15 +129,17 @@ export function FrontPage({
               {points.length ? (
                 <ul className="w-full border-y border-white/30 [&>li+li]:border-t [&>li+li]:border-white/30">
                   {points.map((brief) => (
-                    <li key={brief.id} className="py-3.5 text-lg leading-snug">
-                      {brief.headline[lang]}
+                    <li key={brief.id}>
+                      <Link href={`${address}#${brief.id}`} className="block py-3.5 text-lg leading-snug underline-offset-4 hover:underline hover:decoration-1">
+                        {brief.headline[lang]}
+                      </Link>
                     </li>
                   ))}
                 </ul>
               ) : (
                 <p className="max-w-[44rem] text-xl leading-relaxed">{splitSentences(report.overview[lang])[0]}</p>
               )}
-              <ButtonLink href={`/pulso/informes/${encodeURIComponent(report.slug)}`} tone="yellow" className="print:hidden">
+              <ButtonLink href={address} tone="yellow" className="print:hidden">
                 {t('Leer el informe', 'Read the report')}
               </ButtonLink>
             </div>

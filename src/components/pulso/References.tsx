@@ -1,5 +1,7 @@
 'use client'
 
+import { Fragment } from 'react'
+
 import { cn } from '@/components/ui'
 import { useLocale } from '@/lib/locale'
 import type { Source } from '@/lib/pulso/contract'
@@ -9,29 +11,40 @@ import { TIER_NAMES } from './words'
 
 export const anchor = (number: number) => `fuente-${number}`
 
-/** "[1] [3]", each one a jump to the numbered list. */
-export function Cites({ numbers }: { numbers: number[] }) {
+/** "[3]", a jump to the numbered list. The space around it is part of the link: a bigger target in the same line. */
+function Cite({ number }: { number: number }) {
   const { t } = useLocale()
-  return [...new Set(numbers)].map((number) => (
-    <a key={number} href={`#${anchor(number)}`} aria-label={t(`Fuente ${number}`, `Source ${number}`)} className="ml-1 text-[0.8125em] tabular-nums text-muted underline decoration-1 underline-offset-3 hover:text-ink">
+  return (
+    <a
+      href={`#${anchor(number)}`}
+      aria-label={t(`Fuente ${number}`, `Source ${number}`)}
+      className="px-1 py-1.5 text-sm tracking-normal tabular-nums text-muted underline decoration-1 underline-offset-3 hover:text-ink max-lg:py-2.5"
+    >
       [{number}]
     </a>
-  ))
+  )
 }
 
-/** Text with its citations, which stay beside the last word instead of wrapping on their own. */
+/** Text with its citations. The first stays beside the last word, so a line never starts with one for no reason. */
 export function CitedText({ text, numbers }: { text: string; numbers: number[] }) {
-  const at = text.lastIndexOf(' ') + 1
-  const last = text.slice(at)
-  if (!numbers.length) return text
+  const at = text.trimEnd().lastIndexOf(' ') + 1
+  const last = text.slice(at).trimEnd()
+  const [first, ...others] = new Set(numbers)
+  if (!first) return text
   return (
     <>
       {text.slice(0, at)}
       {/* A very long word, such as an address, must still be able to break. */}
       <span className={last.length < 24 ? 'whitespace-nowrap' : undefined}>
         {last}
-        <Cites numbers={numbers} />
+        <Cite number={first} />
       </span>
+      {others.map((number) => (
+        <Fragment key={number}>
+          <wbr />
+          <Cite number={number} />
+        </Fragment>
+      ))}
     </>
   )
 }

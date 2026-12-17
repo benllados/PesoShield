@@ -10,6 +10,14 @@ const COMMON = new Set(
 
 const KIND_ORDER: Record<LibraryItem['kind'], number> = { answer: 0, company: 1, regulation: 2, news: 3 }
 
+/** What people call each kind of thing. Already without accents. */
+const KIND_WORDS: Record<LibraryItem['kind'], Record<PulsoLang, string>> = {
+  answer: { es: 'respuesta', en: 'answer' },
+  news: { es: 'novedad noticia', en: 'news' },
+  regulation: { es: 'regulacion norma regla ley leyes', en: 'regulation rule law' },
+  company: { es: 'empresa', en: 'company companies' },
+}
+
 /** Long enough to share a root: "billetera" and "billeteras", but not "pa" and "pagos". */
 const ROOT = 5
 
@@ -33,11 +41,12 @@ export function searchLibrary(items: LibraryItem[], query: string, lang: PulsoLa
     .flatMap((item) => {
       if (!item.title[lang]) return []
       const title = normalizeQuestion(item.title[lang]).split(' ')
-      const place = item.country ? normalizeQuestion(COUNTRY_NAMES[item.country][lang]).split(' ') : []
+      // "regulación méxico" names a kind and a place. Neither has to be in the title.
+      const about = normalizeQuestion(`${KIND_WORDS[item.kind][lang]} ${item.country ? COUNTRY_NAMES[item.country][lang] : ''}`).split(' ').filter(Boolean)
       let found = 0
       let score = 0
       for (const word of words) {
-        const near = Math.max(...title.map((token) => closeness(word, token)), ...place.map((token) => closeness(word, token) / 2), 0)
+        const near = Math.max(...title.map((token) => closeness(word, token)), ...about.map((token) => closeness(word, token) / 2), 0)
         if (near) found += 1
         score += near
       }
@@ -50,5 +59,5 @@ export function searchLibrary(items: LibraryItem[], query: string, lang: PulsoLa
 }
 
 /** Something to open before typing anything. */
-export const firstAnswers = (items: LibraryItem[], lang: PulsoLang, most = 4) =>
+export const firstAnswers = (items: LibraryItem[], lang: PulsoLang, most = 3) =>
   items.filter((item) => item.kind === 'answer' && item.title[lang]).slice(0, most)
