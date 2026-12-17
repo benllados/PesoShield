@@ -48,11 +48,11 @@ listFeatured(): Promise<ResearchSummary[]>
 Built, filled with live content and deployed as a private Vercel preview from the saved snapshot, with searching off there. Not pushed, merged or live.
 
 Passing: 176 unit tests, types, lint, production build, `check:pulso` 17 of 17, `check:accounts` 9 of 9.
-Not tested: the hosted database, the schedule on Vercel, a real "no credits" reply, Safari, Firefox, real phones, screen readers.
+Not tested: searching against the hosted database (its access rules are checked), the schedule on Vercel, a real "no credits" reply, Safari, Firefox, real phones, screen readers.
 
 ## To go live (needs Ben's approval)
 1. Exa's written permission, and a new Exa key.
-2. Apply `supabase/migrations/20261216000000_pulso.sql` to the hosted project. It only adds Pulso's objects.
+2. Done 2026-12-17: `supabase/migrations/20261216000000_pulso.sql` is applied to the hosted project (`alcanza`). The tables are empty. Change them with a new migration, never by editing that file.
 3. In Vercel, Production only: `EXA_API_KEY`, `SUPABASE_SECRET_KEY`, `PULSO_HASH_SECRET`, `CRON_SECRET`, and `PULSO_MONTHLY_BUDGET_USD=8` for December.
 4. Merge into `main`, which deploys. Run the first update by hand with `GET /api/pulso/refresh`, then `?examples=1`.
 5. Choose a contact address for corrections and add it to the method page.
