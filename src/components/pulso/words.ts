@@ -1,7 +1,7 @@
 import { COUNTRY_NAMES } from '@/data/pulso/catalog'
 import type { Lang, Translate } from '@/lib/locale'
 import type {
-  Bilingual, CompanyEvent, Country, Depth, PulsoProblem, RegulationStatus, SourceTier,
+  Bilingual, CompanyEvent, Country, Depth, LibraryItem, PulsoProblem, RegulationStatus, SourceTier,
 } from '@/lib/pulso/contract'
 
 /** Plain names for the codes the data uses. */
@@ -31,6 +31,9 @@ export const EVENT_NAMES: Record<CompanyEvent, Bilingual> = {
   regulation: { es: 'Regulación', en: 'Regulation' },
   other: { es: 'Otra novedad', en: 'Other news' },
 }
+
+/** "Otra novedad" tells nobody anything, so it is left out. */
+export const eventName = (event: CompanyEvent | null, lang: Lang) => (event && event !== 'other' ? EVENT_NAMES[event][lang] : null)
 
 export const DEPTH_NAMES: Record<Depth, Bilingual> = {
   standard: { es: 'Estándar', en: 'Standard' },
@@ -152,4 +155,11 @@ export function weekWords(from: string, to: string, lang: Lang): string {
   }
   const end = sameMonth ? number(b) : `${month(b)} ${number(b)}`
   return `${month(a)} ${number(a)}${yearA === yearB ? '' : `, ${yearA}`} to ${end}, ${yearB}`
+}
+
+export const KIND_NAMES: Record<LibraryItem['kind'], Bilingual> = {
+  answer: { es: 'Respuesta', en: 'Answer' },
+  news: { es: 'Novedad', en: 'News' },
+  regulation: { es: 'Regulación', en: 'Regulation' },
+  company: { es: 'Empresa', en: 'Company' },
 }

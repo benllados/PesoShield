@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import type { Me, PulsoProblem, Research, ResearchReply, ResearchRequest } from '@/lib/pulso/contract'
+import type { LibraryItem, Me, PulsoProblem, Research, ResearchReply, ResearchRequest } from '@/lib/pulso/contract'
 
 import type { AskProblem } from './words'
 
@@ -71,4 +71,18 @@ export function useMe() {
     }
   }, [])
   return [me, setMe] as const
+}
+
+let reading: Promise<LibraryItem[] | null> | null = null
+
+/** What is already published, read once per visit. Null when it couldn't be, and the next call tries again. */
+export function readLibrary(): Promise<LibraryItem[] | null> {
+  reading ??= fetch('/api/pulso/library')
+    .then((response) => (response.ok ? (response.json() as Promise<LibraryItem[]>) : null))
+    .catch(() => null)
+    .then((items) => {
+      if (!items) reading = null
+      return items
+    })
+  return reading
 }

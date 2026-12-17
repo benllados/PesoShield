@@ -230,11 +230,13 @@ async function buildExamples(run: Run): Promise<Step[]> {
       name: `example:${id}:${lang}`,
       request: { question: question[lang], lang, depth, country } satisfies ResearchRequest,
     })))
-  const { data, error } = await run.db.from('pulso_research').select('cache_key')
+  const { data, error } = await run.db.from('pulso_research').select('question, lang, depth, country')
     .eq('featured', true).eq('state', 'ready').eq('mode', run.mode)
   if (error) throw error
-  const made = new Set(data.map((row) => row.cache_key))
-  const missing = requests.filter(({ request }) => !made.has(cacheKey(request)))
+  // Compared by question and not by cache key: a new PROMPT_VERSION must not pay for all of them again.
+  const same = ({ question, lang, depth, country }: Pick<ResearchRequest, 'question' | 'lang' | 'depth' | 'country'>) => JSON.stringify([question, lang, depth, country])
+  const made = new Set(data.map((row) => same(row as ResearchRequest)))
+  const missing = requests.filter(({ request }) => !made.has(same(request)))
 
   return pool(missing, ({ name, request }) => {
     const type = request.depth === 'deep' ? 'deep' : 'auto'

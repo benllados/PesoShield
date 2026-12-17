@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-import { PulsoHeader } from '@/components/pulso/PulsoHeader'
+import { comeBackTo } from '@/components/pulso/draft'
+import { PulsoBar } from '@/components/pulso/PulsoHeader'
 import { ReturnToPulso } from '@/components/pulso/ReturnToPulso'
 import { cn } from '@/components/ui'
 import { useAccount } from '@/lib/account'
@@ -15,21 +16,27 @@ const LINKS = [
   { href: '/mi-mes', es: 'Mi mes', en: 'My month' },
   { href: '/patrimonio', es: 'Patrimonio', en: 'Property' },
   { href: '/convertir', es: 'Convertir', en: 'Convert' },
+  { href: '/pulso', es: 'Pulso', en: 'Pulso' },
 ] as const
 
-/** Pulso has its own sections, so it brings its own header. */
+/** Pulso is one more tab, and brings a second bar with its own sections. */
 export function Header() {
   const inPulso = /^\/pulso(\/|$)/.test(usePathname())
   return (
     <>
       <ReturnToPulso />
-      {inPulso ? <PulsoHeader /> : <SiteHeader />}
+      <SiteHeader inPulso={inPulso} />
+      {inPulso ? <PulsoBar /> : null}
     </>
   )
 }
 
-/** Clear over the home photo, solid everywhere else and once the page scrolls. */
-function SiteHeader() {
+/**
+ * Clear over the home photo, solid everywhere else and once the page scrolls.
+ * In Pulso it scrolls away and leaves its sections in place. Phones swap the
+ * tabs for those sections there, and the name becomes the way back.
+ */
+function SiteHeader({ inPulso }: { inPulso: boolean }) {
   const pathname = usePathname()
   const { lang, setLang, t } = useLocale()
   const account = useAccount()
@@ -46,21 +53,30 @@ function SiteHeader() {
   return (
     <header
       className={cn(
-        'site-header inset-x-0 top-0 z-40 text-white transition-colors duration-300 md:sticky',
+        'site-header inset-x-0 top-0 z-40 text-white transition-colors duration-300',
+        inPulso ? 'print:hidden' : 'md:sticky',
         pathname === '/' ? 'absolute md:-mb-18' : 'relative',
         overPhoto ? 'bg-transparent' : 'bg-night',
       )}
     >
-      <div className="wrap flex flex-wrap items-center gap-x-4 py-3 md:gap-x-8 md:h-18 md:py-0">
-        <Link href="/" className="mr-auto py-2 text-[1.375rem] font-medium tracking-tight">
+      <div className={cn('wrap flex flex-wrap items-center gap-x-3 md:h-18 md:gap-x-5 md:py-0 lg:gap-x-8', inPulso ? 'py-1.5' : 'py-3')}>
+        <Link href="/" className="mr-auto inline-flex min-h-11 items-center gap-2 text-[1.375rem] font-medium tracking-tight">
+          {inPulso ? (
+            <>
+              <svg aria-hidden="true" width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="currentColor" strokeWidth="2" className="md:hidden">
+                <path d="m7.5 1-6 6 6 6" />
+              </svg>
+              <span className="sr-only md:hidden">{t('Volver a', 'Back to')} </span>
+            </>
+          ) : null}
           Alcanza
         </Link>
 
         <nav
           aria-label={t('Principal', 'Main')}
-          className="order-3 w-full text-base md:order-none md:w-auto"
+          className={cn('order-3 w-full text-[clamp(0.875rem,4.1vw,1rem)] md:order-none md:block md:w-auto', inPulso && 'hidden')}
         >
-          <ul className="flex justify-between gap-x-1 whitespace-nowrap md:gap-x-7">
+          <ul className="flex justify-between gap-x-1 whitespace-nowrap max-[350px]:-mx-2.5 md:gap-x-5 lg:gap-x-7">
             {LINKS.map((link) => {
               const active = pathname.startsWith(link.href)
               return (
@@ -82,6 +98,9 @@ function SiteHeader() {
         {account.status === 'loading' || account.available ? (
           <Link
             href="/cuenta"
+            onClick={() => {
+              if (inPulso && !account.user) comeBackTo(pathname)
+            }}
             aria-current={pathname === '/cuenta' ? 'page' : undefined}
             className={cn(
               'nav-link text-base',
@@ -94,7 +113,7 @@ function SiteHeader() {
           </Link>
         ) : null}
 
-        <div role="group" aria-label={t('Idioma', 'Language')} className="flex text-base">
+        <div role="group" aria-label={t('Idioma', 'Language')} className="-mr-2.5 flex text-base">
           {(['es', 'en'] as Lang[]).map((code) => (
             <button
               key={code}

@@ -5,6 +5,8 @@ import { ReportPage } from '@/components/pulso/ReportPage'
 import { weekWords } from '@/components/pulso/words'
 import { getReport } from '@/lib/pulso/server/read'
 
+import { mainPoints } from '../points'
+
 type Props = { params: Promise<{ semana: string }> }
 
 export const revalidate = 300
@@ -23,5 +25,5 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function InformePage(props: Props) {
   const report = await find(props)
   if (!report) notFound()
-  return <ReportPage report={report} />
+  return <ReportPage report={report} points={mainPoints(report)} />
 }

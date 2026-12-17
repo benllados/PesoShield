@@ -1,9 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 
 import { BackgroundVideo } from '@/components/BackgroundVideo'
 import { AmountInput, Bar, ButtonLink, ExternalLink, cn } from '@/components/ui'
+import { COUNTRY_NAMES } from '@/data/pulso/catalog'
 import { RESEARCH } from '@/data/research'
 import history from '@/data/savings-history.json'
 import { useAccount } from '@/lib/account'
@@ -14,20 +16,24 @@ import { currentMonthKey } from '@/lib/format'
 import { useLocale, usePageTitle } from '@/lib/locale'
 import { comparePayouts } from '@/lib/payout'
 import { PROVIDER_NAMES, RATE_NAMES, SAVINGS_NAMES, UNRANKED_REASONS, payoutAmount, toRouteRates } from '@/lib/names'
+import type { Brief } from '@/lib/pulso/contract'
 import { compareSavings, type MonthPoint } from '@/lib/savings'
-
 
 const MONTHS: MonthPoint[] = history.months
 const END = MONTHS[MONTHS.length - 1].month
 const START = MONTHS[MONTHS.length - 13].month
 const YEAR = compareSavings(MONTHS, 1, START, END)
 
+type Headline = Pick<Brief, 'id' | 'headline' | 'country' | 'date'>
+
 export function Home({
   payoutRates,
   dollarRates,
+  headlines,
 }: {
   payoutRates: RateReadings
   dollarRates: RateDisplay[]
+  headlines: Headline[]
 }) {
   const { t, f, lang } = useLocale()
   usePageTitle()
@@ -155,6 +161,8 @@ export function Home({
         <MonthPreview />
       </section>
 
+      <PulsoPreview headlines={headlines} />
+
       <section className="band wrap">
         <div className="grid gap-x-16 gap-y-10 md:grid-cols-[1fr_1.25fr]">
           <div className="flex flex-col items-start gap-7">
@@ -208,6 +216,46 @@ export function Home({
         </div>
       </section>
     </>
+  )
+}
+
+/** What Pulso is and what it says today, opposite the month above it. */
+function PulsoPreview({ headlines }: { headlines: Headline[] }) {
+  const { t, f, lang } = useLocale()
+  return (
+    <section aria-labelledby="pulso" className="grid md:grid-cols-2">
+      <div className="relative min-h-72 md:order-2 md:min-h-[38rem]">
+        <BackgroundVideo name="convertir" />
+      </div>
+      <div className="flex flex-col justify-center gap-7 px-[clamp(20px,4.5vw,64px)] py-16 min-[1360px]:pl-[calc((100vw-1360px)/2+64px)]">
+        <h2 id="pulso" className="title">
+          {t('Pulso: qué cambia en pagos y bancos.', 'Pulso: what’s changing in payments and banking.')}
+        </h2>
+        <p className="max-w-[34rem] text-muted">
+          {t(
+            'Noticias y reglas sobre billeteras, bancos y cripto en América Latina, con sus fuentes. Buscá un tema o preguntá. Es gratis.',
+            'News and rules on digital wallets, banks and crypto in Latin America, with sources. Search a topic or ask a question. It’s free.',
+          )}
+        </p>
+        {headlines.length ? (
+          <ul className="rows">
+            {headlines.map((item) => (
+              <li key={item.id}>
+                <Link href={`/pulso/novedades#${item.id}`} className="block py-4 underline-offset-4 hover:underline hover:decoration-1">
+                  <span className="block leading-snug">{item.headline[lang]}</span>
+                  <span className="mt-1 block text-base text-muted">
+                    {[item.country && COUNTRY_NAMES[item.country][lang], item.date && f.date(item.date)].filter(Boolean).join(', ')}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <ButtonLink href="/pulso" className="self-start">
+          {t('Abrir Pulso', 'Open Pulso')}
+        </ButtonLink>
+      </div>
+    </section>
   )
 }
 

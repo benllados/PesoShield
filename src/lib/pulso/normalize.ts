@@ -11,10 +11,10 @@ import { domainOf, tierOf } from '../../data/pulso/sources.ts'
 import type { Topic } from '../../data/pulso/types.ts'
 import {
   CATEGORIES, COMPANY_EVENTS, COUNTRIES, REGULATION_STATUS,
-  type RegulationStatus, type Bilingual, type Brief, type Category, type CompanyEvent, type Finding, type Mode, type PulsoLang, type Report,
+  type RegulationStatus, type Bilingual, type Brief, type Category, type CompanyEvent, type Comparison, type Finding, type Mode, type PulsoLang, type Report,
   type ResearchResult, type Source,
 } from './contract.ts'
-import { WINDOW_DAYS } from './prompts.ts'
+import { UNKNOWN, WINDOW_DAYS } from './prompts.ts'
 import { normalizeQuestion, questionProblem } from './question.ts'
 
 type Dict = Record<string, unknown>
@@ -37,6 +37,8 @@ export function plain(value: unknown, max: number): string {
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\b(?:[a-z][a-z\d+.-]*:\/\/|www\.)[^\s<>"'”»)\]]+/gi, '')
     .replace(/\b(?:[a-z\d-]+\.)+[a-z]{2,}\/[^\s<>"'”»)\]]*/gi, '')
+    // Two live answers ended in pieces of the model's own output: "…normativa.}}},top_results:[1,7,8]}".
+    .replace(/[\]"']*\}\s*[\]},].*$/, '')
     .replace(/\*\*|__|`+|\[\d+\]/g, '')
     .replace(/\(\s*\)|\[\s*\]/g, '')
     .replace(/\s+/g, ' ')
@@ -45,6 +47,20 @@ export function plain(value: unknown, max: number): string {
   if (text.length <= max) return text
   const cut = text.slice(0, max - 1)
   return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), max * 0.6)).replace(/[\s,;:.]+$/, '')}…`
+}
+
+/**
+ * Spanish writes 2.000 and 1,5. "5,432" could be either one, so a comma changes only when
+ * the number can't be a decimal: the English text has it too, it repeats, or it ends in 00.
+ */
+export function tidySpanish(text: string, english = ''): string {
+  return text
+    .replace(/(?<![\p{L}\d.,])[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{1,2})?(?![\d%]|[.,]\d| ?%| por ciento)/gu, (number) => {
+      const sure = /,\d{3},|\.|00$/.test(number) || (english.match(/\d[\d.,]*\d/g) ?? [] as string[]).some((one) => one === number)
+      return sure ? number.replace(/[.,]/g, (mark) => (mark === ',' ? '.' : ',')) : number
+    })
+    .replace(/(?<![\d.,])(\d{1,3})\.(\d{1,2})(?= ?%| (?:mil(?:lones)?|billones|por ciento)(?!\p{L}))/gu, '$1,$2')
+    .replace(/(?<!\p{L})(p)a['’](?= (?:que|el|la|los|las)(?!\p{L}))/giu, '$1ara')
 }
 
 const words = (list: string) => new Set(list.split(' '))
@@ -187,6 +203,96 @@ const uniqueNames = (value: unknown, max: number) => {
   return names.filter((_, at) => flat.indexOf(flat[at]) === at).slice(0, max)
 }
 
+const squash = (text: string) => normalizeQuestion(text).replace(/ /g, '')
+
+const WORD = "(?:\\d*\\p{Lu}|i\\p{Lu})[\\p{L}\\d&’'+-]*(?:\\.[\\p{L}\\d]+)*"
+const NAME = `(?:${WORD}(?: (?:(?:de|del|la|of|the|&) ){0,2}${WORD}){0,4}|[\\p{L}\\d-]+\\.(?:com|net|org|io|ai|fyi|app|lat|me)(?:\\.\\p{Ll}{2})?)`
+const CREDIT = new RegExp(
+  `(?:(?<!\\p{L})(?:[Ss]egún|[Dd]e acuerdo (?:con|a)|[Cc]itado por|[Aa]ccording to|[Cc]ited by|[Aa]s reported by|[Pp]er)) (?:(?:el|la|los|las|the|an?) )?(${NAME}(?: (?:y|and) ${NAME})?)`, 'gu')
+const MONTH = '(?:[Jj]an|[Ee]ne|[Ff]eb|[Mm]a[ry]|[Aa][bp]r|[Jj]u[nl]|[Aa][gu][og]|[Ss]ep|[Oo]ct|[Nn]ov|[Dd]i?e?c)\\p{L}*\\.?'
+/** "(Minuto60, dic. 2026)": a name with a date is a citation. A bare name in brackets usually isn't. */
+const DATED = new RegExp(`^(${NAME}), (?:${MONTH}|\\d{1,2}[/ .-]|20\\d{2}$)`, 'u')
+const DATE_FIRST = new RegExp(`^(?:${MONTH}[ \\d,.]*20\\d{2}|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|20\\d{2}), (${NAME})$`, 'u')
+/** "La República (March 19, 2026) reported that…" */
+const REPORTS = new RegExp(`(?<![\\p{L}] )(${NAME}) \\([^()]*20\\d{2}\\) (?:reports?|reported|says?|said|states?|stated|published|inform[aó]|report[aó]|public[aó]|dice|dijo|señal[aó]|indic[aó])(?!\\p{L})`, 'gu')
+const OUTLET = new RegExp(`^(${NAME})$`, 'u')
+const LIKE_OUTLET = /\b(?:radar|news|noticias|times|review|journal|diario|blog|insights|research|magazine|tracker|flags)\b|\.\p{Ll}{2,}$/iu
+
+/** Laws, places, months and bodies whose figures others are right to report. */
+const NOT_A_PUBLISHER = new RegExp(
+  '^(?:ley|law|act|resolu|circular|decre|comunicacion|communication|norma|regulation|directiv|articulo|article|serie|series|pix|spei|bre b|usd|iva|vat|wire|ach|swift|sepa'
+  + '|argentina|mexico|bra[sz]il|colombia|chile|peru|uruguay|ecuador|bolivia|paraguay|latin america|america latina|latam'
+  + '|january|february|march|april|may|june|july|august|september|october|november|december)\\b'
+  + '|\\b(?:indec|inegi|ibge|dane|ine|fmi|imf|bis|bid|idb|iadb|ocde|oecd|cepal|eclac|gafi|fatf|gafilat|fsb|bndes|sec|banco mundial|world bank|banco interamericano)\\b')
+
+/**
+ * Who a text credits without being one of its sources: a live answer gave card fees
+ * "según Finflags", a site the search never returned. Regulators and the firms being
+ * discussed may be quoted through somebody else's page, so they don't count.
+ */
+export function unlistedCredits(text: string, sources: Pick<Source, 'domain' | 'title'>[], firms: string[]): string[] {
+  const credited = [...text.matchAll(CREDIT)]
+    // "1.000 por UVB" in English is "per UVB": capitals after "per" are a unit.
+    .filter(([all, names]) => !/^per/i.test(all) || /\p{Ll}/u.test(names))
+    .flatMap(([, names]) => names.split(/ (?:y|and) /))
+  for (const [, name] of text.matchAll(REPORTS)) credited.push(name)
+  for (const [, inside] of text.matchAll(/\(([^()]{2,120})\)/g)) {
+    for (const part of inside.split(/; ?/)) {
+      const name = DATED.exec(part)?.[1] ?? DATE_FIRST.exec(part)?.[1] ?? OUTLET.exec(part)?.[1]
+      if (name && (!OUTLET.test(part) || LIKE_OUTLET.test(name))) credited.push(name)
+    }
+  }
+  const discussed = [...COMPANIES.map(({ name }) => name), ...firms.flatMap((firm) => firm.split(/[()/]/))].map(normalizeQuestion).filter(Boolean)
+  const names = credited.map((name) => name.replace(/['’]s\b.*$/, '').replace(/[.'’-]+$/, '')).filter((name) => {
+    const flat = normalizeQuestion(name)
+    const tight = squash(name)
+    if (tight.length < 3 || NOT_A_PUBLISHER.test(flat) || isPublicBody(name)) return false
+    if (discussed.some((firm) => ` ${flat} `.includes(` ${firm} `) || ` ${firm} `.includes(` ${flat} `) || firm.replace(/ /g, '') === tight)) return false
+    return !sources.some(({ domain, title }) => squash(domain).includes(tight) || ` ${normalizeQuestion(title)} `.includes(` ${flat} `) || squash(title).includes(tight)
+      // "Diario La Nación" is lanacion.com.ar.
+      || domain.split('.').some((label) => label.length >= 5 && tight.includes(squash(label))))
+  })
+  return names.filter((name, at) => names.findIndex((other) => squash(other) === squash(name)) === at).slice(0, 5)
+}
+
+/** The checks that only need the finished answer, so answers stored before them can get them too. */
+export function checkResearch(result: ResearchResult, lang: PulsoLang): ResearchResult {
+  const tidy = lang === 'es' ? (text: string) => tidySpanish(text) : (text: string) => text
+  return {
+    ...result,
+    summary: tidy(plain(result.summary, 1800)),
+    uncertainty: tidy(plain(result.uncertainty, 1500)),
+    findings: result.findings.map(({ title, detail, citations }) => {
+      const finding: Finding = { title: tidy(title), detail: tidy(detail), citations }
+      const unlisted = unlistedCredits(`${title}. ${detail}`, result.sources, result.companies)
+      return unlisted.length > 0 ? { ...finding, unlisted } : finding
+    }),
+  }
+}
+
+/**
+ * Rows arrive as "Costo | 3 USD | 0,5%", as a table of objects would pass Exa's field limit.
+ * Anything that isn't a clean table is left out. Exa ties citations to the list or to each
+ * row; the row's own come first.
+ */
+function readComparison(value: unknown, grounding: Map<string, string[]>, lang: PulsoLang) {
+  const read = array(value, 20).map((line, at) => ({
+    at,
+    cells: typeof line === 'string' ? line.trim().replace(/^\||\|$/g, '').split('|').map((cell) => plain(cell, 160)) : [],
+  })).filter(({ cells }) => !cells.every((cell) => /^[\s:-]*$/.test(cell)))
+  const [head, ...body] = read
+  const columns = head?.cells.slice(1) ?? []
+  if (columns.length < 2 || columns.length > 5 || columns.some((name) => !name) || new Set(columns.map(normalizeQuestion)).size < columns.length) return null
+  const rows = body.flatMap(({ at, cells: [label, ...cells] }) => {
+    const own = grounding.get(`comparison[${at}]`)
+    const keys = own?.length ? own : grounding.get('comparison') ?? []
+    const filled = cells.map((cell) => (/^(?:[-–—?]|n\/?[ad])?$/i.test(cell) ? UNKNOWN[lang] : cell))
+    if (!label || cells.length !== columns.length || keys.length === 0 || filled.every((cell) => cell === UNKNOWN[lang])) return []
+    return [{ label, cells: filled, keys }]
+  }).slice(0, 8)
+  return rows.length < 2 ? null : { columns, rows }
+}
+
 export type ResearchOutcome =
   | { ok: true; result: ResearchResult; language: 'ok' | 'drifted' }
   | { ok: false; problem: 'empty' | 'ungrounded' }
@@ -219,22 +325,29 @@ export function normalizeResearch(value: unknown, lang: PulsoLang, today: string
 
   const summaryCitations = cite(summaryKeys)
   const findings: Finding[] = kept.map(({ title, detail, keys }) => ({ title, detail, citations: cite(keys) }))
+  const table = readComparison(content.comparison, grounding, lang)
+  const tidy = (text: string) => (lang === 'es' ? tidySpanish(text) : text)
+  const comparison: Comparison | null = table && {
+    columns: table.columns,
+    rows: table.rows.map(({ label, cells, keys }) => ({ label: tidy(label), cells: cells.map(tidy), citations: cite(keys) })),
+  }
   const rest = [...sources.keys()].filter((key) => !cited.includes(key))
   const drifted = !looksLike(lang, summary) || findings.some(({ title, detail }) => !looksLike(lang, `${title}. ${detail}`))
 
   return {
     ok: true,
     language: drifted ? 'drifted' : 'ok',
-    result: {
+    result: checkResearch({
       summary,
       summaryCitations,
       findings,
+      comparison,
       companies: uniqueNames(content.companies, 20).filter((name) => !isPublicBody(name)),
       countries: uniqueNames(content.countries, 10),
       related: uniqueRelated(content.related_questions),
       uncertainty: plain(content.uncertainty, 1500),
       sources: [...cited, ...rest].slice(0, Math.max(cited.length, 20)).map((key) => sources.get(key)!),
-    },
+    }, lang),
   }
 }
 
@@ -254,9 +367,11 @@ export function withLanguageNote(result: ResearchResult, lang: PulsoLang): Resea
 
 // ---------- Briefs ----------
 
+export const tidyPair = ({ es, en }: Bilingual): Bilingual => ({ es: tidySpanish(es, en), en })
+
 const pair = (item: Dict, name: string, max: number): Bilingual | null => {
   const both = { es: plain(item[`${name}_es`], max), en: plain(item[`${name}_en`], max) }
-  return both.es && both.en ? both : null
+  return both.es && both.en ? tidyPair(both) : null
 }
 
 const EVENT_CATEGORY: Partial<Record<CompanyEvent, Category>> = { funding: 'funding', expansion: 'expansion', regulation: 'regulation' }

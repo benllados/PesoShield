@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 
 import { ReportsPage } from '@/components/pulso/ReportsPage'
-import { listReports } from '@/lib/pulso/server/read'
+import { getReport, listReports } from '@/lib/pulso/server/read'
+
+import { mainPoints } from './points'
 
 export const metadata: Metadata = {
   title: 'Informes semanales | Pulso',
@@ -11,5 +13,7 @@ export const metadata: Metadata = {
 export const revalidate = 300
 
 export default async function InformesPage() {
-  return <ReportsPage reports={await listReports()} />
+  const reports = await listReports()
+  const latest = reports[0] ? await getReport(reports[0].slug) : null
+  return <ReportsPage reports={reports} points={latest ? mainPoints(latest) : []} />
 }

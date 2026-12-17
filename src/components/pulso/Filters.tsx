@@ -1,8 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { startTransition, useOptimistic, type ReactNode } from 'react'
 
+import { blend } from '@/components/PageTransitions'
 import { cn } from '@/components/ui'
 import { useLocale } from '@/lib/locale'
 
@@ -10,72 +12,75 @@ export interface FilterGroup {
   /** The name in the address: "pais". */
   key: string
   label: string
-  /** What no choice means: "Todos". */
+  /** What no choice means, in full: "Todos los países". */
   all: string
   value: string | null
   options: { value: string; label: string }[]
 }
 
-/** Filters are links, so any view can be shared or bookmarked. Phones keep them folded. */
-export function Filters({ path, groups }: { path: string; groups: FilterGroup[] }) {
+/** One line of choices kept in the address, so any view can be shared. Without JavaScript it is an ordinary form. */
+export function Filters({ path, groups, count, note }: { path: string; groups: FilterGroup[]; count: string; note?: ReactNode }) {
   const { t } = useLocale()
-  const [open, setOpen] = useState(false)
-  const chosen = groups.flatMap((group) => group.options.filter((option) => option.value === group.value).map((option) => option.label))
+  const router = useRouter()
+  // The choice shows at once, while the new list is on its way.
+  const [values, choose] = useOptimistic(
+    Object.fromEntries(groups.map((group) => [group.key, group.value])),
+    (now: Record<string, string | null>, next: Record<string, string | null>) => ({ ...now, ...next }),
+  )
+  const chosen = Object.values(values).some(Boolean)
 
-  function address(key: string, value: string | null) {
+  function change(key: string, value: string | null) {
     const query = new URLSearchParams()
     for (const group of groups) {
-      const next = group.key === key ? value : group.value
+      const next = group.key === key ? value : values[group.key]
       if (next) query.set(group.key, next)
     }
-    return query.size ? `${path}?${query}` : path
+    blend(() =>
+      startTransition(() => {
+        choose({ [key]: value })
+        router.push(query.size ? `${path}?${query}` : path, { scroll: false })
+      }),
+    )
   }
 
   return (
-    <div className="wrap">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="filtros"
-        onClick={() => setOpen(!open)}
-        className="flex min-h-12 w-full items-center justify-between gap-4 border-y border-ink text-left lg:hidden"
-      >
-        <span>
-          {t('Filtrar', 'Filter')}
-          {chosen.length ? `: ${chosen.join(', ')}` : ''}
-        </span>
-        <span aria-hidden="true" className="text-xl">{open ? '−' : '+'}</span>
-      </button>
-      <div id="filtros" className={cn('border-line lg:block lg:border-y lg:py-2', open ? 'border-b py-3' : 'hidden')}>
-        {groups.map((group) => (
-          <nav key={group.key} aria-label={`${t('Filtrar por', 'Filter by')} ${group.label.toLowerCase()}`} className="items-baseline py-1 lg:flex">
-            <p aria-hidden="true" className="w-24 shrink-0 text-sm text-muted">
-              {group.label}
-            </p>
-            <ul className="flex flex-wrap gap-x-5 text-[0.9375rem]">
-              {[{ value: null, label: group.all }, ...group.options].map((option) => {
-                const here = group.value === option.value
-                return (
-                  <li key={option.value ?? 'all'}>
-                    <Link
-                      href={address(group.key, option.value)}
-                      scroll={false}
-                      aria-current={here ? 'true' : undefined}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        'inline-flex min-h-11 items-center underline-offset-[0.35em] lg:min-h-8',
-                        here ? 'font-medium underline decoration-taxi decoration-3' : 'hover:underline',
-                      )}
-                    >
-                      {option.label}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-        ))}
+    <form action={path} aria-label={t('Filtros', 'Filters')} className="wrap print:hidden">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-ink py-2.5 text-[0.9375rem]">
+        <div className={cn('flex gap-2 sm:w-auto sm:gap-3', groups.length > 1 && 'w-full')}>
+          {groups.map((group) => (
+            <select
+              key={group.key}
+              name={group.key}
+              aria-label={group.label}
+              value={values[group.key] ?? ''}
+              onChange={(event) => change(group.key, event.target.value || null)}
+              className={cn(
+                'select h-11 min-w-0 flex-auto text-ellipsis rounded-control border bg-[position:right_0.5rem_center] pl-2.5 pr-7 text-ink hover:border-ink sm:min-w-44',
+                values[group.key] ? 'border-ink font-medium shadow-[inset_0_-3px_var(--color-taxi)]' : 'border-field',
+              )}
+            >
+              <option value="">{group.all}</option>
+              {group.options.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          ))}
+        </div>
+        <noscript>
+          <button className="min-h-11 underline">{t('Filtrar', 'Filter')}</button>
+        </noscript>
+        {chosen ? (
+          <Link href={path} scroll={false} className="link appear order-last inline-flex min-h-11 items-center sm:order-none">
+            {groups.length > 1 ? t('Quitar filtros', 'Clear filters') : t('Quitar filtro', 'Clear filter')}
+          </Link>
+        ) : null}
+        <p className="mr-auto flex min-h-11 flex-wrap items-center gap-x-3 text-sm text-muted sm:ml-auto sm:mr-0">
+          <span role="status" className="text-ink tabular-nums">{count}</span>
+          {note}
+        </p>
       </div>
-    </div>
+    </form>
   )
 }

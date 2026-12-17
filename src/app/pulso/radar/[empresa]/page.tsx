@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { CompanyPage } from '@/components/pulso/CompanyPage'
 import { COMPANIES } from '@/data/pulso/catalog'
-import { listBriefs } from '@/lib/pulso/server/read'
+import { listBriefs, listFeatured } from '@/lib/pulso/server/read'
 
 type Props = { params: Promise<{ empresa: string }> }
 
@@ -24,6 +24,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function EmpresaPage(props: Props) {
   const company = await find(props)
   if (!company) notFound()
-  const { briefs } = await listBriefs({ company: company.slug, limit: 60 })
-  return <CompanyPage company={company} briefs={briefs} />
+  const [{ briefs }, answers] = await Promise.all([listBriefs({ company: company.slug, limit: 60 }), listFeatured()])
+  return <CompanyPage company={company} briefs={briefs} answers={answers} />
 }

@@ -27,6 +27,10 @@ export function PulsoPage({ title, example = false, children }: { title?: [es: s
 
   return (
     <div className="pulso">
+      {/* Without JavaScript nothing can be unfolded, so everything starts open. */}
+      <noscript>
+        <style>{'.pulso .fold{grid-template-rows:1fr;visibility:visible;opacity:1}.pulso .line-clamp-2{-webkit-line-clamp:none}.pulso [data-late]{display:block}'}</style>
+      </noscript>
       {example ? (
         <p role="note" className="bg-taxi py-2.5 text-ink">
           <span className="wrap block">
@@ -166,21 +170,32 @@ export function Facts({ brief, date = true, domain = false }: { brief: Brief; da
 }
 
 /** Always a word. The mark only makes rules already in force quicker to spot. */
-export function Status({ brief: { status, effective } }: { brief: Pick<Brief, 'status' | 'effective'> }) {
-  const { t, lang } = useLocale()
-  const settled = status === 'in_force' || status === 'approved'
+export function StatusName({ status }: { status: Brief['status'] }) {
+  const { lang } = useLocale()
   return (
-    <span>
-      <span className="inline-flex items-baseline gap-2 whitespace-nowrap font-medium">
-        <span aria-hidden="true" className={cn('size-2 border border-ink', status === 'in_force' ? 'bg-ink' : settled ? 'bg-field' : 'bg-white')} />
-        {STATUS_NAMES[status ?? 'unclear'][lang]}
-      </span>
-      {status === 'approved' && effective ? (
-        <span className="text-muted">
-          {t(', desde el ', ', from ')}
-          <Day value={effective} />
-        </span>
-      ) : null}
+    <span className="inline-flex items-baseline gap-2 whitespace-nowrap font-medium">
+      <span aria-hidden="true" className={cn('size-2 border border-ink', status === 'in_force' ? 'bg-ink' : status === 'approved' ? 'bg-field' : 'bg-white')} />
+      {STATUS_NAMES[status ?? 'unclear'][lang]}
+    </span>
+  )
+}
+
+/** "Rige desde el 15 feb 2027", only for rules with a start date. Never broken across lines. */
+export function StartDate({ brief: { status, effective } }: { brief: Pick<Brief, 'status' | 'effective'> }) {
+  const { t } = useLocale()
+  return effective && (status === 'approved' || status === 'in_force') ? (
+    <span className="whitespace-nowrap text-muted">
+      {status === 'approved' ? t('Rige desde el', 'Applies from') : t('Rige desde el', 'Since')} <Day value={effective} />
+    </span>
+  ) : null
+}
+
+/** The status and, when it has one, the day the rule starts. */
+export function Status({ brief }: { brief: Pick<Brief, 'status' | 'effective'> }) {
+  return (
+    <span className="inline-flex flex-wrap gap-x-3">
+      <StatusName status={brief.status} />
+      <StartDate brief={brief} />
     </span>
   )
 }

@@ -1,10 +1,9 @@
 'use client'
 
-import Link from 'next/link'
-
 import { useLocale } from '@/lib/locale'
 
 import { PageTop, PulsoPage } from './parts'
+import { Contents } from './reading'
 import { TIER_NAMES } from './words'
 
 export function MethodPage() {
@@ -15,9 +14,10 @@ export function MethodPage() {
       title: t('De dónde sale cada texto', 'Where each text comes from'),
       body: [
         t(
-          'Buscamos páginas públicas con Exa, un buscador. Con lo que dicen esas páginas, un modelo de lenguaje escribe el resumen. Los enlaces salen siempre del buscador, nunca del modelo.',
-          'We look for public pages with Exa, a search engine. A language model writes the summary from what those pages say. Links always come from the search engine, never from the model.',
+          'Buscamos páginas públicas con Exa, un buscador. Con lo que dicen esas páginas, un modelo de lenguaje escribe el resumen.',
+          'We look for public pages with Exa, a search engine. A language model writes the summary from what those pages say.',
         ),
+        t('Los enlaces salen siempre del buscador, nunca del modelo.', 'Links always come from the search engine, never from the model.'),
         t(
           'Si un hallazgo no tiene una fuente que lo respalde, no lo mostramos. Cada número entre corchetes lleva a la página de donde salió el dato.',
           'If a finding has no source behind it, we don’t show it. Each number in brackets leads to the page the fact came from.',
@@ -27,12 +27,18 @@ export function MethodPage() {
     {
       id: 'orden',
       title: t('Qué fuentes valen más', 'Which sources weigh more'),
-      body: [t('Cada fuente dice de qué tipo es. Le pedimos al buscador que prefiera las primeras de esta lista, pero no siempre las hay. Si la mayoría de las citas de una respuesta son del último tipo, te avisamos.', 'Every source says what kind it is. We ask the search engine to prefer the ones higher on this list, but they don’t always exist. If most of an answer’s citations are of the last kind, we say so.')],
+      body: [
+        t('Cada fuente dice de qué tipo es. Le pedimos al buscador que prefiera las primeras de esta lista.', 'Every source says what kind it is. We ask the search engine to prefer the ones higher on this list.'),
+        t(
+          'No siempre las hay. Si la mayoría de las citas de una respuesta son del último tipo, te avisamos.',
+          'They don’t always exist. If most of an answer’s citations are of the last kind, we say so.',
+        ),
+      ],
       list: [
-        [TIER_NAMES.official[lang], t('bancos centrales, reguladores, boletines oficiales y gobiernos.', 'central banks, regulators, official gazettes and governments.')],
-        [TIER_NAMES.company[lang], t('lo que publica la propia empresa. Sirve para saber qué anunció, no para juzgarlo.', 'what the company itself publishes. Good for knowing what it announced, not for judging it.')],
-        [TIER_NAMES.press[lang], t('medios que conocemos.', 'news outlets we know.')],
-        [TIER_NAMES.other[lang], t('blogs, estudios y páginas que no clasificamos. Leelas con más cuidado.', 'blogs, law firms and pages we haven’t classified. Read them with more care.')],
+        [TIER_NAMES.official[lang], t('Bancos centrales, reguladores, boletines oficiales y gobiernos.', 'Central banks, regulators, official gazettes and governments.')],
+        [TIER_NAMES.company[lang], t('Lo que publica la propia empresa. Sirve para saber qué anunció, no para juzgarlo.', 'What the company itself publishes. Good for knowing what it announced, not for judging it.')],
+        [TIER_NAMES.press[lang], t('Medios que conocemos.', 'News outlets we know.')],
+        [TIER_NAMES.other[lang], t('Blogs, estudios y páginas que no clasificamos. Leelas con más cuidado.', 'Blogs, law firms and pages we haven’t classified. Read them with more care.')],
       ],
     },
     {
@@ -57,14 +63,16 @@ export function MethodPage() {
       id: 'limites',
       title: t('Cuánto podés buscar', 'How much you can search'),
       body: [
+        t('Pulso es gratis. Leer lo publicado nunca gasta tu cupo; para buscar necesitás una cuenta.', 'Pulso is free. Reading what’s published never uses your allowance; to search you need an account.'),
         t(
-          'Pulso es gratis. Con una cuenta tenés hasta 10 búsquedas estándar y 2 profundas por mes. Se renuevan el primer día de cada mes.',
-          'Pulso is free. With an account you get up to 10 standard and 2 deep searches a month. They renew on the first day of each month.',
+          'Cada búsqueda gasta créditos y hay un tope fijo por día y por mes. Si quedan pocos, el cupo se achica; si se terminan, las búsquedas paran hasta el mes siguiente.',
+          'Each search uses up credits, and there’s a fixed cap per day and per month. If credits run low, the allowance shrinks; if they run out, searches stop until the next month.',
         ),
-        t(
-          'Cada búsqueda gasta créditos y hay un tope fijo por día y por mes. Si quedan pocos, el cupo se achica; si se terminan, las búsquedas paran hasta el mes siguiente. Leer lo publicado nunca gasta tu cupo.',
-          'Each search uses up credits, and there’s a fixed cap per day and per month. If credits run low, the allowance shrinks; if they run out, searches stop until the next month. Reading what’s published never uses your allowance.',
-        ),
+      ],
+      list: [
+        [t('Estándar', 'Standard'), t('Hasta 10 por mes', 'Up to 10 a month')],
+        [t('Profundas', 'Deep'), t('Hasta 2 por mes', 'Up to 2 a month')],
+        [t('Se renuevan', 'They renew'), t('El primer día de cada mes', 'On the first day of each month')],
       ],
     },
     {
@@ -113,36 +121,40 @@ export function MethodPage() {
 
   return (
     <PulsoPage title={['Cómo funciona', 'How it works']}>
-      <PageTop title={t('Cómo funciona Pulso', 'How Pulso works')}>
+      <PageTop title={t('Cómo funciona Pulso', 'How Pulso works')} footage="cuenta">
         {t('De dónde sale la información, qué escribe una máquina y cuáles son los límites.', 'Where the information comes from, what a machine writes and what the limits are.')}
       </PageTop>
-      <div className="wrap pb-20">
-        {sections.map((section) => (
-          <section key={section.id} aria-labelledby={section.id} className="grid gap-x-12 gap-y-3 border-t border-line py-7 first:border-t-2 first:border-ink lg:grid-cols-[4fr_8fr]">
-            <h2 id={section.id} className="scroll-mt-20 text-2xl leading-tight">
-              {section.title}
-            </h2>
-            <div className="flex max-w-[42rem] flex-col gap-3 leading-relaxed">
-              {section.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {section.list ? (
-                <ol className="border-t border-line">
-                  {section.list.map(([name, text]) => (
-                    <li key={name} className="border-b border-line py-2.5">
-                      <span className="font-medium">{name}:</span> {text}
-                    </li>
+      <div className="wrap grid gap-x-16 pb-20 pt-2 lg:grid-cols-[15rem_1fr] lg:pt-10">
+        <div className="max-lg:hidden">
+          <div className="sticky top-24">
+            <Contents label={t('En esta página', 'On this page')} items={sections} />
+          </div>
+        </div>
+        <div className="min-w-0 max-w-[46rem]">
+          {sections.map(({ id, title, body: [lead, ...rest], list }) => (
+            <section key={id} aria-labelledby={id} className="border-t border-line py-7 first:border-t-0 lg:first:pt-0">
+              <h2 id={id} className="scroll-mt-20 text-[1.75rem] leading-tight">
+                {title}
+              </h2>
+              <p className="mt-3 text-lg leading-relaxed">{lead}</p>
+              {list ? (
+                <dl className="mt-4 border-t border-line">
+                  {list.map(([name, text]) => (
+                    <div key={name} className="grid gap-x-6 border-b border-line py-2.5 sm:grid-cols-[9rem_1fr]">
+                      <dt className="font-medium">{name}</dt>
+                      <dd>{text}</dd>
+                    </div>
                   ))}
-                </ol>
+                </dl>
               ) : null}
-            </div>
-          </section>
-        ))}
-        <p className="border-t border-line pt-5">
-          <Link href="/pulso" className="link inline-flex min-h-11 items-center">
-            {t('Ir a la portada', 'Go to the front page')}
-          </Link>
-        </p>
+              {rest.map((paragraph) => (
+                <p key={paragraph} className="mt-3 leading-relaxed text-muted">
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+          ))}
+        </div>
       </div>
     </PulsoPage>
   )

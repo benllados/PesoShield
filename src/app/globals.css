@@ -116,9 +116,10 @@
     align-items: center;
     min-height: 2.75rem;
   }
-  /* Where you are. The yellow one slides from page to page. */
+  /* Where you are. The yellow one slides from tab to tab. */
   .nav-link::after,
-  .nav-mark {
+  .nav-mark,
+  .section-mark {
     position: absolute;
     inset: auto 0 0;
     height: 2px;
@@ -133,14 +134,23 @@
   .nav-link:hover::after {
     transform: scaleX(1);
   }
-  .nav-mark {
+  .nav-mark,
+  .section-mark {
     z-index: 1;
     background: var(--color-taxi);
+  }
+  .nav-mark {
     view-transition-name: nav-mark;
+  }
+  .section-mark {
+    view-transition-name: section-mark;
   }
 
   .site-header {
     view-transition-name: site-header;
+  }
+  .pulso-bar {
+    view-transition-name: pulso-bar;
   }
   .page-banner {
     view-transition-name: page-banner;
@@ -216,10 +226,12 @@ dialog[open]::backdrop {
 ::view-transition-group(page-banner) {
   overflow: clip;
 }
-::view-transition-group(site-header) {
+::view-transition-group(site-header),
+::view-transition-group(pulso-bar) {
   z-index: 2;
 }
-::view-transition-group(nav-mark) {
+::view-transition-group(nav-mark),
+::view-transition-group(section-mark) {
   z-index: 3;
 }
 
@@ -240,6 +252,10 @@ dialog[open]::backdrop {
   .pulso {
     font-size: 1rem;
     line-height: 1.5;
+  }
+  /* Whatever an address points to stops below the bar that stays on screen. */
+  .pulso :where([id]) {
+    scroll-margin-top: 4.5rem;
   }
   /* Balanced lines waste a narrow column; only large headlines ask for them. */
   .pulso :is(h3, h4) {
@@ -364,6 +380,9 @@ dialog[open]::backdrop {
   .fold > * {
     min-height: 0;
     overflow: hidden;
+    /* Room for the focus ring of whatever touches the edge. */
+    overflow: clip;
+    overflow-clip-margin: 8px;
   }
 
   /* Sections settle in as they scroll into view. Without support they are simply there. */
@@ -383,15 +402,22 @@ dialog[open]::backdrop {
     translate: 0 0.5rem;
   }
 }
+/* Only moves: a capture of the whole page, taken without scrolling, must show every section in full. */
 @keyframes settle {
   from {
-    opacity: 0.25;
-    translate: 0 1.25rem;
+    translate: 0 1.75rem;
   }
 }
 
 /* Reports and answers are meant to be printed or saved as PDF. */
 @media print {
+  /* Paper gets the finished page, never one caught halfway in. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
   .pulso {
     font-size: 10.5pt;
   }

@@ -2,114 +2,107 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { cn } from '@/components/ui'
 import { useAccount } from '@/lib/account'
-import { useLocale, type Lang } from '@/lib/locale'
+import { useLocale } from '@/lib/locale'
 
-import { comeBackTo } from './draft'
+import { SearchButton } from './Search'
 
-const LINKS = [
+const SECTIONS = [
   { href: '/pulso', es: 'Portada', en: 'Front page' },
   { href: '/pulso/novedades', es: 'Novedades', en: 'News' },
   { href: '/pulso/regulacion', es: 'Regulación', en: 'Regulation' },
   { href: '/pulso/radar', es: 'Radar', en: 'Radar' },
   { href: '/pulso/informes', es: 'Informes', en: 'Reports' },
-] as const
+]
+const MINE = { href: '/pulso/mis-consultas', es: 'Mis consultas', en: 'My questions' }
 
-const HISTORY = '/pulso/mis-consultas'
+const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-/** Phones get every section at once, in two rows, rather than a strip that hides some. */
-export function PulsoHeader() {
+/** Pulso's sections, under Alcanza's header. The only part that stays while the page scrolls. */
+export function PulsoBar() {
   const pathname = usePathname()
-  const { lang, setLang, t } = useLocale()
+  const { lang, t } = useLocale()
+  const { user } = useAccount()
+  const strip = useRef<HTMLUListElement>(null)
+  const [more, setMore] = useState({ before: false, after: false })
+  const sections = user ? [...SECTIONS, MINE] : SECTIONS
   const isHere = (href: string) => (href === '/pulso' ? pathname === href : pathname.startsWith(href))
 
+  // Before paint, so the yellow mark slides to where the section ends up. Moves only the strip, never the page.
+  useBeforePaint(() => {
+    const list = strip.current
+    const here = list?.querySelector<HTMLElement>('[aria-current]')
+    if (list && here) list.scrollLeft = here.offsetLeft - (list.clientWidth - here.offsetWidth) / 2
+  }, [pathname, lang, user])
+
+  useEffect(() => {
+    const list = strip.current
+    if (!list) return
+    const look = () => {
+      const before = list.scrollLeft > 4
+      const after = list.scrollLeft + list.clientWidth < list.scrollWidth - 4
+      setMore((was) => (was.before === before && was.after === after ? was : { before, after }))
+    }
+    look()
+    list.addEventListener('scroll', look, { passive: true })
+    const observer = new ResizeObserver(look)
+    observer.observe(list)
+    return () => {
+      list.removeEventListener('scroll', look)
+      observer.disconnect()
+    }
+  }, [lang, user])
+
+  const slide = (way: 1 | -1) => strip.current?.scrollBy({ left: way * strip.current.clientWidth * 0.6, behavior: 'smooth' })
+
   return (
-    <header className="site-header relative inset-x-0 top-0 z-40 bg-night text-white lg:sticky print:hidden">
-      <div className="wrap flex flex-wrap items-center gap-x-4 pb-2 pt-2 lg:h-16 lg:flex-nowrap lg:gap-x-8 lg:py-0">
-        <Link href="/pulso" className="mr-auto inline-flex min-h-11 items-center text-[1.375rem] font-medium tracking-tight lg:mr-0">
-          Pulso
-        </Link>
-
-        <nav aria-label="Pulso" className="order-last w-full text-[0.9375rem] lg:order-none lg:mr-auto lg:w-auto lg:text-base">
-          <ul className="grid grid-cols-[auto_auto_auto] justify-between gap-x-3 whitespace-nowrap sm:flex lg:gap-x-6">
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <NavLink href={link.href} here={isHere(link.href)}>
-                  {t(link.es, link.en)}
-                </NavLink>
-              </li>
-            ))}
-            <li className="lg:hidden">
-              <Mine pathname={pathname} />
-            </li>
-          </ul>
-        </nav>
-
-        <div className="hidden text-base lg:block">
-          <Mine pathname={pathname} />
-        </div>
-        <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] lg:text-base">
-          <span aria-hidden="true">←</span>
-          <span className="sr-only">{t('Volver a', 'Back to')} </span>
-          <span className="underline decoration-1 underline-offset-4 hover:decoration-2">Alcanza</span>
-        </Link>
-        <div role="group" aria-label={t('Idioma', 'Language')} className="-mr-2.5 flex text-[0.9375rem] lg:text-base">
-          {(['es', 'en'] as Lang[]).map((code) => (
-            <button
-              key={code}
-              type="button"
-              lang={code}
-              aria-label={code === 'es' ? 'Español' : 'English'}
-              aria-pressed={lang === code}
-              onClick={() => setLang(code)}
-              className={cn('min-h-11 min-w-11', lang === code ? 'font-medium underline underline-offset-8' : 'text-white/75')}
+    <div className="pulso-bar sticky top-0 z-40 bg-night text-white print:hidden">
+      <div className="wrap">
+        <div className="flex items-center border-t border-white/20">
+          <nav aria-label={t('Secciones de Pulso', 'Pulso sections')} className="relative min-w-0 grow text-[0.9375rem]">
+            <ul
+              ref={strip}
+              className="relative flex gap-x-5 overflow-x-auto overscroll-x-contain whitespace-nowrap [scrollbar-width:none] md:gap-x-7 [&::-webkit-scrollbar]:hidden"
             >
-              {code.toUpperCase()}
-            </button>
-          ))}
+              {sections.map((section) => (
+                <li key={section.href}>
+                  <Link href={section.href} aria-current={isHere(section.href) ? 'page' : undefined} className="nav-link focus-visible:outline-offset-[-3px]">
+                    {t(section.es, section.en)}
+                    {isHere(section.href) ? <span className="section-mark" /> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <More side="left" show={more.before} onClick={() => slide(-1)} />
+            <More side="right" show={more.after} onClick={() => slide(1)} />
+          </nav>
+          <SearchButton className="ml-4 shrink-0 text-[0.9375rem] max-md:border-0 max-md:px-0 md:my-1.5" />
         </div>
       </div>
-    </header>
+    </div>
   )
 }
 
-/** Someone's own questions, or the way in. */
-function Mine({ pathname }: { pathname: string }) {
-  const { t } = useLocale()
-  const account = useAccount()
-  const loading = account.status === 'loading'
-  if (!loading && !account.user && !account.available) return null
-  return account.user || loading ? (
-    // Holds its place until we know who this is, so the header doesn't jump.
-    <NavLink href={HISTORY} here={pathname.startsWith(HISTORY)} className={loading && 'invisible'}>
-      {t('Mis consultas', 'My questions')}
-    </NavLink>
-  ) : (
-    <NavLink href="/cuenta" onClick={() => comeBackTo(pathname)}>
-      {t('Entrar', 'Sign in')}
-    </NavLink>
-  )
-}
-
-function NavLink({
-  href,
-  here = false,
-  onClick,
-  className,
-  children,
-}: {
-  href: string
-  here?: boolean
-  onClick?: () => void
-  className?: string | false
-  children: React.ReactNode
-}) {
+/** Says there are more sections that way. A shortcut for a finger or a mouse; keys already reach every link. */
+function More({ side, show, onClick }: { side: 'left' | 'right'; show: boolean; onClick: () => void }) {
   return (
-    <Link href={href} onClick={onClick} aria-current={here ? 'page' : undefined} className={cn('nav-link', className)}>
-      {children}
-      {here ? <span className="absolute inset-x-0 bottom-0 z-1 h-0.5 bg-taxi" /> : null}
-    </Link>
+    <button
+      type="button"
+      aria-hidden="true"
+      tabIndex={-1}
+      onClick={onClick}
+      className={cn(
+        'absolute inset-y-0 grid w-6 place-items-center bg-night transition-opacity duration-200 md:hidden',
+        side === 'left' ? 'left-0 justify-items-start' : 'right-0 justify-items-end',
+        show ? 'opacity-100' : 'pointer-events-none opacity-0',
+      )}
+    >
+      <svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="currentColor" strokeWidth="2" className={side === 'left' ? 'rotate-180' : undefined}>
+        <path d="m1.5 1 6 6-6 6" />
+      </svg>
+    </button>
   )
 }

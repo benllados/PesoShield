@@ -5,8 +5,8 @@ import { test } from 'node:test'
 import type { Topic } from '../src/data/pulso/types.ts'
 import type { Brief, ResearchResult, Source } from '../src/lib/pulso/contract.ts'
 import {
-  dedupeBriefs, looksLike, normalizeBriefs, normalizeReport, normalizeResearch, plain,
-  regulationStatus, validDay, withCurrentStatus, withLanguageNote,
+  checkResearch, dedupeBriefs, looksLike, normalizeBriefs, normalizeReport, normalizeResearch, plain,
+  regulationStatus, tidyPair, tidySpanish, unlistedCredits, validDay, withCurrentStatus, withLanguageNote,
 } from '../src/lib/pulso/normalize.ts'
 import { fillExample } from '../src/lib/pulso/server/examples.ts'
 
@@ -328,4 +328,92 @@ test('one company’s story told by two outlets appears once', () => {
   assert.deepEqual(dedupeBriefs([first, second, later, other]), [first, later, other])
   assert.deepEqual(dedupeBriefs([second], [first]), [])
   assert.equal(dedupeBriefs([{ ...first, company: null }, { ...second, company: null }]).length, 2, 'without a company it can’t be sure')
+})
+
+test('pieces of the model’s own output are cut off the end', () => {
+  // Both came back in live answers.
+  assert.equal(plain('según la definición normativa.}}},top_results:[1,7,8]}\');', 200), 'según la definición normativa.')
+  assert.equal(plain('what is publicly documented.}}},top_results:[1,2]} outreach_data:{} }finish(content={companies:{', 200), 'what is publicly documented.')
+  assert.equal(plain('Un tope {opcional} de 1.000 UVB (2026).', 200), 'Un tope {opcional} de 1.000 UVB (2026).')
+})
+
+test('numbers in Spanish are written the Spanish way, and only when there is no doubt', () => {
+  assert.deepEqual(tidyPair({ es: 'en sus 2,000 tiendas y 7,234 cajeros', en: 'at its 2,000 stores and 7,234 ATMs' }), { es: 'en sus 2.000 tiendas y 7.234 cajeros', en: 'at its 2,000 stores and 7,234 ATMs' })
+  assert.equal(tidySpanish('US$1,234.56, 1,250,000 usuarios, 22,000 tiendas.'), 'US$1.234,56, 1.250.000 usuarios, 22.000 tiendas.')
+  assert.equal(tidySpanish('un TPV de $18.3 mil millones, $76.2 millones y 1.30% en crédito'), 'un TPV de $18,3 mil millones, $76,2 millones y 1,30% en crédito')
+  for (const right of [
+    'el dólar a 5,432 reales', 'una tasa de 4,125%', 'un 2,500 % más', '0,500 USD', '22.000 tiendas', 'US$14,5 millones', 'COP 5.798,30',
+    'Transferencias 3.0', 'PL 4.308/2024', 'Resolución 5.050', 'los días 1,2 y 3', 'la versión 2.1 de la norma', '1.200 millones',
+  ]) assert.equal(tidySpanish(right), right)
+  assert.equal(tidySpanish("una alianza pa' que los usuarios sumen millas"), 'una alianza para que los usuarios sumen millas')
+})
+
+// The sources and sentences of the answers that were live on 16 December 2026.
+const ARQ = [
+  ['arqfinance.com', 'ARQ | Costes y comisiones de ARQ - Argentina'], ['bases.global66.com', 'TARIFAS DE LOS DEPÓSITOS ELECTRÓNICOS'],
+  ['help.lemon.me', 'Comisiones y cargos que cobra Lemon | Centro de Ayuda | Lemon Argentina'], ['comercioelectronico.lat', 'Qué es Mercado Pago y cómo funciona: guía LATAM 2026'],
+  ['mejorestools.com', 'ARQ (antes DolarApp): qué es y comisiones | Mejores Tools'], ['minuto60.com', '¿Es mejor ARQ o Global66 para ahorrar dólares e invertir? | Minuto60'],
+  ['16idc.com', 'Mercado Pago: LATAM Acquiring, Wallet & Installments - 16IDC'], ['larepublica.co', '"Colombia es uno de los mercados líderes para ARQ"'],
+].map(([domain, title]) => ({ domain, title }))
+const FIRMS = ['ARQ (DolarApp)', 'Global66', 'Lemon', 'Mercado Pago (MercadoLibre)']
+const credits = (text: string) => unlistedCredits(text, ARQ, FIRMS)
+
+test('who a text credits without listing is found', () => {
+  assert.deepEqual(credits('ARQ emite Mastercard (sin markup de cambio según Finflags; en Argentina la física global cuesta 2,99 USDs).'), ['Finflags'])
+  assert.deepEqual(credits('Lemon emite Visa prepaga en Argentina, Perú, Colombia y Brasil según UCard Radar. Mercado Pago ofrece tarjetas.'), ['UCard Radar'])
+  assert.deepEqual(credits('Lemon: tarjeta disponible en Argentina, Perú, Colombia y Brasil (UCard Radar, 5/12/2026); su sitio oficial enfatiza Argentina.'), ['UCard Radar'])
+  assert.deepEqual(credits('Brasil cerró operaciones en septiembre 2026 según UCard Observer y Sweepbase.'), ['UCard Observer', 'Sweepbase'])
+  assert.deepEqual(credits('Card shipping is $4.99 per neobanks.fyi, according to Finflags (Finflags, October 2026).'), ['neobanks.fyi', 'Finflags'])
+  assert.deepEqual(credits('iKiwi (March 19, 2026) reported 21.55%; other rates differ (December 2026, Sweepbase).').sort(), ['Sweepbase', 'iKiwi'])
+})
+
+test('listed pages, regulators, laws, units and the firms themselves are not reported', () => {
+  for (const text of [
+    'Hasta 3,1% E.A. según Minuto60, y 1,49% a 35 días según 16IDC.', 'Según su sitio (actualizado 7/12/2026), ARQ abre cuenta gratis.',
+    'La República (March 19, 2026) reported 6%, and Diario La República, 4%; according to La República it rose.',
+    'Comisiones en Argentina, según fuentes de terceros, de ~6,29% + IVA.', 'Lanzada en mayo (anuncio de Lemon, mayo 2026).',
+    'De acuerdo con el Banco Central de Chile y según la CMF, rige desde julio.', 'Según la Resolución BCB nº 520 y de acuerdo con la Ley 27.739.',
+    'According to Mercado Libre and per ARQ’s Colombia director, volume grew 280%.', 'El 31,9% según el INDEC y, de acuerdo con el Banco Mundial, baja.',
+    'A cap of 1,000 UVB per transaction, 3.49% + MXN 4 per USDT, and 12 USD per Wire.', 'Usa dólares digitales (USDT), PSP (PSPCP) y Ley Fintech (Chile, 2023).',
+    'DolarApp (March 2, 2026), Prestige (USD 199/year) y Serie C (noviembre 2026).', 'Los costos varían según Colombia o México.',
+  ]) assert.deepEqual(credits(text), [], text)
+})
+
+test('a finding says whom it credits without listing, in new answers and in stored ones', () => {
+  const detail = 'La norma alcanza a las billeteras desde diciembre según Finflags.'
+  const { result } = research(simple({ findings: [{ ...finding, detail }] }))
+  assert.deepEqual(result.findings[0].unlisted, ['Finflags'])
+  const { unlisted, ...older } = result.findings[0]
+  assert.ok(unlisted)
+  const stored = { ...result, findings: [older], uncertainty: 'Faltan 2,000 datos.}}},top_results:[1]}' }
+  const checked = checkResearch(stored, 'es')
+  assert.deepEqual([checked.findings[0].unlisted, checked.uncertainty], [['Finflags'], 'Faltan 2.000 datos.'])
+  assert.deepEqual(checkResearch(checked, 'es'), checked, 'checking twice changes nothing')
+  assert.ok(!('unlisted' in research(simple()).result.findings[0]))
+})
+
+const PAGES = [page('https://www.bcra.gob.ar/a'), page('https://example.com/b'), page('https://example.com/c')]
+const table = (comparison: unknown, ...grounding: ReturnType<typeof ground>[]) =>
+  research(simple({ comparison }, PAGES, [ground('findings[0].detail', PAGES[0].url), ...grounding])).result
+
+test('a comparison becomes a table, each row with its pages', () => {
+  const lines = ['Aspecto | ARQ | Lemon', '--- | --- | ---', '| Retiro en cajero | 1% | - |', 'Cuentas | 2,000 | <b>3</b>']
+  const result = table(lines, ground('comparison', PAGES[1].url), ground('comparison[3]', PAGES[2].url))
+  assert.deepEqual(result.comparison, {
+    columns: ['ARQ', 'Lemon'],
+    rows: [{ label: 'Retiro en cajero', cells: ['1%', 'Sin dato'], citations: [1] }, { label: 'Cuentas', cells: ['2.000', '3'], citations: [2] }],
+  })
+  assert.deepEqual(result.sources.map(({ url }) => url), PAGES.map(({ url }) => url))
+})
+
+test('a broken table is left out, and a broken row doesn’t take the rest with it', () => {
+  const all = ground('comparison', PAGES[1].url)
+  const good = ['Aspecto | A | B', 'Uno | 1 | 2', 'Dos | 3 | 4']
+  assert.equal(table([...good, 'Tres | 5', 'Cuatro | 6 | 7 | 8', ' | 9 | 9', 'Cinco | - | n/a', 7], all).comparison?.rows.length, 2)
+  assert.equal(table([good[0], ...Array.from({ length: 15 }, (_, at) => `Fila ${at} | 1 | 2`)], all).comparison?.rows.length, 8)
+  for (const bad of [undefined, [], 'x', good.slice(0, 2), ['Aspecto | A', 'Uno | 1', 'Dos | 2'], ['Aspecto | A | A', 'Uno | 1 | 2', 'Dos | 3 | 4'], ['Aspecto | A | ', 'Uno | 1 | 2', 'Dos | 3 | 4'], [`Aspecto${' | Firma'.repeat(6)}`, 'x', 'y']]) {
+    assert.equal(table(bad, all).comparison, null, JSON.stringify(bad))
+  }
+  assert.equal(table(good).comparison, null, 'no page stands behind it')
+  assert.equal(table(good, ground('comparison[1]', PAGES[1].url)).comparison, null, 'only one row has a page')
 })

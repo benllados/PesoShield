@@ -1,26 +1,39 @@
 'use client'
 
-import { COMPANIES } from '@/data/pulso/catalog'
+import { COMPANIES, COUNTRY_NAMES } from '@/data/pulso/catalog'
 import { useLocale } from '@/lib/locale'
-import type { Brief } from '@/lib/pulso/contract'
+import { COUNTRIES, type Brief, type Country } from '@/lib/pulso/contract'
 
-import { CompanyTable } from './CompanyTable'
+import { Filters } from './Filters'
+import { RadarTable } from './RadarTable'
 import { PageTop, PulsoPage, isExample } from './parts'
 
-export function RadarPage({ briefs }: { briefs: Brief[] }) {
-  const { t } = useLocale()
+export function RadarPage({ briefs, country }: { briefs: Brief[]; country: Country | null }) {
+  const { t, lang } = useLocale()
+  const companies = COMPANIES.filter((company) => !country || company.markets.includes(country))
   return (
     <PulsoPage title={['Radar de empresas', 'Company radar']} example={isExample(...briefs)}>
-      <PageTop title={t('Radar de empresas', 'Company radar')}>
-        {t(
-          'Qué hicieron las fintech que seguimos. Alcanza no tiene relación con ellas y no cobra por incluirlas.',
-          'What the fintech companies we follow have done. Alcanza is not affiliated with them and is not paid to include them.',
-        )}
+      <PageTop title={t('Radar de empresas', 'Company radar')} footage="cobrar">
+        {t(`Lo último de las ${COMPANIES.length} fintech que seguimos en América Latina.`, `The latest from the ${COMPANIES.length} fintech companies we follow in Latin America.`)}
       </PageTop>
+      <Filters
+        path="/pulso/radar"
+        count={t(`${companies.length} empresas`, `${companies.length} companies`)}
+        groups={[
+          {
+            key: 'pais',
+            label: t('País', 'Country'),
+            all: t('Todos los países', 'All countries'),
+            value: country,
+            options: COUNTRIES.map((value) => ({ value, label: COUNTRY_NAMES[value][lang] })),
+          },
+        ]}
+      />
       <div className="wrap pb-20">
-        <div className="border-t-2 border-ink">
-          <CompanyTable companies={COMPANIES} briefs={briefs} />
-        </div>
+        <RadarTable companies={companies} briefs={briefs} />
+        <p className="mt-5 text-sm text-muted">
+          {t('Alcanza no tiene relación con estas empresas y no cobra por incluirlas.', 'Alcanza is not affiliated with these companies and is not paid to include them.')}
+        </p>
       </div>
     </PulsoPage>
   )

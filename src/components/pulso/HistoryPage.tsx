@@ -3,13 +3,14 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
-import { Button, ButtonLink } from '@/components/ui'
+import { Button, ButtonLink, cn } from '@/components/ui'
 import { useLocale } from '@/lib/locale'
-import type { Allowance, Depth, Me, ResearchSummary } from '@/lib/pulso/contract'
+import type { Me, ResearchSummary } from '@/lib/pulso/contract'
 
+import { AskForm } from './AskForm'
 import { removeResearch, useMe } from './api'
 import { comeBackTo } from './draft'
-import { Empty, PageTop, PulsoPage, SectionHead } from './parts'
+import { Empty, PageTop, PulsoPage } from './parts'
 import { DEPTH_NAMES, countryName, problemWords } from './words'
 
 export function HistoryPage() {
@@ -19,10 +20,10 @@ export function HistoryPage() {
 
   return (
     <PulsoPage title={['Mis consultas', 'My questions']} example={typeof me === 'object' && me.mode === 'fixture' && me.history.length > 0}>
-      <PageTop title={t('Mis consultas', 'My questions')}>
+      <PageTop footage="mes" title={t('Mis consultas', 'My questions')}>
         {signedIn ? t('Solo las ves vos, salvo las que elijas compartir.', 'Only you can see them, except the ones you choose to share.') : null}
       </PageTop>
-      <div className="wrap min-h-[40vh] pb-20">
+      <div className="wrap min-h-[40vh] pb-20 pt-8 md:pt-10">
         {me === 'loading' ? (
           <p role="status" className="text-muted">{t('Abriendo tus consultas…', 'Opening your questions…')}</p>
         ) : me === 'failed' ? (
@@ -46,7 +47,7 @@ function SignedOut() {
   const { t } = useLocale()
   useEffect(() => comeBackTo('/pulso/mis-consultas'), [])
   return (
-    <div className="max-w-[40rem] border-t-2 border-ink pt-5">
+    <div className="appear max-w-[40rem]">
       <p className="text-xl leading-snug">
         {t(
           'Con una cuenta gratis podés hacer preguntas y volver a leer las respuestas cuando quieras.',
@@ -74,118 +75,115 @@ function SignedOut() {
 function Mine({ me, onRemove }: { me: Me; onRemove: (id: string) => void }) {
   const { t } = useLocale()
   const list = useRef<HTMLHeadingElement>(null)
-  return (
-    <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[4fr_8fr]">
-      <section aria-labelledby="cupo">
-        <SectionHead id="cupo" title={t('Este mes', 'This month')} />
-        {me.allowance ? <Used allowance={me.allowance} /> : null}
-        {me.service === 'ok' ? null : (
-          <p className="mt-4 border-l-4 border-taxi pl-3 text-[0.9375rem]">
-            {me.service === 'reduced'
-              ? t('Quedan pocos créditos este mes, así que hay menos búsquedas por persona.', 'Credits are running low this month, so everyone has fewer searches.')
-              : problemWords(me.service, t).text}
-          </p>
-        )}
+  if (!me.history.length) {
+    return (
+      <section aria-labelledby="primera" className="max-w-[56rem]">
+        <h2 id="primera" className="text-2xl leading-tight">
+          {t('Todavía no hiciste ninguna pregunta', 'You haven’t asked anything yet')}
+        </h2>
+        <p className="mb-5 mt-2 max-w-[38rem] text-muted">
+          {t('Hacé la primera acá. La respuesta queda guardada en esta página, con sus fuentes.', 'Ask your first one here. The answer is kept on this page, with its sources.')}
+        </p>
+        <AskForm tone="light" />
       </section>
-      <section aria-labelledby="historial">
-        <div className="border-t-2 border-ink pt-3">
-          <h2 ref={list} tabIndex={-1} id="historial" className="text-2xl leading-tight shadow-none outline-none">
-            {t('Historial', 'History')}
-          </h2>
-        </div>
-        {me.history.length ? (
-          <ul className="mt-1">
-            {me.history.map((item) => (
-              <Past
-                key={item.id}
-                item={item}
-                onRemove={() => {
-                  onRemove(item.id)
-                  list.current?.focus()
-                }}
-              />
-            ))}
-          </ul>
-        ) : (
-          <p className="py-4 text-muted">
-            {t('Todavía no hiciste ninguna pregunta.', 'You haven’t asked anything yet.')}{' '}
-            <Link href="/pulso" className="link inline-block py-2.5 text-ink">
-              {t('Hacer la primera', 'Ask your first')}
-            </Link>
-          </p>
-        )}
-      </section>
-    </div>
-  )
-}
-
-function Used({ allowance }: { allowance: Allowance }) {
-  const { t, lang, f } = useLocale()
+    )
+  }
   return (
     <>
-      <dl className="mt-1">
-        {(['standard', 'deep'] as Depth[]).map((kind) => (
-          <div key={kind} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-            <dt>{kind === 'standard' ? t('Estándar usadas', 'Standard used') : `${DEPTH_NAMES.deep[lang]}${t('s usadas', ' used')}`}</dt>
-            <dd className="figure text-xl">
-              {allowance[kind].used} {t('de', 'of')} {allowance[kind].limit}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-3 text-sm text-muted">
-        {t('Se renuevan el', 'They renew on')} {f.date(allowance.resets)}. {t('Leer lo publicado no gasta búsquedas.', 'Reading what’s published uses none.')}
-      </p>
+      <Standing me={me} />
+      <section aria-labelledby="historial" className="mt-6 max-w-[60rem]">
+        <h2 ref={list} tabIndex={-1} id="historial" className="sr-only">
+          {t('Historial', 'History')}
+        </h2>
+        <ul className="appear-each border-t-2 border-ink">
+          {me.history.map((item) => (
+            <Past
+              key={item.id}
+              item={item}
+              onRemove={() => {
+                onRemove(item.id)
+                list.current?.focus()
+              }}
+            />
+          ))}
+        </ul>
+      </section>
     </>
   )
 }
 
+/** What is left this month, and why it may be less than usual. */
+function Standing({ me: { allowance, service } }: { me: Me }) {
+  const { t, f } = useLocale()
+  if (service === 'paused' || service === 'off') return <p className="max-w-[44rem] border-l-4 border-taxi pl-3">{problemWords(service, t).text}</p>
+  if (!allowance) return null
+  const [standard, deep] = [allowance.standard, allowance.deep].map(({ limit, used }) => Math.max(0, limit - used))
+  return (
+    <p className="max-w-[44rem]">
+      {service === 'reduced' ? t('Quedan pocos créditos este mes, así que hay menos búsquedas por persona. ', 'Credits are running low this month, so everyone has fewer searches. ') : null}
+      {t(
+        `Este mes te quedan ${standard} de ${allowance.standard.limit} búsquedas estándar y ${deep} de ${allowance.deep.limit} profundas. Se renuevan el ${f.date(allowance.resets)}.`,
+        `This month you have ${standard} of ${allowance.standard.limit} standard searches and ${deep} of ${allowance.deep.limit} deep ones left. They renew on ${f.date(allowance.resets)}.`,
+      )}
+    </p>
+  )
+}
+
+/** As long as `.fold` takes to close. */
+const CLOSING_MS = 280
+
 function Past({ item, onRemove }: { item: ResearchSummary; onRemove: () => void }) {
   const { t, lang, f } = useLocale()
-  const [step, setStep] = useState<'idle' | 'asking' | 'working' | 'failed'>('idle')
+  const [step, setStep] = useState<'idle' | 'asking' | 'working' | 'failed' | 'gone'>('idle')
   const country = countryName(item.country, lang)
 
   async function remove() {
     setStep('working')
-    if (await removeResearch(item.id)) onRemove()
-    else setStep('failed')
+    if (!(await removeResearch(item.id))) return setStep('failed')
+    setStep('gone')
+    setTimeout(onRemove, CLOSING_MS)
   }
 
   return (
-    <li className="border-b border-line py-4">
-      <div className="flex flex-wrap items-start justify-between gap-x-6 sm:flex-nowrap">
-        <div className="min-w-0">
-          <Link href={`/pulso/consulta/${encodeURIComponent(item.id)}`} lang={item.lang} className="block py-1 text-lg leading-snug underline-offset-4 wrap-anywhere hover:underline">
-            {item.question}
-          </Link>
-          <p className="text-sm text-muted">
-            {DEPTH_NAMES[item.depth][lang]}, <time dateTime={item.createdAt}>{f.dateTime(item.createdAt)}</time>
-            {country ? `, ${country}` : ''}
-            {item.shared ? `, ${t('compartida', 'shared')}` : ''}
-            {item.state === 'pending' ? `, ${t('en curso', 'in progress')}` : item.state === 'failed' ? `, ${t('no se completó', 'didn’t finish')}` : ''}
-          </p>
+    <li className="fold" data-open={step !== 'gone'}>
+      {/* Cut only while it closes, so the focus ring shows whole the rest of the time. */}
+      <div className={cn('border-b border-line', step !== 'gone' && 'overflow-visible')}>
+        <div className="py-3.5">
+          <div className="flex items-start justify-between gap-x-6">
+            <div className="min-w-0">
+              <Link href={`/pulso/consulta/${encodeURIComponent(item.id)}`} lang={item.lang} className="block py-1 text-lg leading-snug underline-offset-4 wrap-anywhere hover:underline">
+                {item.question}
+              </Link>
+              <p className="text-sm text-muted">
+                {DEPTH_NAMES[item.depth][lang]}, <time dateTime={item.createdAt}>{f.dateTime(item.createdAt)}</time>
+                {country ? `, ${country}` : ''}
+                {item.shared ? `, ${t('compartida', 'shared')}` : ''}
+                {item.state === 'pending' ? `, ${t('en curso', 'in progress')}` : item.state === 'failed' ? `, ${t('no se completó', 'didn’t finish')}` : ''}
+              </p>
+            </div>
+            {step === 'idle' ? (
+              <button type="button" onClick={() => setStep('asking')} aria-label={t(`Borrar: ${item.question}`, `Delete: ${item.question}`)} className="link -mr-2 min-h-11 shrink-0 px-2 text-[0.9375rem] text-muted hover:text-ink">
+                {t('Borrar', 'Delete')}
+              </button>
+            ) : null}
+          </div>
+          {step === 'idle' ? null : (
+            <div className="appear mt-3 flex flex-wrap items-center gap-3">
+              <p role="alert" className="w-full font-medium">
+                {step === 'failed'
+                  ? t('No se pudo borrar. Probá de nuevo.', 'It couldn’t be deleted. Try again.')
+                  : t('Se borra de tu historial y, si la compartiste, el enlace deja de andar.', 'It goes from your history and, if you shared it, the link stops working.')}
+              </p>
+              <Button autoFocus tone="outline" disabled={step !== 'asking' && step !== 'failed'} onClick={() => setStep('idle')}>
+                {t('No borrar', 'Don’t delete')}
+              </Button>
+              <Button disabled={step !== 'asking' && step !== 'failed'} onClick={() => void remove()} className="bg-red! hover:bg-[#8f1813]!">
+                {t('Sí, borrar', 'Yes, delete')}
+              </Button>
+            </div>
+          )}
         </div>
-        {step === 'idle' ? (
-          <button type="button" onClick={() => setStep('asking')} aria-label={t(`Borrar: ${item.question}`, `Delete: ${item.question}`)} className="link min-h-11 shrink-0 text-[0.9375rem]">
-            {t('Borrar', 'Delete')}
-          </button>
-        ) : null}
       </div>
-      {step === 'idle' ? null : (
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <p role="alert" className="w-full font-medium">
-            {step === 'failed'
-              ? t('No se pudo borrar. Probá de nuevo.', 'It couldn’t be deleted. Try again.')
-              : t('Se borra de tu historial y, si la compartiste, el enlace deja de andar.', 'It goes from your history and, if you shared it, the link stops working.')}
-          </p>
-          <Button autoFocus tone="outline" disabled={step === 'working'} onClick={() => setStep('idle')}>
-            {t('No borrar', 'Don’t delete')}
-          </Button>
-          <Button disabled={step === 'working'} onClick={() => void remove()} className="bg-red hover:bg-[#8f1813]">
-            {t('Sí, borrar', 'Yes, delete')}
-          </Button>
-        </div>
-      )}
     </li>
   )
 }
